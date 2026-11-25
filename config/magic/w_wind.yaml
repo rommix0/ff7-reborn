@@ -42,6 +42,6 @@ segments:
     vram: 0x801B0000
     subsegments:
       - [0x0, .rodata, w_wind]
-      - [0xC, c, w_wind]
+      - [0x10, c, w_wind]
       - [0x61C, data]
   - [0x484C]

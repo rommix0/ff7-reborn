@@ -42,6 +42,6 @@ segments:
     vram: 0x801B0000
     subsegments:
       - [0x0, .rodata, resist]
-      - [0xC, c, resist]
+      - [0x10, c, resist]
       - [0x63C, data]
   - [0x1076C]
