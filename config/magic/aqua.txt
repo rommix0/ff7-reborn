@@ -1,1 +1,15 @@
 // MAGIC/AQUA.BIN
+aqua_flip_task = 0x801B0000; // type:func
+aqua_start = 0x801B0054; // type:func
+aqua_bubbles_task = 0x801B0074; // type:func
+aqua_rain_task = 0x801B0254; // type:func
+aqua_rain_start_task = 0x801B05C4; // type:func
+aqua_begin = 0x801B0680; // type:func
+aqua_tim = 0x801B0720;
+aqua_bubble_set = 0x801C098C;
+aqua_packets = 0x801C0998;
+aqua_packet = 0x801D8998;
+aqua_flip = 0x801D899C;
+aqua_targets = 0x801D89A0;
+aqua_next_bubble = 0x801D89A4;
+aqua_bubbles = 0x801D89A8;

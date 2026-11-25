@@ -1,1 +1,13 @@
 // MAGIC/ALMIGHTY.BIN
+almighty_start = 0x801B0000; // type:func
+almighty_spark_task = 0x801B0020; // type:func
+almighty_target_task = 0x801B01C0; // type:func
+almighty_target = 0x801B03E4; // type:func
+almighty_flip_task = 0x801B0488; // type:func
+almighty_begin = 0x801B04E8; // type:func
+almighty_sprite = 0x801B0574;
+almighty_spark_u = 0x801B0584;
+almighty_turn = 0x801B0598;
+almighty_sparks = 0x801B05A8;
+almighty_packets = 0x801B05AC;
+almighty_packet = 0x801D05AC;

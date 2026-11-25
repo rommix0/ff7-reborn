@@ -1,1 +1,16 @@
 // MAGIC/AYASII.BIN
+ayasii_flip_task = 0x801B0000; // type:func
+ayasii_start = 0x801B0054; // type:func
+ayasii_sprites_task = 0x801B0074; // type:func
+ayasii_rain_task = 0x801B0190; // type:func
+ayasii_rain = 0x801B0428; // type:func
+ayasii_begin = 0x801B04E4; // type:func
+ayasii_texture = 0x801B0584;
+ayasii_sprite_set = 0x801B6980;
+ayasii_packets0 = 0x801B698C;
+ayasii_packets1 = 0x801C298C;
+ayasii_packet = 0x801CE98C;
+ayasii_flip = 0x801CE990;
+ayasii_targets = 0x801CE994;
+ayasii_ring_next = 0x801CE998;
+ayasii_ring = 0x801CE99C;

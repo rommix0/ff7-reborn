@@ -1,1 +1,17 @@
 // MAGIC/BARRIER.BIN
+barrier_start = 0x801B0000; // type:func
+barrier_panel_task = 0x801B0020; // type:func
+barrier_panel2_task = 0x801B0220; // type:func
+barrier_target_task = 0x801B04F4; // type:func
+barrier_target = 0x801B092C; // type:func
+barrier_flip_task = 0x801B0A90; // type:func
+barrier_begin = 0x801B0AF0; // type:func
+barrier_panel_model = 0x801B0B68;
+barrier_panel2_model = 0x801B0C3C;
+barrier_panel_place = 0x801B0C90;
+barrier_panel_draw = 0x801B0C98;
+barrier_panel2_place = 0x801B0CA8;
+barrier_panel2_draw = 0x801B0CB0;
+barrier_size = 0x801B0CC0;
+barrier_packets = 0x801B0CC4;
+barrier_packet = 0x801D0CC4;

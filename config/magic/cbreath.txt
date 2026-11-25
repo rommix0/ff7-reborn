@@ -1,1 +1,25 @@
 // MAGIC/CBREATH.BIN
+cbreath_flip_task = 0x801B0020; // type:func
+cbreath_flash_task = 0x801B008C; // type:func
+cbreath_new_dot = 0x801B0148; // type:func
+cbreath_draw_mist = 0x801B01C8; // type:func
+cbreath_mist_task = 0x801B04C8; // type:func
+cbreath_cone_task = 0x801B06A8; // type:func
+cbreath_puff_task = 0x801B083C; // type:func
+cbreath_breath_task = 0x801B0A00; // type:func
+cbreath_target = 0x801B0E54; // type:func
+cbreath_start = 0x801B0F14; // type:func
+cbreath_cone_model = 0x801B0FC8;
+cbreath_puff_model = 0x801B110C;
+cbreath_texture = 0x801B18B0;
+cbreath_flash_frames = 0x801C1914;
+cbreath_flash = 0x801C1A98;
+cbreath_cone_shade = 0x801C1AA4;
+cbreath_cone_scale = 0x801C1AA8;
+cbreath_cone = 0x801C1AB8;
+cbreath_puff_shade = 0x801C1AC8;
+cbreath_puff = 0x801C1ACC;
+cbreath_heading = 0x801C1ADC;
+cbreath_dots = 0x801C1AE0;
+cbreath_packets = 0x801C2120;
+cbreath_packet = 0x801DA120;

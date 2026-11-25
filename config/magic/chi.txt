@@ -1,1 +1,21 @@
 // MAGIC/CHI.BIN
+chi_start = 0x801B0000; // type:func
+chi_flip_task = 0x801B0028; // type:func
+chi_flash_task = 0x801B0088; // type:func
+chi_leap_task = 0x801B0140; // type:func
+chi_begin = 0x801B061C; // type:func
+chi_texture = 0x801B06D8;
+chi_flash_frames = 0x801B471C;
+chi_flash = 0x801B802C;
+chi_leap_frames = 0x801B8038;
+chi_blow_frames = 0x801B8050;
+chi_blow = 0x801B8064;
+chi_blow_wait = 0x801B8066;
+chi_target_pos = 0x801B8068;
+chi_land_pos = 0x801B8070;
+chi_target = 0x801B8078;
+chi_attacker = 0x801B807C;
+chi_packets = 0x801B8080;
+chi_packet = 0x801C8080;
+chi_targets = 0x801C8084;
+chi_targets_middle = 0x801C8088;

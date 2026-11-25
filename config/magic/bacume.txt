@@ -1,1 +1,24 @@
 // MAGIC/BACUME.BIN
+bacume_start = 0x801B0000; // type:func
+bacume_flip_task = 0x801B0020; // type:func
+bacume_draw_streak = 0x801B008C; // type:func
+bacume_draw_streaks = 0x801B0294; // type:func
+bacume_new_streak = 0x801B031C; // type:func
+bacume_spark_task = 0x801B0368; // type:func
+bacume_emitter_task = 0x801B04F8; // type:func
+bacume_ring_task = 0x801B06AC; // type:func
+bacume_target_task = 0x801B08C4; // type:func
+bacume_target = 0x801B0C9C; // type:func
+bacume_begin = 0x801B0D5C; // type:func
+bacume_texture = 0x801B0E40;
+bacume_spark = 0x801B6EC4;
+bacume_ring_shade = 0x801B6ED0;
+bacume_ring_scale = 0x801B6ED4;
+bacume_ring_draw = 0x801B6EE4;
+bacume_turn = 0x801B6EF4;
+bacume_ring_place = 0x801B6EFC;
+bacume_turn_matrix = 0x801B6F0C;
+bacume_spark_angle = 0x801B6F2C;
+bacume_streaks = 0x801B6F30;
+bacume_packets = 0x801B7ED0;
+bacume_packet = 0x801CFED0;

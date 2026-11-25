@@ -1,1 +1,22 @@
 // MAGIC/BLAVER.BIN
+blaver_start = 0x801B0000; // type:func
+blaver_flash_task = 0x801B0028; // type:func
+blaver_trail_task = 0x801B014C; // type:func
+blaver_burst_task = 0x801B03F4; // type:func
+blaver_target_task = 0x801B04C0; // type:func
+blaver_target = 0x801B067C; // type:func
+blaver_flip_task = 0x801B06D0; // type:func
+blaver_begin = 0x801B0730; // type:func
+blaver_sections = 0x801B07A0;
+blaver_trail_head = 0x801B15A0;
+blaver_texture = 0x801B15A8;
+blaver_flash_frames = 0x801BE62C;
+blaver_burst_frames = 0x801BE8C8;
+blaver_flash_sprites = 0x801BE974;
+blaver_flash_offset = 0x801BE980;
+blaver_flash_matrix = 0x801BE988;
+blaver_sword_tip = 0x801BE9B0;
+blaver_burst_sprites = 0x801BE9C8;
+blaver_trail = 0x801BE9D4;
+blaver_packets = 0x801BEAD4;
+blaver_packet = 0x801DEAD4;

@@ -1,1 +1,14 @@
 // MAGIC/BIO.BIN
+bio_bubble_task = 0x801B0000; // type:func
+bio_splash_task = 0x801B0178; // type:func
+bio_target_task = 0x801B0238; // type:func
+bio_target = 0x801B0554; // type:func
+bio_flip_task = 0x801B05E0; // type:func
+bio_start = 0x801B0640; // type:func
+bio_tim = 0x801B06C8;
+bio_bubble_book = 0x801B7728;
+bio_splash_book = 0x801B77D8;
+bio_bubble_sprites = 0x801B7870;
+bio_splash_sprites = 0x801B787C;
+bio_packets = 0x801B7888;
+bio_packet = 0x801D7888;

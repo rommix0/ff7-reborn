@@ -1,1 +1,24 @@
 // MAGIC/BEATA.BIN
+beata_flip_task = 0x801B0000; // type:func
+beata_start = 0x801B0054; // type:func
+beata_model1_task = 0x801B0074; // type:func
+beata_model2_task = 0x801B0238; // type:func
+beata_draw_streak = 0x801B03FC; // type:func
+beata_draw_motes = 0x801B0620; // type:func
+beata_init_motes = 0x801B0A04; // type:func
+beata_motes_task = 0x801B0C90; // type:func
+beata_main_task = 0x801B0E28; // type:func
+beata_setup_task = 0x801B10DC; // type:func
+beata_begin = 0x801B1184; // type:func
+beata_tim = 0x801B121C;
+beata_model1 = 0x801C133C;
+beata_model2 = 0x801C2130;
+beata_guides = 0x801C2C2C;
+beata_level = 0x801C2D2C;
+beata_packets1 = 0x801C2D30;
+beata_packets2 = 0x801CED30;
+beata_packet = 0x801DAD30;
+beata_flip = 0x801DAD34;
+beata_motes = 0x801DAD38;
+beata_targets = 0x801DBC38;
+beata_middle = 0x801DBC3C;

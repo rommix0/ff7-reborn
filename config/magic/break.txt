@@ -1,1 +1,17 @@
 // MAGIC/BREAK.BIN
+break_shape_task = 0x801B0000; // type:func
+break_shell_task = 0x801B024C; // type:func
+break_ring_task = 0x801B0440; // type:func
+break_target_task = 0x801B05E0; // type:func
+break_target = 0x801B0758; // type:func
+break_flip_task = 0x801B07F4; // type:func
+break_start = 0x801B0854; // type:func
+break_texture = 0x801B08DC;
+break_shape_turn = 0x801CD2B0;
+break_shape_draw = 0x801CD2B8;
+break_shell_draw = 0x801CD2C8;
+break_shell_matrix = 0x801CD2D8;
+break_ring_matrix = 0x801CD2F8;
+break_ring_draw = 0x801CD318;
+break_packets = 0x801CD328;
+break_packet = 0x801ED328;

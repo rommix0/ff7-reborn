@@ -1,1 +1,24 @@
 // MAGIC/DAIONPA.BIN
+daionpa_start = 0x801B0000; // type:func
+daionpa_flip_task = 0x801B0020; // type:func
+daionpa_puff_task = 0x801B008C; // type:func
+daionpa_target_ring_task = 0x801B01AC; // type:func
+daionpa_screen_ring_task = 0x801B0324; // type:func
+daionpa_ring_task = 0x801B04FC; // type:func
+daionpa_wave_task = 0x801B06E4; // type:func
+daionpa_begin = 0x801B0D98; // type:func
+daionpa_texture = 0x801B0E98;
+daionpa_puff_set = 0x801D4410;
+daionpa_puff_sprites = 0x801D441C;
+daionpa_target_ring_draw = 0x801D4434;
+daionpa_target_ring_rot = 0x801D4444;
+daionpa_screen_ring_fade = 0x801D444C;
+daionpa_screen_ring_scale = 0x801D4450;
+daionpa_screen_ring_draw = 0x801D4460;
+daionpa_ring_set = 0x801D4470;
+daionpa_ring_sprites = 0x801D447C;
+daionpa_geom_x = 0x801D44AC;
+daionpa_geom_y = 0x801D44B0;
+daionpa_packets = 0x801D44B4;
+daionpa_packet = 0x801EC4B4;
+daionpa_targets = 0x801EC4B8;

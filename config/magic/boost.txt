@@ -1,1 +1,12 @@
 // MAGIC/BOOST.BIN
+boost_start = 0x801B0000; // type:func
+boost_flash_task = 0x801B0028; // type:func
+boost_spark_task = 0x801B00E0; // type:func
+boost_target_task = 0x801B01C8; // type:func
+boost_target = 0x801B03D8; // type:func
+boost_begin = 0x801B046C; // type:func
+boost_texture = 0x801B04CC;
+boost_spark_frames = 0x801B8530;
+boost_flash_frames = 0x801B85F8;
+boost_sections = 0x801B868C;
+boost_sprites = 0x801BA264;

@@ -1,1 +1,22 @@
 // MAGIC/CLIMB.BIN
+climb_start = 0x801B0000; // type:func
+climb_ribbon_width = 0x801B0028; // type:func
+climb_segment_task = 0x801B0124; // type:func
+climb_ribbon_task = 0x801B0304; // type:func
+climb_flash_task = 0x801B07F4; // type:func
+climb_main_task = 0x801B08B4; // type:func
+climb_flip_task = 0x801B0AE4; // type:func
+climb_begin = 0x801B0B44; // type:func
+climb_texture = 0x801B0BBC;
+climb_flash_frames = 0x801B4C00;
+climb_sections = 0x801B4DFC;
+climb_ribbon_rgb = 0x801B66C0;
+climb_weapon_ends = 0x801B66C4;
+climb_ribbon_work = 0x801B66D4;
+climb_flash = 0x801B66D8;
+climb_flash_work = 0x801B66E4;
+climb_points = 0x801B66E8;
+climb_targets = 0x801B6AA8;
+climb_attacker = 0x801B6AAC;
+climb_packets = 0x801B6AB0;
+climb_packet = 0x801D6AB0;

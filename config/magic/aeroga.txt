@@ -1,1 +1,17 @@
 // MAGIC/AEROGA.BIN
+aeroga_start = 0x801B0000; // type:func
+aeroga_flip_task = 0x801B0020; // type:func
+aeroga_streak_draw = 0x801B008C; // type:func
+aeroga_streaks_draw = 0x801B04E8; // type:func
+aeroga_streak_alloc = 0x801B055C; // type:func
+aeroga_spiral_task = 0x801B05A8; // type:func
+aeroga_target_task = 0x801B0754; // type:func
+aeroga_target = 0x801B095C; // type:func
+aeroga_begin = 0x801B09F0; // type:func
+aeroga_brightness = 0x801B0A64;
+aeroga_done = 0x801B0A66;
+aeroga_colours = 0x801B0A68;
+aeroga_rises = 0x801B0A94;
+aeroga_streaks = 0x801B0AA8;
+aeroga_packets = 0x801B1A48;
+aeroga_packet = 0x801C9A48;

@@ -1,1 +1,25 @@
 // MAGIC/BRAND.BIN
+brand_start = 0x801B0020; // type:func
+brand_flash_task = 0x801B0048; // type:func
+brand_spark_task = 0x801B01B0; // type:func
+brand_column_ring_task = 0x801B02A8; // type:func
+brand_column_task = 0x801B0404; // type:func
+brand_ring_task = 0x801B0540; // type:func
+brand_target_task = 0x801B06C4; // type:func
+brand_target = 0x801B0A8C; // type:func
+brand_sound_task = 0x801B0B2C; // type:func
+brand_flip_task = 0x801B0BD8; // type:func
+brand_begin = 0x801B0C38; // type:func
+brand_texture = 0x801B0CD0;
+brand_spark_sprites_a = 0x801B4FB8;
+brand_spark_frames = 0x801B4FBC;
+brand_spark_sprites_b = 0x801B5080;
+brand_sections = 0x801B5148;
+brand_flash_sprites = 0x801B6D94;
+brand_flash_scale = 0x801B6DA0;
+brand_spark_set = 0x801B6DB0;
+brand_column_ring_draw = 0x801B6DBC;
+brand_ring_draw = 0x801B6DCC;
+brand_ring_matrix = 0x801B6DDC;
+brand_packets = 0x801B6DFC;
+brand_packet = 0x801D6DFC;

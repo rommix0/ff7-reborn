@@ -1,1 +1,26 @@
 // MAGIC/BIOGA1.BIN
+bioga1_start = 0x801B0000; // type:func
+bioga1_blob_task = 0x801B0020; // type:func
+bioga1_core_task = 0x801B03B0; // type:func
+bioga1_bubble_task = 0x801B0600; // type:func
+bioga1_bubbles_task = 0x801B0778; // type:func
+bioga1_target_task = 0x801B0958; // type:func
+bioga1_target = 0x801B0B94; // type:func
+bioga1_flip_task = 0x801B0C24; // type:func
+bioga1_begin = 0x801B0C8C; // type:func
+bioga1_tim = 0x801B0DA4;
+bioga1_palette = 0x801B0E38;
+bioga1_core_model = 0x801D0E84;
+bioga1_core_verts = 0x801D0E88;
+bioga1_core_frames = 0x801DDD88;
+bioga1_bubble_book = 0x801E1BB0;
+bioga1_blob_draw = 0x801E1C60;
+bioga1_blob_models = 0x801E1C70;
+bioga1_blob_verts = 0x801E1C80;
+bioga1_blob_matrix = 0x801E1C90;
+bioga1_core_draw = 0x801E1CB0;
+bioga1_core_matrix = 0x801E1CC0;
+bioga1_bubble_sprites = 0x801E1CE8;
+bioga1_palettes = 0x801E1CF4;
+bioga1_packets = 0x801E1EF4;
+bioga1_packet = 0x801EDEF4;

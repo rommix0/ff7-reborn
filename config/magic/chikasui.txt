@@ -1,1 +1,14 @@
 // MAGIC/CHIKASUI.BIN
+chikasui_start = 0x801B0000; // type:func
+chikasui_flip_task = 0x801B0020; // type:func
+chikasui_new_drop = 0x801B008C; // type:func
+chikasui_drops_task = 0x801B0118; // type:func
+chikasui_target_task = 0x801B05AC; // type:func
+chikasui_target = 0x801B0650; // type:func
+chikasui_begin = 0x801B0714; // type:func
+chikasui_texture = 0x801B07D4;
+chikasui_drop_sprite = 0x801B0CB4;
+chikasui_source = 0x801B0CC0;
+chikasui_packets = 0x801B0CC8;
+chikasui_packet = 0x801C8CC8;
+chikasui_drops = 0x801C8CCC;

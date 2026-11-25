@@ -1,1 +1,17 @@
 // MAGIC/BERSERK.BIN
+berserk_start = 0x801B0018; // type:func
+berserk_flash_task = 0x801B0038; // type:func
+berserk_burst_task = 0x801B0228; // type:func
+berserk_puff_task = 0x801B034C; // type:func
+berserk_target_task = 0x801B0454; // type:func
+berserk_target = 0x801B06B0; // type:func
+berserk_flip_task = 0x801B0764; // type:func
+berserk_begin = 0x801B07D0; // type:func
+berserk_tim = 0x801B0858;
+berserk_flash_model = 0x801D08D8;
+berserk_burst_book = 0x801D106C;
+berserk_puff_book = 0x801D11C4;
+berserk_flash_draw = 0x801D131C;
+berserk_flash_turn = 0x801D132C;
+berserk_packets = 0x801D1334;
+berserk_packet = 0x801EF334;
