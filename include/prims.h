@@ -34,6 +34,15 @@ typedef struct LINE_F2 {
     short x1, y1;
 } LINE_F2;
 
+typedef struct LINE_F3 {
+    unsigned int tag;
+    unsigned char r0, g0, b0, code;
+    short x0, y0;
+    short x1, y1;
+    short x2, y2;
+    unsigned int pad; /* 0x55555555, the end of the polyline */
+} LINE_F3;
+
 typedef struct LINE_F4 {
     unsigned int tag;
     unsigned char r0, g0, b0, code;

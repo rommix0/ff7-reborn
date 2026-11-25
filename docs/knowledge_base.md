@@ -274,6 +274,11 @@ A movie name found on several discs has the same contents on each, so the PC por
   `FF`, so a string runs to the next one's offset. Some maps have bytes nothing points at after the strings (12 KB in
   the `BLIN66` maps, an old table), strings that share an offset, separate empty ones, or a pointer with no room for
   a count behind it; a rebuild keeps all of it, and every map dumps and builds back byte for byte.
+- **In C** (`src/overlay/field.c`, every function named: the handlers `field_op_<name>` after the names above, their
+  table `field_ops`). The field's state at `0x8009ABF4` is `FieldState`, the save at `0x8009CBDC` `FieldSave` (its
+  `banks[0x500]` are the script variables), the 16 models at `0x80074EA4` `FieldModel` (0x84 bytes each), the
+  four dialogue windows `FieldWindow`. One quirk the C keeps: `mns2!` (`79`) clamps a result of 32,767 or less to
+  -32,768 (`if (v <= 0x7FFF) v = 0x8000`), so only an overflow survives.
 - **Checked in the lab:** Barret's "C'mon newcomer. Follow me." in `MD1STIN`, made longer, showed in the opening
   (the map 28 bytes bigger, `FIELD.BIN`'s entry moved with it), cut off by its window until the `wsize` before the
   `mes` was made wider in the script.
@@ -949,11 +954,12 @@ recovered C. Details in §7.
 | `MINI/CONDOR.BIN` (`src/overlay/condor.c`) | `0x800A037C`–`0x800BE7D8` | 148 functions: 93 in C, 55 more parked with their C |
 | `MINI/SNOBO.BIN` (`src/overlay/snobo.c`) | `0x800A0390`–`0x800BFD74` | 354 functions: 323 in C, 31 more parked with their C |
 | `MINI/SNOBO2.BIN` (`src/overlay/snobo2.c`) | `0x800A0448`–`0x800B8260` | 481 functions: 449 in C, 32 more parked with their C |
+| `FIELD/FIELD.BIN` (`src/overlay/field.c`) | `0x800A1368`–`0x800DA5B8` | 435 functions: 381 in C, 51 more parked with their C, and its copies of `HIGHWAY.BIN`'s three hand-written figure drawers still asm |
 
 Not recovered yet: 12 of the exe's game functions, 20 menu functions, `DSCHANGE.X`'s disc prompt, 7 functions of
 `BATINI.X` and `BATRES.X`, `ENDING.X`'s star field, 29 functions of `JET.BIN`, 52 of `SUBMAR.BIN`, 28 of
-`HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN` and 32 of `SNOBO2.BIN`, parked or kept
-as asm (§7), and every other overlay: `BATTLE.X`, field, world, the 289 `MAGIC/*.BIN`
+`HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN`, 32 of `SNOBO2.BIN` and 54 of
+`FIELD.BIN`, parked or kept as asm (§7), and every other overlay: `BATTLE.X`, world, the 289 `MAGIC/*.BIN`
 effects, `BATTLE/TITLE.BIN` (probably the title screen).
 
 ### PC vs PS1
@@ -2366,6 +2372,19 @@ same set). They give the original module and file split, and the staff folders b
   types, with SNOBO2's layouts where they changed (`Segment`, `Joint`, the skeleton). An object's update gets the
   course drawer's work too; most ignore it, so `Tmpl.update` keeps one argument and the loop calls through a cast.
   Parked (32): register choice and scheduling, mostly the twins of `SNOBO.BIN`'s parked functions.
+- **`FIELD.BIN`** is one object: GCC 2.6.3 at `-O2 -G0` without `-fforce-addr`, ASPSX 2.21 with its divide checks
+  (its 1,774 indexed loads of a global are all 2.21's `addiu $at` and a load at 0). Its jump tables sit at 0 mod 8 in
+  some stretches of the rodata and at 4 in others, with a zero word before some functions' first table: the game's
+  assembler aligned them within each source file, but where the alignment changes gives no believable file
+  boundaries (once inside the main loop, once inside the figure code, one file in `HIGHWAY.BIN`). So
+  `tools/jtbl_align.py` places each table at its stretch's alignment (`JTBL_ALIGN = 0:0,24:4,E0:0,104:4,FF8:0`),
+  counting the rodata of the asm the file includes. 56 rodata items read by two functions are `static const` at
+  their place. The figure code is `HIGHWAY.BIN`'s (11 functions the same instructions), its three hand-written
+  drawers asm here too. Six calls match only through the caller's own view of the callee's prototype (`VIEW`), as the
+  game called them undeclared. cc1 carries state from one function to the next: `field_light_figure` matches alone
+  but not after `field_setup_part_prims` (parked for that). Parked (51): register choice and scheduling. On the PC
+  the operand readers and writers, the compares and `kawai` set values the game leaves unset, and the `int`
+  functions that return nothing return 0.
 
 **Main exe layout** (splat's guess, corrected by hand):
 

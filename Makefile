@@ -19,7 +19,7 @@ MENUS := chngmenu patymenu bginmenu limtmenu statmenu cnfgmenu formmenu namemenu
 OVERLAYS := dschange:FIELD/DSCHANGE.X ending:FIELD/ENDING.X batini:BATTLE/BATINI.X.dec batres:BATTLE/BATRES.X.dec \
 	jet:MINI/JET.BIN.dec submar:MINI/SUBMAR.BIN.dec \
 	highway:MINI/HIGHWAY.BIN.dec chocobo:MINI/CHOCOBO.BIN.dec condor:MINI/CONDOR.BIN.dec snobo:MINI/SNOBO.BIN.dec \
-	snobo2:MINI/SNOBO2.BIN.dec
+	snobo2:MINI/SNOBO2.BIN.dec field:FIELD/FIELD.BIN.dec
 # Every module the build relinks, as its config's path:the file it rebuilds.
 MODULES := $(foreach m,$(MENUS),menu/$(m):MENU/$(shell echo $(m) | tr a-z A-Z).MNU) $(addprefix overlay/,$(OVERLAYS))
 MODULE_FILES := $(foreach m,$(MODULES),build/$(word 2,$(subst :, ,$(m))))
@@ -101,7 +101,7 @@ build/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	cpp -P -undef -nostdinc -D__GNUC__=2 -Iinclude $< > build/src/$*.i
 	toolchain/gcc-$(GCC)/cc1 -quiet $(CFLAGS) build/src/$*.i -o build/src/$*.s
-	$(if $(JTBL_ALIGN),$(PYTHON) tools/jtbl_align.py build/src/$*.s)
+	$(if $(JTBL_ALIGN),$(PYTHON) tools/jtbl_align.py build/src/$*.s $(JTBL_ALIGN))
 	$(PYTHON) toolchain/maspsx/maspsx.py --aspsx-version=$(ASPSX) $(MASPSXFLAGS) < build/src/$*.s > build/src/$*.ms
 	$(CROSS)as $(ASFLAGS) build/src/$*.ms -o $@
 
@@ -242,6 +242,13 @@ build/src/overlay/snobo2.o: ASPSX = 2.34
 build/src/overlay/snobo2.o: GCC = 2.6.3
 build/src/overlay/snobo2.o: MASPSXFLAGS = --expand-div
 build/src/overlay/snobo2.o: CFLAGS = -O2 -G0
+# FIELD.BIN: GCC 2.6.3 and ASPSX 2.21 (an indexed global load becomes `addiu $at` and a load at 0) with its
+# divide checks. Its jump tables sit at 0 or 4 mod 8 by stretches of its rodata (tools/jtbl_align.py).
+build/src/overlay/field.o: ASPSX = 2.21
+build/src/overlay/field.o: GCC = 2.6.3
+build/src/overlay/field.o: MASPSXFLAGS = --expand-div
+build/src/overlay/field.o: CFLAGS = -O2 -G0
+build/src/overlay/field.o: JTBL_ALIGN = 0:0,24:4,E0:0,104:4,FF8:0
 # BATRES.X: ASPSX 2.34 (indexed loads fold into `%lo`) with its divide checks, like NAMEMENU's level-up code.
 build/src/overlay/batres.o: ASPSX = 2.34
 build/src/overlay/batres.o: MASPSXFLAGS = --expand-div

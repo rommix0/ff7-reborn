@@ -1,0 +1,46 @@
+# splat config for FIELD/FIELD.BIN, the field engine, run at 0x800A0000. The disc's file is
+# packed; this is it unpacked (FIELD.BIN.dec). Started from tools/module_yaml.py's.
+name: FIELD.BIN
+sha1: 9d4dc1688526f48a5e0706228e6a751d01871396
+options:
+  basename: field
+  target_path: disks/FIELD/FIELD.BIN.dec
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/overlay/field
+  src_path: src/overlay
+  build_path: build
+  ld_script_path: build/overlay/field.ld
+  undefined_funcs_auto_path: build/overlay/field_undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/overlay/field_undefined_syms_auto.txt
+  symbol_addrs_path:
+    - config/symbols.main.txt
+    - config/symbols.main.psyq.txt
+    - config/symbols.field.txt
+
+  find_file_boundaries: False
+  gp_value: 0x80062D44
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  generate_asm_macros_files: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  subalign: 4
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: field
+    type: code
+    start: 0
+    vram: 0x800A0000
+    subsegments:
+      - [0x0, .rodata, field]
+      - [0x1368, c, field]
+      - [0x3A5B8, data]
+  - [0x40748]
