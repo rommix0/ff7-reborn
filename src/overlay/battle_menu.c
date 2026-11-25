@@ -331,13 +331,13 @@ void battle_set_prim_buffer(void);
 void battle_update_target_cursor(unsigned int *ot);
 void battle_draw_windows(unsigned int *ot);
 void battle_menu_frame(void);
-void battle_atb_frame_38FC(void);
+void battle_atb_frame(void);
 void InitGeom(void);
 void SetGeomOffset(int x, int y);
 void SetGeomScreen(int h);
 void SetDefDispEnv(DISPENV *env, int x, int y, int w, int h);
 int battle_slot_title_width(void);
-void battle_draw_cursor_hand_9FA4(unsigned int *ot, short x, short y);
+void battle_draw_target_hand(unsigned int *ot, short x, short y);
 void battle_save_cursor_back(unsigned int *ot, short x, short y);
 void battle_restore_cursor_back(unsigned int *ot, int x, int y);
 void battle_draw_target_cursor(unsigned int *ot, short i);
@@ -350,11 +350,11 @@ void SetSprt8(void *text);
 void SetSprt16(void *text);
 void SetTile(TILE *p);
 void func_80044A68(void *p, int dfe, int dtd, int tpage, RECT *tw);
-void battle_draw_cursor_hand_2864(unsigned char i);
+void battle_draw_enemy_marker(unsigned char i);
 void battle_draw_window_text(unsigned int *ot, short win, unsigned char kind, unsigned short id, int unused);
 void func_80026A00(unsigned int *ot);
 void func_80026F44(int x, int y, unsigned char *text, int color);
-void battle_draw_party_window_2098(void);
+void battle_draw_party_window(void);
 void battle_draw_command_menu(void);
 void battle_draw_item_list(void);
 void battle_draw_magic_list(void);
@@ -362,7 +362,7 @@ void battle_draw_eskill_list(void);
 void battle_draw_summon_list(void);
 void battle_draw_limit_list(void);
 void battle_draw_gil_window(void);
-void battle_draw_party_window_4394(void);
+void battle_draw_restore_window(void);
 void battle_draw_list9(void);
 void battle_limit_slots(void);
 void battle_draw_slot_reels(void);
@@ -385,7 +385,7 @@ int battle_issue_command(void);
 void func_800264A8(MenuCursor *cursor);
 void battle_target_start(void);
 void battle_sound_2b(unsigned short id);
-void battle_nothing_CF58(void);
+void battle_on_limit_ready(void);
 void battle_gauges_update(void);
 short battle_menu_list_first(void);
 void battle_window_open(short x, short y, short win);
@@ -422,7 +422,7 @@ void battle_draw_item_icon(short x, short y, int id);
 void battle_window_clip(short win);
 void battle_draw_mp_window(int x, int y, int kind);
 void func_80028930(short x, short y, short w, short h);
-int battle_abs_5960(int x);
+int battle_abs(int x);
 int func_8002603C(unsigned char materia);
 int battle_materia_kind_is(int kind, int x);
 int battle_last_member_id(void);
@@ -437,7 +437,7 @@ void battle_view_matrix(MATRIX *m, SVECTOR *eye, SVECTOR *rot);
 void battle_look_at(MATRIX *m, SVECTOR *eye, SVECTOR *at, VECTOR *up);
 void battle_look_at2(MATRIX *m, SVECTOR *eye, SVECTOR *at, VECTOR *up);
 void battle_nothing_8A04(void);
-int battle_abs_8A0C(int n);
+int battle_abs2(int n);
 void battle_nothing2_8A24(void);
 void battle_list_clear(void);
 void battle_list_add(int x);
@@ -454,52 +454,52 @@ void battle_show_message(short a);
 void battle_draw_help(unsigned int *ot);
 void battle_menu_reset(void);
 void battle_manipulate_select(void);
-void battle_nothing_E5D8(void);
-void battle_nothing_E5E0(void);
-void battle_nothing_E5E8(void);
-void battle_nothing_E5F0(void);
-void battle_nothing_E5F8(void);
-void battle_nothing_E600(void);
-void battle_nothing_E608(void);
-void battle_nothing_E610(void);
+void battle_manipulate_spare(void);
+void battle_window_open_none(void);
+void battle_window_spare_none(void);
+void battle_window_frame_none(void);
+void battle_restore_window_open(void);
+void battle_restore_window_frame(void);
+void battle_restore_window_spare(void);
+void battle_party_window_open(void);
 void battle_menu_update(void);
-void battle_nothing_E910(void);
+void battle_party_window_spare(void);
 void battle_coin_open(void);
 void battle_coin_select(void);
-void battle_nothing_EB10(void);
+void battle_coin_spare(void);
 void battle_command_menu_open(void);
 void battle_command_menu(void);
-void battle_nothing_F244(void);
+void battle_command_menu_spare(void);
 void battle_item_menu_open(void);
 void battle_item_select(void);
-void battle_nothing_F528(void);
+void battle_item_menu_spare(void);
 void battle_magic_menu_open(void);
 void battle_magic_select(void);
-void battle_nothing_F7BC(void);
-void battle_nothing_F7C4(void);
+void battle_magic_menu_spare(void);
+void battle_change_open(void);
 void battle_change_select(void);
-void battle_nothing_F8F0(void);
-void battle_nothing_F8F8(void);
+void battle_change_spare(void);
+void battle_defend_open(void);
 void battle_defend_select(void);
-void battle_nothing_F9F0(void);
+void battle_defend_spare(void);
 void battle_summon_menu_open(void);
 void battle_summon_select(void);
-void battle_nothing_FC38(void);
+void battle_summon_menu_spare(void);
 void battle_eskill_menu_open(void);
 void battle_eskill_select(void);
-void battle_nothing_FFDC(void);
+void battle_eskill_menu_spare(void);
 void battle_limit_menu_open(void);
 void battle_limit_select(void);
-void battle_nothing_026C(void);
-void sub_800E0274(void);
+void battle_limit_menu_spare(void);
+void battle_tifa_slots_open(void);
 void battle_tifa_slots_select(void);
-void battle_nothing_03C8(void);
-void sub_800E03D0(void);
+void battle_tifa_slots_spare(void);
+void battle_cait_slots_open(void);
 void battle_cait_slots_select(void);
-void battle_nothing_0528(void);
+void battle_cait_slots_spare(void);
 void battle_arena_prompt_open(void);
 void battle_arena_prompt(void);
-void battle_nothing_078C(void);
+void battle_arena_prompt_spare(void);
 void battle_yes_no_open(void);
 void battle_yes_no(void);
 void battle_menu_init(void);
@@ -610,7 +610,7 @@ void battle_nothing_8A04(void)
 {
 }
 
-int battle_abs_8A0C(int n)
+int battle_abs2(int n)
 {
     int r = n;
 
@@ -743,7 +743,7 @@ int battle_show_frame(void)
         battle_sound_id(D_80062D99 ? 0x99 : 0x98);
     }
     if (!D_80062D99)
-        battle_atb_frame_38FC();
+        battle_atb_frame();
     return ++D_800F1998;
 }
 #else
@@ -960,7 +960,7 @@ void battle_cursor_reset(void)
     D_800FAFF0 = -0x100;
 }
 
-void battle_draw_cursor_hand_9FA4(unsigned int *ot, short x, short y)
+void battle_draw_target_hand(unsigned int *ot, short x, short y)
 {
     setlen(&D_800F516C[D_800F1994], 4);
     setcode(&D_800F516C[D_800F1994], 0x64);
@@ -1196,7 +1196,7 @@ void battle_draw_target_cursor(unsigned int *ot, short i)
     }
     if (!D_800F311C) {
         if ((unsigned short)x < 0x128 && y >= 0x10 && y < 0xA6)
-            battle_draw_cursor_hand_9FA4(ot, x, y);
+            battle_draw_target_hand(ot, x, y);
         if ((unsigned short)x < 0x128 && y >= 0x10 && y < 0xA6)
             battle_save_cursor_back(ot, x, y);
         D_800FAFEC = (short)x;
@@ -1205,7 +1205,7 @@ void battle_draw_target_cursor(unsigned int *ot, short i)
         return;
     }
     if ((unsigned short)x < 0x128 && y >= 0x10 && y < 0xA6)
-        battle_draw_cursor_hand_9FA4(ot, x, y);
+        battle_draw_target_hand(ot, x, y);
     if ((unsigned short)x < 0x128 && y >= 0x10 && y < 0xA6)
         battle_save_cursor_back(ot, x, y);
     if (D_800FAFEC >= 0 && D_800FAFEC < 0x128 && D_800FAFF0 >= 0x10 && D_800FAFF0 < 0xA6)
@@ -1507,7 +1507,7 @@ void battle_draw_window_text(unsigned int *ot, short win, unsigned char kind, un
 INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle_menu", battle_draw_window_text);
 #endif
 
-void battle_nothing_CF58(void)
+void battle_on_limit_ready(void)
 {
 }
 
@@ -1542,7 +1542,7 @@ void battle_draw_help(unsigned int *ot)
     if (D_8009D302 & 0x40) {
         for (i = 4; i < 0xC; i++) {
             if (scene.active2 >> i & 1)
-                battle_draw_cursor_hand_2864(i);
+                battle_draw_enemy_marker(i);
         }
     }
     if (D_800F1E4F) {
@@ -1649,7 +1649,7 @@ void battle_draw_window_contents(unsigned int *ot, short win)
     func_80026A00(ot);
     switch (win) {
     case 0:
-        battle_draw_party_window_2098();
+        battle_draw_party_window();
         break;
     case 1:
         VIEW_ARGS(battle_draw_command_menu, void (*)(void *))(((unsigned char (*)[0x240])D_800F90B4)[D_800F38A0]);
@@ -1683,7 +1683,7 @@ void battle_draw_window_contents(unsigned int *ot, short win)
         battle_draw_gil_window();
         break;
     case 0x15:
-        battle_draw_party_window_4394();
+        battle_draw_restore_window();
         break;
     case 0x13:
         battle_draw_list9();
@@ -1957,35 +1957,35 @@ void battle_manipulate_select(void)
         VIEW(battle_sound_30_now, void (*)(int))(3);
 }
 
-void battle_nothing_E5D8(void)
+void battle_manipulate_spare(void)
 {
 }
 
-void battle_nothing_E5E0(void)
+void battle_window_open_none(void)
 {
 }
 
-void battle_nothing_E5E8(void)
+void battle_window_spare_none(void)
 {
 }
 
-void battle_nothing_E5F0(void)
+void battle_window_frame_none(void)
 {
 }
 
-void battle_nothing_E5F8(void)
+void battle_restore_window_open(void)
 {
 }
 
-void battle_nothing_E600(void)
+void battle_restore_window_frame(void)
 {
 }
 
-void battle_nothing_E608(void)
+void battle_restore_window_spare(void)
 {
 }
 
-void battle_nothing_E610(void)
+void battle_party_window_open(void)
 {
 }
 
@@ -2003,7 +2003,7 @@ void battle_menu_update(void)
             VIEW(battle_sound_30_now, void (*)(int))(2);
         for (i = 0; i < 3; i++)
             if ((changed >> i) & 1)
-                VIEW_ARGS(battle_nothing_CF58, void (*)(int))(D_8009CBDC[i]);
+                VIEW_ARGS(battle_on_limit_ready, void (*)(int))(D_8009CBDC[i]);
     }
     D_800F3150 = scene.limits;
     if (D_80062D7E & 2) {
@@ -2046,7 +2046,7 @@ void battle_menu_update(void)
     }
 }
 
-void battle_nothing_E910(void)
+void battle_party_window_spare(void)
 {
 }
 
@@ -2094,7 +2094,7 @@ void battle_coin_select(void)
     }
 }
 
-void battle_nothing_EB10(void)
+void battle_coin_spare(void)
 {
 }
 
@@ -2256,7 +2256,7 @@ void battle_command_menu(void)
     }
 }
 
-void battle_nothing_F244(void)
+void battle_command_menu_spare(void)
 {
 }
 
@@ -2329,7 +2329,7 @@ void battle_item_select(void)
     }
 }
 
-void battle_nothing_F528(void)
+void battle_item_menu_spare(void)
 {
 }
 
@@ -2395,11 +2395,11 @@ void battle_magic_select(void)
     }
 }
 
-void battle_nothing_F7BC(void)
+void battle_magic_menu_spare(void)
 {
 }
 
-void battle_nothing_F7C4(void)
+void battle_change_open(void)
 {
 }
 
@@ -2431,11 +2431,11 @@ void battle_change_select(void)
     }
 }
 
-void battle_nothing_F8F0(void)
+void battle_change_spare(void)
 {
 }
 
-void battle_nothing_F8F8(void)
+void battle_defend_open(void)
 {
 }
 
@@ -2458,7 +2458,7 @@ void battle_defend_select(void)
     }
 }
 
-void battle_nothing_F9F0(void)
+void battle_defend_spare(void)
 {
 }
 
@@ -2521,7 +2521,7 @@ void battle_summon_select(void)
     }
 }
 
-void battle_nothing_FC38(void)
+void battle_summon_menu_spare(void)
 {
 }
 
@@ -2581,7 +2581,7 @@ void battle_eskill_select(void)
     }
 }
 
-void battle_nothing_FFDC(void)
+void battle_eskill_menu_spare(void)
 {
 }
 
@@ -2647,11 +2647,11 @@ void battle_limit_select(void)
     }
 }
 
-void battle_nothing_026C(void)
+void battle_limit_menu_spare(void)
 {
 }
 
-void sub_800E0274(void)
+void battle_tifa_slots_open(void)
 {
     battle_slots_init();
 }
@@ -2687,11 +2687,11 @@ void battle_tifa_slots_select(void)
     }
 }
 
-void battle_nothing_03C8(void)
+void battle_tifa_slots_spare(void)
 {
 }
 
-void sub_800E03D0(void)
+void battle_cait_slots_open(void)
 {
     battle_slots_reset();
 }
@@ -2727,7 +2727,7 @@ void battle_cait_slots_select(void)
     }
 }
 
-void battle_nothing_0528(void)
+void battle_cait_slots_spare(void)
 {
 }
 
@@ -2784,7 +2784,7 @@ void battle_arena_prompt(void)
     }
 }
 
-void battle_nothing_078C(void)
+void battle_arena_prompt_spare(void)
 {
 }
 
@@ -3197,7 +3197,7 @@ void battle_draw_menu_text(int y, int i)
     VIEW(func_80027354, void (*)(int, int, unsigned char *, int))(0xB0, y, D_800F3184[i], 3);
 }
 
-void battle_draw_party_window_2098(void)
+void battle_draw_party_window(void)
 {
     PartyMember *party = members;
     RECT tw;
@@ -3654,7 +3654,7 @@ void battle_draw_gil_window(void)
 
 #ifdef NON_MATCHING
 /* Name call's argument order (colour loaded before the name in the game); registers. */
-void battle_draw_party_window_4394(void)
+void battle_draw_restore_window(void)
 {
     Gauge bar;
     PartyMember *m = members;
@@ -3743,7 +3743,7 @@ void battle_draw_party_window_4394(void)
     }
 }
 #else
-INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle_menu", battle_draw_party_window_4394);
+INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle_menu", battle_draw_restore_window);
 #endif
 
 #ifdef NON_MATCHING
@@ -4056,7 +4056,7 @@ int battle_cait_reel_stopped(void)
     return D_800F381C[D_80163604];
 }
 
-int battle_abs_5960(int x)
+int battle_abs(int x)
 {
     if (x < 0)
         x = -x;
@@ -4090,7 +4090,7 @@ void battle_cait_slots(void)
             for (j = 0; j < 4; j++) {
                 next = &prim_next;
                 pos = D_800F3808[i];
-                k = battle_abs_5960((j - (pos / 8 + 1)) % 3);
+                k = battle_abs((j - (pos / 8 + 1)) % 3);
                 sym = D_800F5778[i * 3 + k] >> 24;
                 u = sym % 5 * 32;
                 v = sym / 5 * 32;
@@ -4130,7 +4130,7 @@ void battle_cait_slots(void)
         break;
     case 3:
         func_80026F44(0x89, 0x1C, D_800F34E8[0], 7);
-        k = battle_abs_5960((1 - D_800F3808[D_80163604] / 8) % 3);
+        k = battle_abs((1 - D_800F3808[D_80163604] / 8) % 3);
         func_80026F44(0x55, 0xC, D_800F34E8[(D_800F5778[D_80163604 * 3 + k] >> 24) + 1], D_800F1998 & 7);
         break;
     case 5:
@@ -4219,12 +4219,12 @@ void battle_cait_payout(void)
     int total, sym, character, place, i;
 
     total = won[0] + (won[1] << 8) + (won[2] << 16) + (won[3] << 24);
-    total += D_800F5778[last * 3 + battle_abs_5960((1 - *pos / 8) % 3)] & 0xFFFFFF;
+    total += D_800F5778[last * 3 + battle_abs((1 - *pos / 8) % 3)] & 0xFFFFFF;
     won[1] = total >> 8;
     won[2] = total >> 16;
     won[0] = total;
     won[3] = total >> 24;
-    sym = (signed char)(D_800F5778[last * 3 + battle_abs_5960((1 - *pos / 8) % 3)] >> 24);
+    sym = (signed char)(D_800F5778[last * 3 + battle_abs((1 - *pos / 8) % 3)] >> 24);
     character = battle_last_member_id();
     place = battle_last_member_slot();
     D_800F9DA0 = 0;
@@ -4287,7 +4287,7 @@ void battle_cait_payout(void)
     func_80020058(place);
     member_update(place);
     for (i = 0; i < D_80163604; i++) {
-        switch ((signed char)(D_800F5778[i * 3 + battle_abs_5960((1 - D_800F3808[i] / 8) % 3)] >> 24)) {
+        switch ((signed char)(D_800F5778[i * 3 + battle_abs((1 - D_800F3808[i] / 8) % 3)] >> 24)) {
         case 7:
             D_800F9DA0 |= 0x20;
             break;

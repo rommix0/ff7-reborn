@@ -751,8 +751,8 @@ extern unsigned char D_800EEACC[];
 extern unsigned char D_800FAFD8;
 extern unsigned char D_800EEB24;
 void battle_proc_flash(), battle_proc_xform_script(), battle_fade_white_task(), battle_move_turn(), battle_move_rise(), battle_move_run(), battle_move_slide();
-void battle_tumble_task(), battle_move_jump(), battle_leap_step(), battle_move_curve(), battle_task_hit(), sub_800D0578(), sub_800D061C();
-void battle_proc_sound(), battle_task_wait_effect(), sub_800D0760(), battle_proc_end_flag();
+void battle_tumble_task(), battle_move_jump(), battle_leap_step(), battle_move_curve(), battle_task_hit(), battle_bone_effect_task(), battle_actor_effect_task();
+void battle_proc_sound(), battle_task_wait_effect(), battle_name_window_task(), battle_proc_end_flag();
 
 #define SCRIPT_BYTE() (sc->script[D_801518E4[actor].pc++])
 
@@ -826,7 +826,7 @@ void battle_queue_message(short id, unsigned char delay, unsigned char frames, s
 int battle_task_start(void (*fn)(void));
 void battle_lift_effect_task(void);
 void battle_start_action(void);
-void battle_queue_hit_79F0(void);
+void battle_add_action_target(void);
 void battle_gather_actor_masks(void);
 void battle_clear_hits(void);
 void SetGeomScreen(int h);
@@ -865,7 +865,7 @@ void battle_camera_update(short cam, short x);
 void battle_camera_choose(short cam);
 void battle_fade_all_palettes(void);
 void battle_read_fanfare(void);
-void sub_800BB864(void);
+void battle_load_end_music(void);
 short battle_find_id(int id);
 void battle_fill_actor_task(int n, int slot);
 void battle_task_hit2(void);
@@ -909,7 +909,7 @@ void battle_sound_a0(void);
 void PadStop(void);
 void StopCallback(void);
 void SystemError(int c, int code);
-void battle_camera_return_1104(void);
+void battle_camera_ease_back(void);
 void battle_camera_take_channel(short ch);
 void battle_run_target_script(unsigned char ch, short unused, short cam);
 void battle_run_eye_script(unsigned char ch, short unused, short cam);
@@ -929,7 +929,7 @@ int rsin(int a);
 int rcos(int a);
 int SquareRoot0(int a);
 int ratan2(int y, int x);
-void battle_camera_return_C72C(void);
+void battle_camera_return(void);
 void battle_camera_from_setup(void);
 void battle_eye_at_bone(short actor, short bone, short ch, unsigned char turn);
 void battle_eye_ease_to_bone(short actor, unsigned char ch, unsigned char *script, unsigned char turn);
@@ -971,7 +971,7 @@ void battle_turn_task_step(unsigned char k);
 void battle_tumble_task_step(unsigned char k);
 void battle_stretch_task_step(unsigned char k);
 void battle_rock_end_step(unsigned char k);
-void battle_rock_task_3DE4(void);
+void battle_rock_task(void);
 void battle_flatten_task_step(unsigned char k);
 void battle_flatten2_task_step(unsigned char k);
 void *battle_flash_screen(unsigned char a, unsigned char b, unsigned char c);
@@ -1057,7 +1057,7 @@ void battle_start_hit_motion_place(short actor, int x);
 void battle_move_walk(void);
 void battle_show_name_window(short a, short b);
 void func_801B0040(int targets, unsigned char actor);
-void sub_800D0AD4(void);
+void battle_delayed_sound_task(void);
 void battle_sound_c1(void);
 void func_801B037C(int targets, unsigned char attacker);
 void battle_wait_nops(void);
@@ -1100,7 +1100,7 @@ void battle_fade_task(void);
 void battle_ease_task(void);
 void battle_each_target_task(void);
 int battle_pan_of(SVECTOR *v);
-BattleHitRequest *battle_queue_hit_4FA8(int kind);
+BattleHitRequest *battle_new_hit_request(int kind);
 void battle_hits_task(void);
 void battle_hit_list_task(void);
 void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
@@ -1128,7 +1128,7 @@ void battle_start_sprite(SVECTOR *pos, short x, short y);
 void battle_splash_task(void);
 void battle_matrix_position(MATRIX *src, SVECTOR *out);
 void battle_weapon_flash_task(void);
-void battle_rock_task_7368(void);
+void battle_debris_task(void);
 void battle_weapon_rocks_task(void);
 void battle_weapon_rocks(int x4, int actor, MATRIX *bone, int y, int start, int count);
 int battle_offscreen_tri(int xy0, int xy1, int xy2);
@@ -1165,7 +1165,7 @@ void battle_sound_30_now(unsigned short x);
 void battle_sound_2b(unsigned short id);
 void battle_fill_test_queue(void);
 void battle_check_packet_overflow(void);
-void battle_draw_cursor_hand_2864(unsigned char i);
+void battle_draw_enemy_marker(unsigned char i);
 void battle_wait_flag(void);
 void battle_load_action_model(void);
 void battle_proc_end_flag(void);
@@ -1181,10 +1181,10 @@ void battle_move_run(void);
 void battle_move_curve(void);
 void battle_move_jump(void);
 void battle_leap_step(void);
-void sub_800D0578(void);
-void sub_800D061C(void);
+void battle_bone_effect_task(void);
+void battle_actor_effect_task(void);
 void battle_task_wait_effect(void);
-void sub_800D0760(void);
+void battle_name_window_task(void);
 void battle_nothing_0A44(void);
 void battle_start_module_40(void);
 void battle_queue_store_image(RECT *rect, void *p);
@@ -1206,7 +1206,7 @@ int battle_count_targets(int mask);
 int battle_effect_size(int actor);
 void battle_sound(int first, ...);
 int battle_pan_of_targets(int mask);
-void battle_hit_target_5774(int target);
+void battle_queue_target_hit(int target);
 void battle_flash(void);
 void battle_splash(SVECTOR *pos);
 void battle_weapon_rocks_both(int x4, int actor, int start, int count);
@@ -2311,7 +2311,7 @@ void battle_run_action_queue(void)
                 battle_start_action();
                 D_800F9774 = 0;
                 while (D_800FA9D0[D_80163798[D_801590E0].xA].actor != -1) {
-                    battle_queue_hit_79F0();
+                    battle_add_action_target();
                     D_80163798[D_801590E0].xA++;
                 }
                 D_801517BC = 1;
@@ -2332,7 +2332,7 @@ void battle_run_action_queue(void)
                 D_800F9774 = 0;
                 while (D_800FA9D0[D_80163798[D_801590E0].xA].actor != -1) {
                     D_800FAFE0 = D_800FA9D0[D_80163798[D_801590E0].xA].x1;
-                    battle_queue_hit_79F0();
+                    battle_add_action_target();
                     if (D_800F9774 == 1) {
                         D_80161EEC = D_800F99E8 = D_800FA6D4 = D_800FA9D0[D_80163798[D_801590E0].xA].actor;
                         if (D_800FA9D0[D_80163798[D_801590E0].xA].x2 == 9)
@@ -2388,7 +2388,7 @@ void battle_clear_hits(void)
     }
 }
 
-void battle_queue_hit_79F0(void)
+void battle_add_action_target(void)
 {
     D_801517F0[D_800F9774] = D_80163CC0[D_800F9774].place = D_800FA9D0[D_80163798[D_801590E0].xA].actor;
     D_80163CC0[D_800F9774].flags = D_800FA9D0[D_80163798[D_801590E0].xA].flags;
@@ -2619,7 +2619,7 @@ void battle_check_end_cameras(void)
         battle_start_camera();
     }
     if (!D_801590D8 && D_80163B80) {
-        sub_800BB864();
+        battle_load_end_music();
         D_801590D8 = 1;
     }
     if (D_800F9D9C != 100 && (D_800707BE & 8)) {
@@ -3413,7 +3413,7 @@ void battle_read_fanfare(void)
     }
 }
 
-void sub_800BB864(void)
+void battle_load_end_music(void)
 {
     cd_read(0x77E6, 0x800, (void *)0x801D0000, battle_play_loaded_music);
     battle_cd_step();
@@ -3805,9 +3805,9 @@ void battle_task16_run(void)
     D_800F8360 = 0;
 }
 
-void battle_camera_return_C72C(void)
+void battle_camera_return(void)
 {
-    battle_camera_return_1104();
+    battle_camera_ease_back();
     VIEW(battle_camera_take_channel, void (*)(int))(3);
 }
 
@@ -3870,7 +3870,7 @@ void battle_camera_choose(short cam)
     }
     if (D_800F7DE4 == 1 && scene.setup.area != 0x4E) {
     other:
-        battle_camera_return_C72C();
+        battle_camera_return();
         return;
     }
 scripted:
@@ -4675,7 +4675,7 @@ void battle_camera_scale_offset(short actor, unsigned char ch, unsigned char tur
     CAM_Z = rcos(a) * r >> 12;
 }
 
-void battle_camera_return_1104(void)
+void battle_camera_ease_back(void)
 {
     short ex = D_80158D00.x, ey = D_80158D00.y, ez = D_80158D00.z;
     short tx, ty, tz;
@@ -5056,7 +5056,7 @@ void *battle_draw_menu_sprite(unsigned int *ot, short x, short y, int u, unsigne
 INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle_scene", battle_draw_menu_sprite);
 #endif
 
-void battle_draw_cursor_hand_2864(unsigned char i)
+void battle_draw_enemy_marker(unsigned char i)
 {
     if (D_80163C7C != 4 || D_800FAFDC || D_801620A4)
         return;
@@ -5347,7 +5347,7 @@ void battle_stretch_task(void)
 #ifdef NON_MATCHING
 /* Only the frame size (0x28 vs 0x20): `short k` gives the game's code but GCC 2.6.3 reserves 8 more stack bytes;
  * `int k` gives the frame but a different register for k. */
-void battle_rock_task_3DE4(void)
+void battle_rock_task(void)
 {
     short k = D_801590D4;
     int a = D_801621F0[k].p.x8;
@@ -5365,7 +5365,7 @@ void battle_rock_task_3DE4(void)
     D_801621F0[k].p.x4--;
 }
 #else
-INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle_scene", battle_rock_task_3DE4);
+INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle_scene", battle_rock_task);
 #endif
 
 void battle_rock_end_step(unsigned char k)
@@ -5399,7 +5399,7 @@ void battle_rock_task_start(void)
         D_80162978[k].t.x2++;
         a = D_80162978[k].t.x8;
         battle_play_actor_sound(a, 0x1C0, D_80162978[k].t.x6);
-        n = battle_task60_start(battle_rock_task_3DE4);
+        n = battle_task60_start(battle_rock_task);
         D_801621F0[n].p.x8 = a;
         D_801621F0[n].p.x4 = 0x40;
         D_801621F0[n].p.xA = D_801518E4[a].node.pos.vz;
@@ -7082,7 +7082,7 @@ void battle_run_action_script(short actor, unsigned char **scripts, void *a2, vo
             case 0xD7:
                 SI[0] = SCRIPT_BYTE();
                 SI[1] = SCRIPT_BYTE();
-                sc->x2A = battle_task60_start(sub_800D0578);
+                sc->x2A = battle_task60_start(battle_bone_effect_task);
                 D_801621F0[sc->x2A].t.x4 = SI[0];
                 D_801621F0[sc->x2A].t.x6 = SI[1];
                 D_801621F0[sc->x2A].t.x8 = actor;
@@ -7090,7 +7090,7 @@ void battle_run_action_script(short actor, unsigned char **scripts, void *a2, vo
             case 0xD8: /* delay id: a sound */
                 SI[0] = SCRIPT_BYTE();
                 SI[1] = battle_script_read16(actor, sc->script);
-                sc->x2A = battle_task60_start(sub_800D061C);
+                sc->x2A = battle_task60_start(battle_actor_effect_task);
                 D_801621F0[sc->x2A].t.x4 = SI[0];
                 D_801621F0[sc->x2A].t.x6 = SI[1];
                 break;
@@ -7341,12 +7341,12 @@ void battle_run_action_script(short actor, unsigned char **scripts, void *a2, vo
                 break;
             case 0x98:
                 SI[0] = SCRIPT_BYTE();
-                sc->slot = battle_task_start(sub_800D0760);
+                sc->slot = battle_task_start(battle_name_window_task);
                 D_80162978[sc->slot].t.x4 = battle_get_x();
                 D_80162978[sc->slot].t.x6 = SI[0];
                 break;
             case 0xEA:
-                sc->slot = battle_task_start(sub_800D0760);
+                sc->slot = battle_task_start(battle_name_window_task);
                 D_80162978[sc->slot].t.x4 = battle_get_x();
                 D_80162978[sc->slot].t.x6 = 0;
                 break;
@@ -8044,7 +8044,7 @@ void battle_leap_step(void)
     }
 }
 
-void sub_800D0578(void)
+void battle_bone_effect_task(void)
 {
     if (!D_801621F0[D_801590D4].s.x4) {
         battle_effect_at_bone(D_801621F0[D_801590D4].s.x8, D_801621F0[D_801590D4].s.x6);
@@ -8053,7 +8053,7 @@ void sub_800D0578(void)
         D_801621F0[D_801590D4].s.x4--;
 }
 
-void sub_800D061C(void)
+void battle_actor_effect_task(void)
 {
     if (!D_801621F0[D_801590D4].s.x4) {
         VIEW(battle_play_effect_at_actor, void (*)(unsigned short, unsigned char, int))(D_801621F0[D_801590D4].s.x6, D_801590CC, 0);
@@ -8073,7 +8073,7 @@ void battle_task_wait_effect(void)
         D_801621F0[D_801590D4].s.x4--;
 }
 
-void sub_800D0760(void)
+void battle_name_window_task(void)
 {
     if (!D_80162978[D_8015169C].s.x6) {
         if (!D_80162978[D_8015169C].s.x4)
@@ -8151,12 +8151,12 @@ void battle_start_module_40(void)
     for (i = 0; i < 3; i++)
         D_801518E4[i].flags25 |= 1;
     func_801B0040(D_80151774, D_801590CC);
-    task = battle_task60_start(sub_800D0AD4);
+    task = battle_task60_start(battle_delayed_sound_task);
     *(int *)0x1F800000 = task;
     D_801621F0[task].s.x4 = 2;
 }
 
-void sub_800D0AD4(void)
+void battle_delayed_sound_task(void)
 {
     if (!D_801621F0[D_801590D4].s.x4) {
         D_801621F0[D_801590D4].s.state = -1;
@@ -9317,7 +9317,7 @@ POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shi
 INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle_scene", battle_draw_sprite_set);
 #endif
 
-BattleHitRequest *battle_queue_hit_4FA8(int kind)
+BattleHitRequest *battle_new_hit_request(int kind)
 {
     int head = D_800F10D8;
 
@@ -9537,14 +9537,14 @@ int battle_pan_of_targets(int mask)
     return battle_pan_of(&mid);
 }
 
-void battle_hit_target_5774(int target)
+void battle_queue_target_hit(int target)
 {
     BattleHitRequest *hit;
 
     if ((D_800F836C >> target) & 1)
-        hit = battle_queue_hit_4FA8(6);
+        hit = battle_new_hit_request(6);
     else
-        hit = battle_queue_hit_4FA8(4);
+        hit = battle_new_hit_request(4);
     hit->actor = target;
 }
 
@@ -9557,7 +9557,7 @@ void battle_hits_task(void)
     if (t->hits.frame >= t->hits.start && !((t->hits.frame - t->hits.start) % t->hits.every)) {
         while (!((t->hits.mask >> t->hits.bit) & 1))
             t->hits.bit++;
-        battle_queue_hit_4FA8(4)->actor = t->hits.bit;
+        battle_new_hit_request(4)->actor = t->hits.bit;
         if (!(t->hits.mask &= ~(1 << t->hits.bit)))
             t->hits.bit = -1;
     }
@@ -9587,7 +9587,7 @@ void battle_hit_list_task(void)
         if (target == 0xFF)
             t->hits.bit = -1;
         else {
-            hit = battle_queue_hit_4FA8(10);
+            hit = battle_new_hit_request(10);
             hit->actor = target;
             hit->x10 = t->hits.bit;
             if (D_801517F0[++t->hits.bit] == 0xFF)
@@ -10054,7 +10054,7 @@ void battle_flash(void)
     battle_task_start(battle_flash_task);
 }
 
-void battle_rock_task_7368(void)
+void battle_debris_task(void)
 {
     BattleTask *t = &D_801621F0[D_801590D4];
     MATRIX m;
@@ -10180,7 +10180,7 @@ void battle_weapon_rocks_task(void)
                 p->rocks.bone = t->rocks.bone;
                 p->rocks.y = t->rocks.y;
                 if (!(t->rocks.count & 0x80)) {
-                    p = &effects[battle_task60_start(battle_rock_task_7368)];
+                    p = &effects[battle_task60_start(battle_debris_task)];
                     battle_matrix_position(t->rocks.bone, &p->debris.pos);
                     v.vx = -60 - (rand() & 0xF);
                     v.vy = (rand() & 0x1F) - 150;

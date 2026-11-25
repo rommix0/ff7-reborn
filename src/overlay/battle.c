@@ -186,7 +186,7 @@ void battle_request_turn(short actor, short kind, short a, short b);
 void battle_set_menu_actor(int actor);
 void battle_run_command(BattleQueue *q);
 void battle_run_setup_ai(void);
-void battle_run_ai_6000(int actor, int slot, int a);
+void battle_run_ai_section(int actor, int slot, int a);
 int battle_attack_index(int id);
 void battle_drop_queued(int actor, int prio);
 void battle_show_text(int actor, int text, int n, unsigned short *args);
@@ -215,7 +215,7 @@ int archive_unpack_next(unsigned char *dst);
 void load_tim(unsigned int *tim);
 int highest_bit(unsigned int x);
 int battle_ask_continue(void);
-void battle_atb_frame_0170(void);
+void battle_timer_step(void);
 void battle_store_party_hp(void);
 void battle_limit_ready(int member);
 void battle_add_won_items(void);
@@ -232,8 +232,8 @@ int battle_resolve_command(int actor, int kind, int id, int *out);
 int battle_fill_text(unsigned char *dst, unsigned char *src, unsigned short *args);
 unsigned char *battle_ai_script(unsigned char *ai, int off, int slot);
 void battle_ai_setup_masks(int actor, int prio, int x);
-void battle_run_ai_1D48(int actor, unsigned char *script, int arg);
-void battle_queue_action_31A0(int attacker, int a, int script, int b);
+void battle_run_ai_script(int actor, unsigned char *script, int arg);
+void battle_queue_action(int attacker, int a, int script, int b);
 void battle_retarget_records(int actor, int from, int to, int a);
 void battle_ai_queue_attack(short actor, short command, short attack);
 void battle_clear_record_flag(int actor);
@@ -242,7 +242,7 @@ void battle_clear_atb(int a);
 void battle_empty_limit(int member);
 void battle_reset_turn(int actor, int a);
 int battle_take_item(int i);
-void battle_learn_enemy_skill_555C(int member, int id);
+void battle_add_eskill_entry(int member, int id);
 void battle_set_atb_speed(int actor);
 int battle_queue_next(int i);
 void battle_pairs_remove(short a, short b);
@@ -264,7 +264,7 @@ unsigned char rand_byte(void);
 void battle_restore_counts(void);
 void battle_add_command_byte(int a);
 int battle_command_element(void);
-void sub_800A8E34(void);
+void battle_setup_extra_attack(void);
 void battle_vincent_transform(void);
 void battle_damage_by_statuses(void);
 void battle_damage_near_death(void);
@@ -281,7 +281,7 @@ int battle_stat_percent(int actor, int stat, int n);
 void battle_magic_hit(void);
 void battle_physical_hit(void);
 void battle_critical(void);
-void battle_nothing_0B8C(void);
+void battle_hit_none(void);
 void battle_manipulate(void);
 void battle_hit_every_nth(void);
 void battle_clear_statuses(void);
@@ -303,8 +303,8 @@ void battle_affinities(unsigned int elements, unsigned int statuses, int actor, 
 void battle_command_flags(int f);
 void battle_drop_far_targets(void);
 void battle_save_counts(void);
-void battle_queue_action_A738(int targets);
-void battle_hit_target_BB0C(int actor, int target);
+void battle_queue_calc_action(int targets);
+void battle_hit_one_target(int actor, int target);
 void battle_queue_change(int actor, int mp);
 void battle_cover(signed char *hit);
 void battle_setup_target(int target);
@@ -319,7 +319,7 @@ void battle_steal(void);
 void battle_pick_reaction(int a);
 void battle_show_statuses_only(BattleHit *hit);
 void battle_queue_damage(void);
-void battle_learn_enemy_skill_B788(void);
+void battle_learn_enemy_skill(void);
 void battle_status_speed(int actor, int status, int set);
 void battle_timer_start(int actor, int status, int set);
 void battle_timer_stop(int actor, int status, int set);
@@ -368,7 +368,7 @@ void battle_drop_action(void);
 void battle_flush_actions(void);
 void battle_ring_restore(int unused, short n);
 int battle_should_stop_wait(void);
-void battle_atb_frame_38FC(void);
+void battle_atb_frame(void);
 void battle_loop_frame(void);
 void battle_copy_hp_mp(void);
 void battle_update_masks(void);
@@ -383,38 +383,38 @@ void battle_menu_list_rotate(void);
 void battle_check_commands(int member, int kind);
 void battle_pairs_clear(void);
 unsigned char *battle_text_entry(int i);
-void battle_6590(int a);
+void battle_leave_menu(int a);
 void battle_cancel_wait(int actor);
-void battle_6720(int a, short b);
+void battle_gain_item(int a, short b);
 void battle_drop_turn(int actor);
-void battle_6798(int a, int b);
+void battle_set_wait_state(int a, int b);
 void battle_hold_turn(int actor);
 void battle_release_turn(int actor);
-void sub_800A6858(int actor, int on);
+void battle_hold_atb(int actor, int on);
 void battle_take_random_item(int actor);
 void battle_slot_flags_or(int actor, int bits);
-void battle_slot_flags9(int actor, int id);
+void battle_eskill_learned(int actor, int id);
 void battle_clear_enemy_bits(void);
 void battle_member_turns(void);
 void battle_use_item(int unused, int id);
-void battle_nothing_6BFC(void);
+void battle_queue1_none(void);
 void battle_member_text(int member);
 void battle_set_x52(int actor, int v);
 void battle_clear_status(int actor, int i);
-void sub_800A6D10(int actor);
-void battle_status_2000_4000(int actor);
-void sub_800A6D88(int actor);
-void battle_nothing_6DFC(void);
-void battle_nothing_6E04(void);
+void battle_death_sentence_ends(int actor);
+void battle_slow_numb_ends(int actor);
+void battle_poison_tick(int actor);
+void battle_timer_none(void);
+void battle_queue2_none_10(void);
 void battle_clear_limit(int member);
-void sub_800A6E6C(int actor, int v);
+void battle_pass_eskill(int actor, int v);
 void battle_remove_members(int unused, int mask);
 void battle_text_53(int actor, short v);
-void sub_800A7060(int actor, int v);
+void battle_pass_slot_flags(int actor, int v);
 void battle_slot_flag40(int actor);
 void battle_spell_effect(int actor, int spell);
 void battle_store_max_hp_mp(int member, int from_actor);
-void battle_nothing_71E0(void);
+void battle_queue2_none_19(void);
 void battle_clear_queues(void);
 void battle_cmd_magic(void);
 void battle_cmd_summon(void);
@@ -423,26 +423,26 @@ void battle_cmd_throw(void);
 void battle_cmd_coin(void);
 void battle_cmd_eskill(void);
 void battle_cmd_change(void);
-void battle_nothing_7784(void);
+void battle_cmd_defend(void);
 void battle_cmd_limit(void);
 void battle_enemy_attack(void);
-void battle_7940(void);
-void sub_800A795C(void);
-void battle_7988(void);
+void battle_manipulate_setup(void);
+void battle_cmd_text(void);
+void battle_resolve_targets_op(void);
 void battle_target_self(void);
 void battle_item_setup(void);
 void battle_physical_setup(void);
-void battle_queue_action_8424(void);
-void battle_8528(void);
+void battle_queue_self_action(void);
+void battle_four_hits(void);
 void battle_run_target_ai(void);
-void sub_800A85A0(void);
-void sub_800A85B4(void);
+void battle_two_hits(void);
+void battle_poison_setup(void);
 void battle_take_over(void);
 void battle_sense(void);
 void battle_mimic(void);
-void sub_800A8C94(void);
-void sub_800A8CC8(void);
-void sub_800A8D04(void);
+void battle_flash_setup(void);
+void battle_deathblow_setup(void);
+void battle_morph_setup(void);
 void battle_weapon_x50(void);
 void battle_run_action(void);
 int battle_pay_mp(void);
@@ -460,12 +460,12 @@ void battle_physical_double(void);
 void battle_damage_shared(void);
 void battle_damage_own_hp(void);
 void battle_damage_hp_lost(void);
-void battle_nothing_E050(void);
-void battle_nothing2_E058(void);
-void battle_nothing3_E060(void);
-void battle_nothing4_E068(void);
-void battle_nothing5(void);
-void battle_nothing6(void);
+void battle_damage_none_12(void);
+void battle_damage_none_13(void);
+void battle_damage_none_14(void);
+void battle_damage_none_15(void);
+void battle_damage_none_16(void);
+void battle_damage_none_17(void);
 void battle_dice(void);
 void battle_damage_save_word(void);
 void battle_damage_leave_one(void);
@@ -662,7 +662,7 @@ void battle_run_command(BattleQueue *q)
     battle.x1 = q->attack;
     if (q->kind)
         for (i = 0; i < 10; i++)
-            battle_run_ai_6000(i, 7, 0);
+            battle_run_ai_section(i, 7, 0);
     for (i = 255; i >= 0; i--)
         ((int *)D_80063014)[i] = 0;
     actor = q->actor;
@@ -824,17 +824,17 @@ void battle_run_command(BattleQueue *q)
             continue;
         units.data.hit |= 1 << i;
         battle.actors[i].x1A = bit;
-        battle_run_ai_6000(i, 2, 0);
+        battle_run_ai_section(i, 2, 0);
         if (!((hit2 >> i) & 1))
             continue;
         if (actor >= 4)
             battle_support_procs(i, 2);
         if (battle.x2E & 4) {
             battle.actors[i].x1E = bit;
-            battle_run_ai_6000(i, 5, 0);
+            battle_run_ai_section(i, 5, 0);
         } else {
             battle.actors[i].x1C = bit;
-            battle_run_ai_6000(i, 4, 0);
+            battle_run_ai_section(i, 4, 0);
         }
     }
     battle_check_lucky7();
@@ -934,7 +934,7 @@ int battle_run_next_request(int n)
                     battle_request(actor, 2, 0x20, battle_attack_index(attack), 0);
                 } else if (battle.actors[actor].flags4 & 0x10) {
                     battle_signal_menu(1);
-                    battle_run_ai_6000(actor, 1, 2);
+                    battle_run_ai_section(actor, 1, 2);
                     again = 1;
                     if (units.data.served[2] == units.data.issued[2])
                         battle_set_menu_actor(actor);
@@ -1185,7 +1185,7 @@ void battle_end_records(void)
     battle_new_record()->actor = -1;
 }
 
-void battle_queue_action_31A0(int attacker, int a, int script, int b)
+void battle_queue_action(int attacker, int a, int script, int b)
 {
     BattleAction *act = battle_new_action();
 
@@ -1386,7 +1386,7 @@ int battle_should_stop_wait(void)
 
 #ifdef NON_MATCHING
 /* Registers, some statement order. */
-void battle_atb_frame_38FC(void)
+void battle_atb_frame(void)
 {
     unsigned short pad = field_pad1.held;
     BattleSlot *s;
@@ -1411,7 +1411,7 @@ void battle_atb_frame_38FC(void)
                 units.data.x1E6A = 0;
             }
         }
-        battle_atb_frame_0170();
+        battle_timer_step();
         for (i = 0; i < 10; i++) {
             s = &units.slots[i];
             if (!((((scene.targets | 0x3F0) & (scene.x15C | 7)) >> i) & 1))
@@ -1470,7 +1470,7 @@ void battle_atb_frame_38FC(void)
     battle_add_won_items();
 }
 #else
-INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_atb_frame_38FC);
+INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_atb_frame);
 #endif
 
 void battle_queue_request(BattleQueue *q)
@@ -2054,7 +2054,7 @@ void battle_setup_commands(int member, unsigned int status)
     }
 }
 
-void battle_learn_enemy_skill_555C(int member, int id)
+void battle_add_eskill_entry(int member, int id)
 {
     MemberSpell *s = &members[member].spells[id];
 
@@ -2366,7 +2366,7 @@ unsigned char *battle_ai_script(unsigned char *ai, int off, int slot)
     return script;
 }
 
-void battle_run_ai_6000(int actor, int slot, int a)
+void battle_run_ai_section(int actor, int slot, int a)
 {
     struct {
         unsigned char x13, x10, x11, pad3[2];
@@ -2393,10 +2393,10 @@ void battle_run_ai_6000(int actor, int slot, int a)
         was[i].x11 = battle.actors[i].x11;
     }
     VIEW_ARGS(battle_ai_setup_masks, void (*)(int, int))(actor, a);
-    battle_run_ai_1D48(actor, script, id);
+    battle_run_ai_script(actor, script, id);
     for (i = 0; i < 10; i++) {
         if (was[i].x13 != battle.actors[i].x13)
-            battle_queue_action_31A0(i, 4, battle.actors[i].x13, 0x10);
+            battle_queue_action(i, 4, battle.actors[i].x13, 0x10);
         if (was[i].x11 != battle.actors[i].x11)
             battle_retarget_records(i, was[i].x11, battle.actors[i].x11, 0);
     }
@@ -2413,7 +2413,7 @@ void battle_run_setup_ai(void)
             units.data.setup_slots &= ~(1 << i);
             script = battle_ai_script(units.data.setup_ai, battle.id & 3, i);
             if (script)
-                battle_run_ai_1D48(3, script, -1);
+                battle_run_ai_script(3, script, -1);
         }
     }
 }
@@ -2438,7 +2438,7 @@ void battle_actor_hit(int attacker, int actor, int again)
             battle.actors[actor].x1A = 1 << attacker;
         else
             battle.actors[actor].x1A = 0;
-        battle_run_ai_6000(actor, 3, 0);
+        battle_run_ai_section(actor, 3, 0);
         if (units.data.issued[0] != queued || again) {
             if (!(battle.actors[actor].flags4 & 0x1000)) {
                 battle.xE = 1 << actor;
@@ -2484,7 +2484,7 @@ void battle_clear_atb(int a)
     units.data.ready &= ~(1 << i);
 }
 
-void battle_6590(int a)
+void battle_leave_menu(int a)
 {
     battle_menu_list_remove(a);
 }
@@ -2518,7 +2518,7 @@ void battle_reset_turn(int actor, int a)
     units.data.x1E80 &= ~(1 << actor);
 }
 
-void battle_6720(int a, short b)
+void battle_gain_item(int a, short b)
 {
     battle_pairs_add(10, b);
 }
@@ -2530,7 +2530,7 @@ void battle_drop_turn(int actor)
     units.data.waiting &= ~(1 << actor);
 }
 
-void battle_6798(int a, int b)
+void battle_set_wait_state(int a, int b)
 {
     battle_wait_state(b);
 }
@@ -2548,7 +2548,7 @@ void battle_release_turn(int actor)
     units.data.x1E80 &= ~(1 << actor);
 }
 
-void sub_800A6858(int actor, int on)
+void battle_hold_atb(int actor, int on)
 {
     if (on) {
         battle_reset_turn(actor, on);
@@ -2592,9 +2592,9 @@ void battle_slot_flags_or(int actor, int bits)
 }
 
 /* A handler of the table at 0x800E7A64: (actor, the handler's argument). */
-void battle_slot_flags9(int actor, int id)
+void battle_eskill_learned(int actor, int id)
 {
-    battle_learn_enemy_skill_555C(actor, id);
+    battle_add_eskill_entry(actor, id);
     units.slots[actor].xE |= 9;
 }
 
@@ -2631,7 +2631,7 @@ void battle_use_item(int unused, int id)
     }
 }
 
-void battle_nothing_6BFC(void)
+void battle_queue1_none(void)
 {
 }
 
@@ -2660,18 +2660,18 @@ void battle_clear_status(int actor, int i)
     battle.actors[actor].status &= ~bit;
 }
 
-void sub_800A6D10(int actor)
+void battle_death_sentence_ends(int actor)
 {
     battle_request(actor, 3, 2, 0x36, 0);
 }
 
-void battle_status_2000_4000(int actor)
+void battle_slow_numb_ends(int actor)
 {
     if (battle.actors[actor].status & 0x2000)
         battle.actors[actor].status = (battle.actors[actor].status & ~0x2000) | 0x4000;
 }
 
-void sub_800A6D88(int actor)
+void battle_poison_tick(int actor)
 {
     if (battle.actors[actor].status & 8) {
         units.slots[actor].x10[6] = 10;
@@ -2679,11 +2679,11 @@ void sub_800A6D88(int actor)
     }
 }
 
-void battle_nothing_6DFC(void)
+void battle_timer_none(void)
 {
 }
 
-void battle_nothing_6E04(void)
+void battle_queue2_none_10(void)
 {
 }
 
@@ -2696,7 +2696,7 @@ void battle_clear_limit(int member)
     battle_queue_push(0, member, 1, 0);
 }
 
-void sub_800A6E6C(int actor, int v)
+void battle_pass_eskill(int actor, int v)
 {
     battle_queue_push(0, actor, 0xD, v);
 }
@@ -2738,7 +2738,7 @@ void battle_text_53(int actor, short v)
     battle_show_text(actor, 0x53, 1, args);
 }
 
-void sub_800A7060(int actor, int v)
+void battle_pass_slot_flags(int actor, int v)
 {
     battle_queue_push(0, actor, 0xC, v);
 }
@@ -2766,7 +2766,7 @@ void battle_store_max_hp_mp(int member, int from_actor)
     }
 }
 
-void battle_nothing_71E0(void)
+void battle_queue2_none_19(void)
 {
 }
 
@@ -2909,7 +2909,7 @@ void battle_cmd_change(void)
     battle.actors[D_80063014->attacker].flags4 ^= 0x40;
 }
 
-void battle_nothing_7784(void)
+void battle_cmd_defend(void)
 {
 }
 
@@ -2953,18 +2953,18 @@ void battle_enemy_attack(void)
     }
 }
 
-void battle_7940(void)
+void battle_manipulate_setup(void)
 {
     D_80063014->x80[0] = 0x400000;
     D_80063014->xE4 = 0x59;
 }
 
-void sub_800A795C(void)
+void battle_cmd_text(void)
 {
     battle_show_text_all(D_80063014->choice);
 }
 
-void battle_7988(void)
+void battle_resolve_targets_op(void)
 {
     battle_resolve_targets();
 }
@@ -3177,7 +3177,7 @@ void battle_physical_setup(void)
     }
 }
 
-void battle_queue_action_8424(void)
+void battle_queue_self_action(void)
 {
     BattleAction *r;
     BattleHit *r2;
@@ -3200,7 +3200,7 @@ void battle_queue_action_8424(void)
     battle_end_records();
 }
 
-void battle_8528(void)
+void battle_four_hits(void)
 {
     D_80063014->xB4 = 4;
 }
@@ -3211,16 +3211,16 @@ void battle_run_target_ai(void)
 
     for (i = 0; i < 10; i++) {
         if (D_80063014->targets >> i & 1)
-            battle_run_ai_6000(i, D_80063014->choice, 0);
+            battle_run_ai_section(i, D_80063014->choice, 0);
     }
 }
 
-void sub_800A85A0(void)
+void battle_two_hits(void)
 {
     D_80063014->xB4 = 2;
 }
 
-void sub_800A85B4(void)
+void battle_poison_setup(void)
 {
     D_80063014->x44 = 0x10;
     D_80063014->power = 1;
@@ -3381,7 +3381,7 @@ void battle_mimic(void)
     }
 }
 
-void sub_800A8C94(void)
+void battle_flash_setup(void)
 {
     D_80063014->hit = 0xFF;
     D_80063014->formula = 0xB0;
@@ -3389,13 +3389,13 @@ void sub_800A8C94(void)
     D_80063014->x3C >>= 1;
 }
 
-void sub_800A8CC8(void)
+void battle_deathblow_setup(void)
 {
     D_80063014->x3C /= 3;
     D_80063014->x6C &= ~0x2000;
 }
 
-void sub_800A8D04(void)
+void battle_morph_setup(void)
 {
     D_80063014->power = 2;
 }
@@ -3447,7 +3447,7 @@ void battle_set_x80(unsigned int v, int w)
 INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_set_x80);
 #endif
 
-void sub_800A8E34(void)
+void battle_setup_extra_attack(void)
 {
     battle_attack_setup();
 }
@@ -3512,7 +3512,7 @@ int battle_special_effect(int phase)
         if ((rand_byte() & 0xFF) < D_80063014->xC0) {
             D_80063014->attack = 0x60;
             D_80063014->x98 = 0x60;
-            sub_800A8E34();
+            battle_setup_extra_attack();
             return 0;
         }
         break;
@@ -3770,7 +3770,7 @@ void battle_slots_summon(void)
     script = D_80063014->script;
     D_80063014->x50 = 0xFF;
     D_80063014->x98 = D_80063014->attack;
-    sub_800A8E34();
+    battle_setup_extra_attack();
     D_80063014->script = script;
     D_80063014->mp_cost = 0;
 }
@@ -3951,7 +3951,7 @@ unsigned short battle_random_foe(int actor)
     return VIEW(battle_random_bit, int (*)(int))(scene.active & mask);
 }
 
-void battle_queue_action_A738(int targets)
+void battle_queue_calc_action(int targets)
 {
     BattleAction *q = battle_new_action();
     int i;
@@ -4048,7 +4048,7 @@ void battle_run_action(void)
                 D_80063014->attack = b & ~0x80;
                 D_80063014->x98 = b & ~0x80;
                 D_80063014->x50 = 0xFF;
-                sub_800A8E34();
+                battle_setup_extra_attack();
                 if (b & 0x80)
                     D_80063014->x6C &= ~0x2000;
                 break;
@@ -4098,7 +4098,7 @@ void battle_run_action(void)
                     D_80063014->xE0 = 0;
                     D_80063014->xB0 = D_80063014->xFC;
                     battle_save_counts();
-                    battle_queue_action_A738(targets);
+                    battle_queue_calc_action(targets);
                     do {
                         D_80063014->targets = targets;
                         all = D_80063014->xB0 != 0;
@@ -4112,7 +4112,7 @@ void battle_run_action(void)
                             D_80063014->targets = rand_bit(D_80063014->targets);
                         for (j = 0; j < 10; j++) {
                             if (D_80063014->targets >> j & 1)
-                                battle_hit_target_BB0C(i, j);
+                                battle_hit_one_target(i, j);
                         }
                     } while (D_80063014->xB0 && --D_80063014->xB0);
                     battle_end_records();
@@ -4273,7 +4273,7 @@ void battle_drop_far_targets(void)
         c->xDC = 0x77;
 }
 
-void battle_learn_enemy_skill_B788(void)
+void battle_learn_enemy_skill(void)
 {
     BattleCalc *c = D_80063014;
     unsigned int bit = 1 << (c->attack - 0x48);
@@ -4361,7 +4361,7 @@ void battle_show_hit(BattleHit *hit, short damage, unsigned short flags, short a
 #ifdef NON_MATCHING
 /* The status-pair loop's registers (old in a0 kept through the loop) and the cap block's registers; structure and
  * order match. */
-void battle_hit_target_BB0C(int actor, int target)
+void battle_hit_one_target(int actor, int target)
 {
     /* inflicting one of a pair takes the other off; Sadness doesn't go on over Fury and the other way round */
     static const unsigned int pairs[2][2] = {{0x200, 0x100}, {0x10, 0x20}};
@@ -4520,7 +4520,7 @@ void battle_hit_target_BB0C(int actor, int target)
     if (D_80063014->flags & 0x40)
         battle_queue_drain(D_80063014->xF4, D_80063014->target, D_80063014->damage / 10, 2);
     if (target < 3 && D_80063014->attacker >= 4 && D_80063014->member->materia && D_80063014->kind == 13)
-        battle_learn_enemy_skill_B788();
+        battle_learn_enemy_skill();
     hit->status = battle.actors[target].status;
     hit->x2 = D_80063014->x224;
     if (D_80063014->x218 & 0x20)
@@ -4536,7 +4536,7 @@ void battle_hit_target_BB0C(int actor, int target)
     }
 }
 #else
-INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_hit_target_BB0C);
+INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_hit_one_target);
 #endif
 
 void battle_pick_reaction(int a)
@@ -4883,8 +4883,8 @@ static const unsigned char D_800A04BC[20] = {0x1E, 0x14, 0x3C, 0x1E, 0x7F, 0x7F,
 static const unsigned char D_800A04D0[16] = {0x0A, 0x19, 0x15, 0x0D, 0x10, 0x11, 0x03, 0x02, 0x0F, 0x1B, 0x14, 0x18, 0xFF, 0xFF, 0xFF, 0xFF};
 void battle_run_formula(void)
 {
-    static void (*const ops[])(void) = {battle_magic_hit, battle_physical_hit, battle_critical, battle_nothing_0B8C,
-                                        battle_nothing_0B8C, battle_nothing_0B8C, battle_manipulate, battle_hit_every_nth};
+    static void (*const ops[])(void) = {battle_magic_hit, battle_physical_hit, battle_critical, battle_hit_none,
+                                        battle_hit_none, battle_hit_none, battle_manipulate, battle_hit_every_nth};
     BattleCalc *c = D_80063014;
     int i = D_800F495C[c->calc];
     void (*after)(void) = D_800E7BFC[c->modifier];
@@ -5112,27 +5112,27 @@ void battle_damage_hp_lost(void)
     c->damage = battle.actors[c->attacker].max_hp - units.slots[c->attacker].hp;
 }
 
-void battle_nothing_E050(void)
+void battle_damage_none_12(void)
 {
 }
 
-void battle_nothing2_E058(void)
+void battle_damage_none_13(void)
 {
 }
 
-void battle_nothing3_E060(void)
+void battle_damage_none_14(void)
 {
 }
 
-void battle_nothing4_E068(void)
+void battle_damage_none_15(void)
 {
 }
 
-void battle_nothing5(void)
+void battle_damage_none_16(void)
 {
 }
 
-void battle_nothing6(void)
+void battle_damage_none_17(void)
 {
 }
 
@@ -5832,7 +5832,7 @@ void battle_atb_spend(void)
 INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_atb_spend);
 #endif
 
-void battle_atb_frame_0170(void)
+void battle_timer_step(void)
 {
     int i;
     int *fill, *step;
@@ -6020,7 +6020,7 @@ void battle_manipulate(void)
     }
 }
 
-void battle_nothing_0B8C(void)
+void battle_hit_none(void)
 {
 }
 
@@ -6126,17 +6126,17 @@ int battle_enemy_item(BattleEnemy *e, int kind, int sure, int factor)
 
 void battle_show_text(int actor, int text, int n, unsigned short *args)
 {
-    battle_queue_action_31A0(actor, 2, n, battle_store_text(battle_text_unpacked(text), args) + 0x100);
+    battle_queue_action(actor, 2, n, battle_store_text(battle_text_unpacked(text), args) + 0x100);
 }
 
 void battle_show_text_all(int text)
 {
-    battle_queue_action_31A0(10, 2, 1, text);
+    battle_queue_action(10, 2, 1, text);
 }
 
 void battle_actor_refresh(int actor)
 {
-    battle_queue_action_31A0(actor, 5, 0, 0);
+    battle_queue_action(actor, 5, 0, 0);
 }
 
 int battle_hp_critical(int actor)
@@ -6512,7 +6512,7 @@ int battle_ai_first(int n)
 /* In the target GCC cross-jumped every push into one `jal sub_800B16D0; j end` (and a shared `sw v0,0x2C(v1)`);
  * this C's tails merge differently, so the blocks and registers drift. Behaviour checked operation by operation
  * against the asm. */
-void battle_run_ai_1D48(int actor, unsigned char *script, int arg)
+void battle_run_ai_script(int actor, unsigned char *script, int arg)
 {
     int args[82]; /* the debug print's, which this build doesn't print */
     int done = 0;
@@ -6824,7 +6824,7 @@ void battle_run_ai_1D48(int actor, unsigned char *script, int arg)
     } while (!done);
 }
 #else
-INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_run_ai_1D48);
+INCLUDE_ASM("asm/overlay/battle/nonmatchings/battle", battle_run_ai_script);
 #endif
 
 #ifdef NON_MATCHING

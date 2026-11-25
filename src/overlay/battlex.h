@@ -465,7 +465,7 @@ extern BattleScreenPos D_801516FC[10];
 extern BattleFrame D_800FAFF4[2];
 extern volatile int D_800F8368;
 
-/* A request to the hit queue (20 bytes, D_800F4D2C[16]; battle_take_hit and battle_queue_hit_4FA8 hand out the next). */
+/* A request to the hit queue (20 bytes, D_800F4D2C[16]; battle_take_hit and battle_new_hit_request hand out the next). */
 typedef struct {
     short actor;
     unsigned char pad2[2];

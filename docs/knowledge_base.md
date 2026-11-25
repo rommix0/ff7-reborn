@@ -529,7 +529,7 @@ own format, not a model):
 
 **`BATTLE.X` in C** (`src/overlay/battle.c`, `battle_scene.c`, `battle_menu.c`, sharing `battlex.h`; every
 function named `battle_*`): `battle.c` is the battle's logic: the loop `battle_main`, the request queue and commands
-(`battle_run_command`), damage, statuses, the ATB, the AI (`battle_ai_script` finds a script, `battle_run_ai_1D48` is
+(`battle_run_command`), damage, statuses, the ATB, the AI (`battle_ai_script` finds a script, `battle_run_ai_script` is
 the stack machine). `battle_scene.c` is what the battle shows: the stage and models, the eye, target and action scripts
 (`battle_run_eye_script`, `battle_run_target_script`, `battle_run_action_script`, 5,613 instructions), the effect
 entries (`battle_start_effect`), shadows and tasks, and the hand-written renderer `battle_draw_part`.
@@ -537,6 +537,19 @@ entries (`battle_start_effect`), shadows and tasks, and the hand-written rendere
 targeting, and the slots of the limits. The battle's state, records and actors are `include/battle.h`'s types (named
 now where they were pads); BATTLE.X declares `units` (0x800F5BB8: the records, then the battle data and queues) and
 `scene` (0x8016360C: the scene's records, the places, the masks) whole.
+
+Its tables, by what indexes them:
+- **Command programs:** each command id has a byte program (`D_800A0098`, each ending in `0x1F`) of steps from the
+  table at `0x800E7B28`. Attack is `physical_setup, run_action`; Defend is a step that does nothing. 2x-Cut and 4x-Cut
+  set the repeat count to 2 and 4. Flash, Deathblow, Morph, Manipulate and the poison command (`0x23`) each have a
+  setup step.
+- **Queues:** `battle_queue_push(queue, actor, op, value)` defers work to three handler tables (`0x800E7A64`,
+  `0x800E7AA8`, `0x800E7AB4`). Queue 2's first twelve ops are the status timers running out, in the order of
+  `D_800A04D0`: Stop, Paralysis, Death Sentence (the actor dies), Slow-numb (turns to Petrify), Barrier, MBarrier, Poison
+  (one tick of damage), Sleep, Regen, Dual-drain, Shield, Peerless.
+- **Damage formulas:** formulas `0x12`-`0x17` do nothing.
+- **Menu windows:** each of the 32 windows has three handlers in one `[3][32]` table (`0x800F2F8C`): open, every
+  frame, and a third the game never calls (named `*_spare`).
 
 **A battle as `BATTLE.X` sets it up** (`tools/model_editor.py` draws one; battle N is `SCENE.BIN` scene N // 4, setup
 N % 4):
