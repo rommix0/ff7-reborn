@@ -1,0 +1,23 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0000);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0054);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0074);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0238);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B03FC);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0620);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0A04);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0C90);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B0E28);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B10DC);
+
+INCLUDE_ASM("asm/magic/beata/nonmatchings/beata", func_801B1184);

@@ -1,0 +1,47 @@
+# MAGIC/SHIELD.BIN: one of the effect files, all run at 0x801B0000 with BATTLE.X loaded.
+# Not packed: the disc's file as it is. Started from tools/module_yaml.py's.
+name: SHIELD.BIN
+sha1: 740e7ad0596b810869ca9a0ca129141496ce1a8e
+options:
+  basename: shield
+  target_path: disks/MAGIC/SHIELD.BIN
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/magic/shield
+  src_path: src/magic
+  build_path: build
+  ld_script_path: build/magic/shield.ld
+  undefined_funcs_auto_path: build/magic/shield_undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/magic/shield_undefined_syms_auto.txt
+  symbol_addrs_path:
+    - config/symbols.main.txt
+    - config/symbols.main.psyq.txt
+    - config/symbols.battle.txt
+    - config/magic/shield.txt
+
+  find_file_boundaries: False
+  gp_value: 0x80062D44
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  generate_asm_macros_files: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  subalign: 2
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: shield
+    type: code
+    start: 0
+    vram: 0x801B0000
+    subsegments:
+      - [0x0, .rodata, shield]
+      - [0x10, c, shield]
+      - [0x8E4, data]
+  - [0x18F58]

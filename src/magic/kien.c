@@ -1,0 +1,17 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B0000);
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B006C);
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B013C);
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B0214);
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B0308);
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B055C);
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B087C);
+
+INCLUDE_ASM("asm/magic/kien/nonmatchings/kien", func_801B0948);

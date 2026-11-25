@@ -1,0 +1,46 @@
+# MAGIC/TODO.BIN: one of the effect files, all run at 0x801B0000 with BATTLE.X loaded.
+# Not packed: the disc's file as it is. Started from tools/module_yaml.py's.
+name: TODO.BIN
+sha1: f37720820925fbfdc69a76d7c2f278316e61c1a2
+options:
+  basename: todo
+  target_path: disks/MAGIC/TODO.BIN
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/magic/todo
+  src_path: src/magic
+  build_path: build
+  ld_script_path: build/magic/todo.ld
+  undefined_funcs_auto_path: build/magic/todo_undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/magic/todo_undefined_syms_auto.txt
+  symbol_addrs_path:
+    - config/symbols.main.txt
+    - config/symbols.main.psyq.txt
+    - config/symbols.battle.txt
+    - config/magic/todo.txt
+
+  find_file_boundaries: False
+  gp_value: 0x80062D44
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  generate_asm_macros_files: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  subalign: 2
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: todo
+    type: code
+    start: 0
+    vram: 0x801B0000
+    subsegments:
+      - [0x0, c, todo]
+      - [0x58C, data]
+  - [0x1F780]

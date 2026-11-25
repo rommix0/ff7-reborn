@@ -22,7 +22,7 @@ OVERLAYS := dschange:FIELD/DSCHANGE.X ending:FIELD/ENDING.X batini:BATTLE/BATINI
 	snobo2:MINI/SNOBO2.BIN.dec field:FIELD/FIELD.BIN.dec world:WORLD/WORLD.BIN.dec \
 	battle:BATTLE/BATTLE.X.dec brom:BATTLE/BROM.X.dec
 # The effect files being decompiled (MAGIC/<NAME>.BIN), each with its splat config and symbols in config/magic.
-MAGIC := brizad
+MAGIC := $(basename $(notdir $(wildcard config/magic/*.yaml)))
 # Every module the build relinks, as its config's path:the file it rebuilds.
 MODULES := $(foreach m,$(MENUS),menu/$(m):MENU/$(shell echo $(m) | tr a-z A-Z).MNU) $(addprefix overlay/,$(OVERLAYS)) \
 	$(foreach m,$(MAGIC),magic/$(m):MAGIC/$(shell echo $(m) | tr a-z A-Z).BIN)

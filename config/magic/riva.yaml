@@ -1,0 +1,47 @@
+# MAGIC/RIVA.BIN: one of the effect files, all run at 0x801B0000 with BATTLE.X loaded.
+# Not packed: the disc's file as it is. Started from tools/module_yaml.py's.
+name: RIVA.BIN
+sha1: bc92a8577b4c4b94f3adf853614e7020a1232787
+options:
+  basename: riva
+  target_path: disks/MAGIC/RIVA.BIN
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/magic/riva
+  src_path: src/magic
+  build_path: build
+  ld_script_path: build/magic/riva.ld
+  undefined_funcs_auto_path: build/magic/riva_undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/magic/riva_undefined_syms_auto.txt
+  symbol_addrs_path:
+    - config/symbols.main.txt
+    - config/symbols.main.psyq.txt
+    - config/symbols.battle.txt
+    - config/magic/riva.txt
+
+  find_file_boundaries: False
+  gp_value: 0x80062D44
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  generate_asm_macros_files: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  subalign: 2
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: riva
+    type: code
+    start: 0
+    vram: 0x801B0000
+    subsegments:
+      - [0x0, .rodata, riva]
+      - [0x40, c, riva]
+      - [0x3268, data]
+  - [0x43678]

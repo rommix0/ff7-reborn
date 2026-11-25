@@ -1,0 +1,33 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B0000);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B0054);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B0074);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B0178);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B08D0);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B0B0C);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B0D1C);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B1044);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B1348);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B164C);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B1CE0);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B2320);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B2918);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B2A4C);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B3934);
+
+INCLUDE_ASM("asm/magic/wep4/nonmatchings/wep4", func_801B39A8);

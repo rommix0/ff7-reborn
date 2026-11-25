@@ -1,0 +1,17 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B0000);
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B0054);
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B0074);
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B0188);
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B0518);
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B05E4);
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B0D14);
+
+INCLUDE_ASM("asm/magic/goblinp/nonmatchings/goblinp", func_801B0E64);

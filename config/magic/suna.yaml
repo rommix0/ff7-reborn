@@ -1,0 +1,46 @@
+# MAGIC/SUNA.BIN: one of the effect files, all run at 0x801B0000 with BATTLE.X loaded.
+# Not packed: the disc's file as it is. Started from tools/module_yaml.py's.
+name: SUNA.BIN
+sha1: ff613af747839455d92d0bcc2d445cb2e83ac4c0
+options:
+  basename: suna
+  target_path: disks/MAGIC/SUNA.BIN
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/magic/suna
+  src_path: src/magic
+  build_path: build
+  ld_script_path: build/magic/suna.ld
+  undefined_funcs_auto_path: build/magic/suna_undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/magic/suna_undefined_syms_auto.txt
+  symbol_addrs_path:
+    - config/symbols.main.txt
+    - config/symbols.main.psyq.txt
+    - config/symbols.battle.txt
+    - config/magic/suna.txt
+
+  find_file_boundaries: False
+  gp_value: 0x80062D44
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  generate_asm_macros_files: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  subalign: 2
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: suna
+    type: code
+    start: 0
+    vram: 0x801B0000
+    subsegments:
+      - [0x0, c, suna]
+      - [0xE04, data]
+  - [0x22C70]
