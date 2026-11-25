@@ -13,13 +13,12 @@ and `BATRES.X` (7 functions parked), the logo and credits in `FIELD/ENDING.X` (i
 Square, `MINI/JET.BIN` (29 functions parked), the submarine, `MINI/SUBMAR.BIN` (12 of its functions; 48 parked), the motorcycle chase,
 `MINI/HIGHWAY.BIN` (108 of its functions; 21 parked), the chocobo race, `MINI/CHOCOBO.BIN` (35; 17 parked),
 Fort Condor, `MINI/CONDOR.BIN` (93; 55 parked) and both snowboards, `MINI/SNOBO.BIN` (323; 31 parked) and
-`MINI/SNOBO2.BIN` (449; 32 parked): every mini-game; the field engine, `FIELD/FIELD.BIN` (381; 51 parked); the world map, `WORLD/WORLD.BIN` (427; 31 parked); and the battle, `BATTLE/BATTLE.X` (691; 99 parked).
+`MINI/SNOBO2.BIN` (449; 32 parked): every mini-game; the field engine, `FIELD/FIELD.BIN` (381; 51 parked); the world map, `WORLD/WORLD.BIN` (427; 31 parked); the battle, `BATTLE/BATTLE.X` (691; 99 parked); and the debug battle selector `BATTLE/BROM.X` (7).
 Outside them, nothing is recovered:
 
 | Module | Unpacked |
 |---|---|
-| Title (`BATTLE/TITLE.BIN`) | 140 KiB |
-| Mini-games (`MINI/*.BIN`, 22) and magic effects (`MAGIC/*.BIN`, 289) | ~47 MB, mostly graphics |
+| Magic effects (`MAGIC/*.BIN`, 289) | 45 MB, mostly graphics; about 4,000 functions |
 
 ## The plan
 

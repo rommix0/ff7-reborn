@@ -1,0 +1,46 @@
+# splat config for BATTLE/BROM.X, a debug battle selector at 0x800A0000 (entry 0x800A00CC). The main loop runs it in
+# mode 4, which nothing in the retail game sets.
+# The disc's file is packed; this is it unpacked (BROM.X.dec). Started from tools/module_yaml.py's.
+name: BROM.X
+sha1: ebc7a6559f677d1caef8c5db5fd884fd9e0ab156
+options:
+  basename: brom
+  target_path: disks/BATTLE/BROM.X.dec
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/overlay/brom
+  src_path: src/overlay
+  build_path: build
+  ld_script_path: build/overlay/brom.ld
+  undefined_funcs_auto_path: build/overlay/brom_undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/overlay/brom_undefined_syms_auto.txt
+  symbol_addrs_path:
+    - config/symbols.main.txt
+    - config/symbols.main.psyq.txt
+    - config/symbols.brom.txt
+
+  find_file_boundaries: False
+  gp_value: 0x80062D44
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  generate_asm_macros_files: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  subalign: 2
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: brom
+    type: code
+    start: 0
+    vram: 0x800A0000
+    subsegments:
+      - [0x0, c, brom]
+      - [0x6B4, data]
+  - [0x6CC]

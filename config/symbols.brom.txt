@@ -1,0 +1,15 @@
+// BATTLE/BROM.X at 0x800A0000: a debug battle selector the retail game never runs. It shares its address with the field.
+brom_init_screen = 0x800A0000; // type:func
+brom_main = 0x800A00CC; // type:func
+brom_title_read = 0x800A015C; // type:func
+brom_select_battle = 0x800A01A0; // type:func
+brom_swap_red_blue = 0x800A0514; // type:func
+brom_convert_image = 0x800A0534; // type:func
+brom_show_image = 0x800A05D4; // type:func
+brom_label = 0x800A06B4; // size:0x8
+brom_digits = 0x800A06BC; // size:0x8
+brom_text_rect = 0x800A06C4; // size:0x8
+brom_draw = 0x800A06CC; // size:0x5C
+brom_disp = 0x800A0728; // size:0x14
+brom_text = 0x800A073C; // size:0x4000
+brom_ot = 0x800A473C; // size:0x8

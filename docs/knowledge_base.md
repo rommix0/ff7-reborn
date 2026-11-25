@@ -22,7 +22,7 @@ and outside sources are named where a fact comes from them.
 |---|---|---|
 | `INIT/` | 3 | `KERNEL.BIN` (game tables + text, gzip-chunked), `WINDOW.BIN` (font/UI), `YAMADA.BIN` (80 bytes: LBA/size table of boot-time files) |
 | `FIELD/` | 2374 | `FIELD.BIN` (field engine overlay, compressed), `*.DAT`/`*.MIM`/`*.BSX` per map, `DSCHANGE.X`, `ENDING.X` |
-| `BATTLE/` | 7 | `BATTLE.X` (battle engine), `BATINI.X`, `BATRES.X`, `BROM.X`, `SCENE.BIN` (encounters), `TITLE.BIN`, `CO.BIN` |
+| `BATTLE/` | 7 | `BATTLE.X` (battle engine), `BATINI.X`, `BATRES.X`, `BROM.X` (a debug battle selector), `SCENE.BIN` (encounters), `TITLE.BIN` (its picture), `CO.BIN` |
 | `ENEMY1..6/`, `STAGE1..2/` | ~430 | Battle models and backgrounds |
 | `MAGIC/` | 318 (289 `.BIN`) | One code+data overlay per spell / summon / limit effect |
 | `MENU/` | 26 | One overlay per menu screen (`*.MNU`) |
@@ -36,7 +36,8 @@ Compression (all checked on disc 1 with `tools/unpack.py`):
 
 - **Gzip overlays** (`BATTLE/*.X`, `FIELD/FIELD.BIN`, `WORLD/WORLD.BIN`, the mini-game `.BIN`s): `u32` decompressed
   size, a second `u32`, then a gzip stream. The size matches in every case.
-- **Plain gzip:** `BATTLE/TITLE.BIN`, no header.
+- **Plain gzip:** `BATTLE/TITLE.BIN`, no header: a picture, `RAW RGB ` then a big-endian width, height and
+  pixels (15-bit, red in the high bits). Only `BROM.X` reads it.
 - **BIN-GZ archive** (`INIT/KERNEL.BIN`, `INIT/WINDOW.BIN`): each section is a 6-byte header (`u16` gzip length,
   `u16` decompressed length, `u16` section type; Gears calls the last two "unknown" and "file number") and its gzip
   data. A zero `u16` ends the archive.
@@ -970,6 +971,7 @@ recovered C. Details in §7.
 | `FIELD/DSCHANGE.X` (`src/overlay/dschange.c`) | `0x800A0000`–`0x800A1580` | both functions in C; the disc prompt parked |
 | `BATTLE/BATINI.X` (`src/overlay/batini.c`) | `0x801B0050`–`0x801B27B4` | 22 functions in C; 5 parked |
 | `BATTLE/BATRES.X` (`src/overlay/batres.c`) | `0x801B0000`–`0x801B193C` | 19 functions in C; 2 parked |
+| `BATTLE/BROM.X` (`src/overlay/brom.c`) | `0x800A0000`–`0x800A06B4` | 7 functions in C |
 | `FIELD/ENDING.X` (`src/overlay/ending.c`) | `0x800A0030`–`0x800A3934` | 62 functions in C; the star field's two parked |
 | `MINI/JET.BIN` (`src/overlay/jet.c`) | `0x800A0450`–`0x800A8310` | 75 functions in C; 29 parked, and the six hand-written GTE routines after the data stay asm |
 | `MINI/SUBMAR.BIN` (`src/overlay/submar.c`) | `0x800A00BC`–`0x800AD330` | 64 functions: 12 in C, 48 more parked with their C, and 4 still asm (two copies each of `ratan2` and a vector normalise) |
@@ -986,7 +988,13 @@ Not recovered yet: 12 of the exe's game functions, 20 menu functions, `DSCHANGE.
 `BATINI.X` and `BATRES.X`, `ENDING.X`'s star field, 29 functions of `JET.BIN`, 52 of `SUBMAR.BIN`, 28 of
 `HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN`, 32 of `SNOBO2.BIN`, 54 of
 `FIELD.BIN`, 31 of `WORLD.BIN` and 99 of `BATTLE.X`, parked or kept as asm (§7), and every other overlay:
-the 289 `MAGIC/*.BIN` effects, `BATTLE/TITLE.BIN` (probably the title screen).
+the 289 `MAGIC/*.BIN` effects. `BATTLE/TITLE.BIN` is a picture, not code.
+
+**`BATTLE/BROM.X`** (disc file table entry 3) is a debug battle selector. The main loop runs it at
+`0x800A0000` in mode 4, which nothing in the retail game sets. It shows `TITLE.BIN` with a battle number
+(0-1023, the id `BATTLE.X` runs from `0x800707BC`): up and down step it by 1, left and right by 10. Start or
+circle runs the battle (flags `0x8000` in `0x800707BE`, mode 2), select goes back to the field, and triangle
+recomputes the party's stats.
 
 ### PC vs PS1
 

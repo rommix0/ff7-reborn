@@ -20,7 +20,7 @@ OVERLAYS := dschange:FIELD/DSCHANGE.X ending:FIELD/ENDING.X batini:BATTLE/BATINI
 	jet:MINI/JET.BIN.dec submar:MINI/SUBMAR.BIN.dec \
 	highway:MINI/HIGHWAY.BIN.dec chocobo:MINI/CHOCOBO.BIN.dec condor:MINI/CONDOR.BIN.dec snobo:MINI/SNOBO.BIN.dec \
 	snobo2:MINI/SNOBO2.BIN.dec field:FIELD/FIELD.BIN.dec world:WORLD/WORLD.BIN.dec \
-	battle:BATTLE/BATTLE.X.dec
+	battle:BATTLE/BATTLE.X.dec brom:BATTLE/BROM.X.dec
 # Every module the build relinks, as its config's path:the file it rebuilds.
 MODULES := $(foreach m,$(MENUS),menu/$(m):MENU/$(shell echo $(m) | tr a-z A-Z).MNU) $(addprefix overlay/,$(OVERLAYS))
 MODULE_FILES := $(foreach m,$(MODULES),build/$(word 2,$(subst :, ,$(m))))
@@ -39,6 +39,7 @@ disks/SCUS_941.63:
 # tools/module_yaml.py writes for it. The battle's effect files (MAGIC/*.BIN) all load at 0x801B0000.
 PC_MODULES := ending:FIELD/ENDING.X:800A0000 dschange:FIELD/DSCHANGE.X:800A0000 field:FIELD/FIELD.BIN.dec:800A0000 \
 	battle:BATTLE/BATTLE.X.dec:800A0000 batini:BATTLE/BATINI.X.dec:801B0000 batres:BATTLE/BATRES.X.dec:801B0000 \
+	brom:BATTLE/BROM.X.dec:800A0000 \
 	world:WORLD/WORLD.BIN.dec:800A0000 \
 	$(foreach m,HIGHWAY CHOCOBO SNOBO CONDOR SUBMAR JET SNOBO2,\
 		$(shell echo $(m) | tr A-Z a-z):MINI/$(m).BIN.dec:800A0000) \
@@ -276,6 +277,9 @@ build/src/overlay/batres.o: MASPSXFLAGS = --expand-div
 # BATINI.X: the same.
 build/src/overlay/batini.o: ASPSX = 2.34
 build/src/overlay/batini.o: MASPSXFLAGS = --expand-div
+# BROM.X: the same.
+build/src/overlay/brom.o: ASPSX = 2.34
+build/src/overlay/brom.o: MASPSXFLAGS = --expand-div
 # NAMEMENU's level-up code is an object of its own: ASPSX 2.34 (indexed loads fold into `%lo`), with divide checks.
 build/src/menu/namelevel.o: ASPSX = 2.34
 build/src/menu/namelevel.o: MASPSXFLAGS = --expand-div

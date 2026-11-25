@@ -304,8 +304,9 @@ typedef struct DRAWENV {
 /* Picks what runs next (func_800146A4). Shared with the VSync callback, hence volatile: the game reloads it and reads
  * it through lhu. */
 extern volatile short game_mode;
-/* Written twice in a row by func_800111E4, so volatile. */
-extern volatile short D_800707BE;
+/* The next battle's flags (BATTLE.X's scene.x15E; BROM.X sets 0x8000). Written twice in a row by func_800111E4, so
+ * volatile. */
+extern volatile unsigned short D_800707BE;
 
 /* The CD layer (cd.c): start a request, then poll cd_step until it returns 0. */
 int cd_read(unsigned int lba, unsigned int size, void *dest, void (*callback)(void));
