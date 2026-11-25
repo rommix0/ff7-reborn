@@ -972,6 +972,7 @@ recovered C. Details in §7.
 | `BATTLE/BATINI.X` (`src/overlay/batini.c`) | `0x801B0050`–`0x801B27B4` | 22 functions in C; 5 parked |
 | `BATTLE/BATRES.X` (`src/overlay/batres.c`) | `0x801B0000`–`0x801B193C` | 19 functions in C; 2 parked |
 | `BATTLE/BROM.X` (`src/overlay/brom.c`) | `0x800A0000`–`0x800A06B4` | 7 functions in C |
+| `MAGIC/BRIZAD.BIN`, Ice (`src/magic/brizad.c`) | `0x801B0000`–`0x801B03F0` | 6 functions: 5 in C, 1 more parked with its C |
 | `FIELD/ENDING.X` (`src/overlay/ending.c`) | `0x800A0030`–`0x800A3934` | 62 functions in C; the star field's two parked |
 | `MINI/JET.BIN` (`src/overlay/jet.c`) | `0x800A0450`–`0x800A8310` | 75 functions in C; 29 parked, and the six hand-written GTE routines after the data stay asm |
 | `MINI/SUBMAR.BIN` (`src/overlay/submar.c`) | `0x800A00BC`–`0x800AD330` | 64 functions: 12 in C, 48 more parked with their C, and 4 still asm (two copies each of `ratan2` and a vector normalise) |
@@ -988,7 +989,7 @@ Not recovered yet: 12 of the exe's game functions, 20 menu functions, `DSCHANGE.
 `BATINI.X` and `BATRES.X`, `ENDING.X`'s star field, 29 functions of `JET.BIN`, 52 of `SUBMAR.BIN`, 28 of
 `HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN`, 32 of `SNOBO2.BIN`, 54 of
 `FIELD.BIN`, 31 of `WORLD.BIN` and 99 of `BATTLE.X`, parked or kept as asm (§7), and every other overlay:
-the 289 `MAGIC/*.BIN` effects. `BATTLE/TITLE.BIN` is a picture, not code.
+288 of the 289 `MAGIC/*.BIN` effects. `BATTLE/TITLE.BIN` is a picture, not code.
 
 **`BATTLE/BROM.X`** (disc file table entry 3) is a debug battle selector. The main loop runs it at
 `0x800A0000` in mode 4, which nothing in the retail game sets. It shows `TITLE.BIN` with a battle number
@@ -2441,6 +2442,13 @@ same set). They give the original module and file split, and the staff folders b
   game, parked with C that does the same work: the renderer `battle_draw_part` and its off-screen helpers, the
   mirror routines, sprite and shard drawers. Parked (99): register choice and scheduling. On the PC the sound
   request reads its arguments as `va_arg`s, and the sparks task adds 0 where the game adds a register it never set.
+- **The effect files** (`MAGIC/*.BIN`) are a module group of their own: `MAGIC` in the Makefile, each with its
+  splat config and symbols in `config/magic/` and its C in `src/magic/` (`magic.h` declares what they use of
+  `BATTLE.X`). They link against `BATTLE.X`'s names (`build/battle_syms.ld`) as well as the exe's. `BATTLE.X`'s own
+  names for its calls into an effect file are in `config/symbols.battle_effects.txt`, which only `BATTLE.X` reads:
+  in `symbols.battle.txt` they would cut the effect files' functions. GCC 2.6.3 with ASPSX 2.21 (Ice). Each file
+  sees the 32-byte task slots through its own struct. Survey of all 289: 4,028 functions, 2,599 distinct once copies
+  are folded (321 shapes recur, 1,750 functions), about 361,000 distinct instructions.
 
 **Main exe layout** (splat's guess, corrected by hand):
 

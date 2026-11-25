@@ -21,8 +21,11 @@ OVERLAYS := dschange:FIELD/DSCHANGE.X ending:FIELD/ENDING.X batini:BATTLE/BATINI
 	highway:MINI/HIGHWAY.BIN.dec chocobo:MINI/CHOCOBO.BIN.dec condor:MINI/CONDOR.BIN.dec snobo:MINI/SNOBO.BIN.dec \
 	snobo2:MINI/SNOBO2.BIN.dec field:FIELD/FIELD.BIN.dec world:WORLD/WORLD.BIN.dec \
 	battle:BATTLE/BATTLE.X.dec brom:BATTLE/BROM.X.dec
+# The effect files being decompiled (MAGIC/<NAME>.BIN), each with its splat config and symbols in config/magic.
+MAGIC := brizad
 # Every module the build relinks, as its config's path:the file it rebuilds.
-MODULES := $(foreach m,$(MENUS),menu/$(m):MENU/$(shell echo $(m) | tr a-z A-Z).MNU) $(addprefix overlay/,$(OVERLAYS))
+MODULES := $(foreach m,$(MENUS),menu/$(m):MENU/$(shell echo $(m) | tr a-z A-Z).MNU) $(addprefix overlay/,$(OVERLAYS)) \
+	$(foreach m,$(MAGIC),magic/$(m):MAGIC/$(shell echo $(m) | tr a-z A-Z).BIN)
 MODULE_FILES := $(foreach m,$(MODULES),build/$(word 2,$(subst :, ,$(m))))
 
 check: build/SCUS_941.63 $(MODULE_FILES)
@@ -78,10 +81,15 @@ build/main.elf: $(OBJS) build/main.ld build/absolute_syms.ld config/module_entri
 # A module calls the exe by its addresses: every name in the exe's ELF, splat's D_ and func_ ones included.
 build/exe_syms.ld: build/main.elf
 	$(CROSS)nm $< | awk '$$3 !~ /^\./ && $$2 != "a" {print $$3 " = 0x" $$1 ";"}' > $@
+# An effect file calls BATTLE.X, loaded with it, by its addresses too.
+build/battle_syms.ld: build/overlay/battle.elf
+	$(CROSS)nm $< | awk '$$3 !~ /^\./ && $$2 != "a" && $$1 >= "800a0000" && $$1 < "801b0000" {print $$3 " = 0x" $$1 ";"}' > $@
 # $(1) is the module's config path (menu/chngmenu), $(2) the file it rebuilds (MENU/CHNGMENU.MNU).
 define module_rules
-build/$(1).elf: $$(shell grep -o 'build/[^ ()]*\.o' build/$(1).ld 2>/dev/null | sort -u) build/$(1).ld build/exe_syms.ld
-	$$(CROSS)ld -EL -T build/$(1).ld -T build/exe_syms.ld -T build/$(1)_undefined_syms_auto.txt \
+build/$(1).elf: $$(shell grep -o 'build/[^ ()]*\.o' build/$(1).ld 2>/dev/null | sort -u) build/$(1).ld build/exe_syms.ld \
+		$(if $(filter magic/%,$(1)),build/battle_syms.ld)
+	$$(CROSS)ld -EL -T build/$(1).ld -T build/exe_syms.ld $(if $(filter magic/%,$(1)),-T build/battle_syms.ld) \
+		-T build/$(1)_undefined_syms_auto.txt \
 		-T build/$(1)_undefined_funcs_auto.txt --no-check-sections -Map build/$(1).map -o $$@
 build/$(2): build/$(1).elf
 	@mkdir -p $$(dir $$@)
@@ -280,6 +288,9 @@ build/src/overlay/batini.o: MASPSXFLAGS = --expand-div
 # BROM.X: the same.
 build/src/overlay/brom.o: ASPSX = 2.34
 build/src/overlay/brom.o: MASPSXFLAGS = --expand-div
+# The effect files: GCC 2.6.3 and ASPSX 2.21 (indexed loads through `addiu`), like BATTLE.X's scene code.
+build/src/magic/%.o: ASPSX = 2.21
+build/src/magic/%.o: GCC = 2.6.3
 # NAMEMENU's level-up code is an object of its own: ASPSX 2.34 (indexed loads fold into `%lo`), with divide checks.
 build/src/menu/namelevel.o: ASPSX = 2.34
 build/src/menu/namelevel.o: MASPSXFLAGS = --expand-div

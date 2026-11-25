@@ -19,6 +19,7 @@ options:
     - config/symbols.main.txt
     - config/symbols.main.psyq.txt
     - config/symbols.battle.txt
+    - config/symbols.battle_effects.txt
 
   find_file_boundaries: False
   gp_value: 0x80062D44
