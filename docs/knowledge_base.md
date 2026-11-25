@@ -527,6 +527,17 @@ own format, not a model):
   (`D_80151A58 +` actor `x 0xB9C`, `0x34` bytes a bone). Posed, every bone is within 2.5 units of the game's own
   matrices relative to the root, and the angles within the GTE's fixed point.
 
+**`BATTLE.X` in C** (`src/overlay/battle.c`, `battle_scene.c`, `battle_menu.c`, sharing `battlex.h`; every
+function named `battle_*`): `battle.c` is the battle's logic: the loop `battle_main`, the request queue and commands
+(`battle_run_command`), damage, statuses, the ATB, the AI (`battle_ai_script` finds a script, `battle_run_ai_1D48` is
+the stack machine). `battle_scene.c` is what the battle shows: the stage and models, the eye, target and action scripts
+(`battle_run_eye_script`, `battle_run_target_script`, `battle_run_action_script`, 5,613 instructions), the effect
+entries (`battle_start_effect`), shadows and tasks, and the hand-written renderer `battle_draw_part`.
+`battle_menu.c` is the command menu (`battle_command_menu`, `battle_menu_frame`), its windows, lists, cursors and
+targeting, and the slots of the limits. The battle's state, records and actors are `include/battle.h`'s types (named
+now where they were pads); BATTLE.X declares `units` (0x800F5BB8: the records, then the battle data and queues) and
+`scene` (0x8016360C: the scene's records, the places, the masks) whole.
+
 **A battle as `BATTLE.X` sets it up** (`tools/model_editor.py` draws one; battle N is `SCENE.BIN` scene N // 4, setup
 N % 4):
 - **The stage** (`STAGE1/STAGE00..49.LZS`, `STAGE2/STAGE50..89.LZS`; `func_800B383C` reads the setup's location
@@ -956,12 +967,13 @@ recovered C. Details in §7.
 | `MINI/SNOBO2.BIN` (`src/overlay/snobo2.c`) | `0x800A0448`–`0x800B8260` | 481 functions: 449 in C, 32 more parked with their C |
 | `FIELD/FIELD.BIN` (`src/overlay/field.c`) | `0x800A1368`–`0x800DA5B8` | 435 functions: 381 in C, 51 more parked with their C, and its copies of `HIGHWAY.BIN`'s three hand-written figure drawers still asm |
 | `WORLD/WORLD.BIN` (`src/overlay/world.c`, `world_figure.c`) | `0x800A0B40`–`0x800C65EC` | 458 functions: 427 in C, 31 more parked with their C (7 of them hand-written in the game) |
+| `BATTLE/BATTLE.X` (`src/overlay/battle.c`, `battle_scene.c`, `battle_menu.c`) | `0x800A1158`–`0x800E7A38` | 790 functions: 691 in C, 99 more parked with their C (12 of them hand-written in the game) |
 
 Not recovered yet: 12 of the exe's game functions, 20 menu functions, `DSCHANGE.X`'s disc prompt, 7 functions of
 `BATINI.X` and `BATRES.X`, `ENDING.X`'s star field, 29 functions of `JET.BIN`, 52 of `SUBMAR.BIN`, 28 of
 `HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN`, 32 of `SNOBO2.BIN`, 54 of
-`FIELD.BIN` and 31 of `WORLD.BIN`, parked or kept as asm (§7), and every other overlay: `BATTLE.X`, the 289
-`MAGIC/*.BIN` effects, `BATTLE/TITLE.BIN` (probably the title screen).
+`FIELD.BIN`, 31 of `WORLD.BIN` and 99 of `BATTLE.X`, parked or kept as asm (§7), and every other overlay:
+the 289 `MAGIC/*.BIN` effects, `BATTLE/TITLE.BIN` (probably the title screen).
 
 ### PC vs PS1
 
@@ -2395,6 +2407,19 @@ same set). They give the original module and file split, and the staff folders b
   (31): register choice and scheduling. On the PC the position getters give the origin when there's no entity, the
   packet allocator 0 when its buffer is full, the ground search 0 where it finds no triangle (the game leaves each
   unset).
+- **`BATTLE.X`** was linked by section: every object's rodata, then their code, then the data. Three objects by
+  their compilers: `battle.c` (`0x800A1158`-`0x800B30E4`) GCC 2.7.2 with ASPSX 2.34 (indexed loads fold into
+  `%lo`, like `BATINI.X` and `BATRES.X`); `battle_scene.c` (to `0x800D84F8`) GCC 2.6.3 with ASPSX 2.21, like
+  `FIELD.BIN`; `battle_menu.c` (to `0x800E7A38`) GCC 2.7.2 with ASPSX 2.21. Where the compiler changes inside the
+  2.21 code was found by building every matching function under both GCCs: 2.6.3 only to `0x800D6F78`, 2.7.2 only
+  from `0x800D85B0`; the cut is where `ENDING.X`'s camera helpers begin (`battle_view_matrix`, `battle_look_at`,
+  `battle_look_at2`, in its order). Jump tables: `battle.c`'s first table of each function on a word
+  (`JTBL_ALIGN = 1`); the others' at 0 or 4 mod 8 by stretches (`0:0,2CC:4` and `0:0,264:4`). splat cut
+  `jtbl_800A0220` at a label `0x20` in (a table `func_800A79CC` reads as `[x - 0x60]`), so the symbol file sizes it;
+  `D_800A0098`, read by two functions, is forced into the first one's asm. Twelve functions are hand-written in the
+  game, parked with C that does the same work: the renderer `battle_draw_part` and its off-screen helpers, the
+  mirror routines, sprite and shard drawers. Parked (99): register choice and scheduling. On the PC the sound
+  request reads its arguments as `va_arg`s, and the sparks task adds 0 where the game adds a register it never set.
 
 **Main exe layout** (splat's guess, corrected by hand):
 
