@@ -19,7 +19,7 @@ MENUS := chngmenu patymenu bginmenu limtmenu statmenu cnfgmenu formmenu namemenu
 OVERLAYS := dschange:FIELD/DSCHANGE.X ending:FIELD/ENDING.X batini:BATTLE/BATINI.X.dec batres:BATTLE/BATRES.X.dec \
 	jet:MINI/JET.BIN.dec submar:MINI/SUBMAR.BIN.dec \
 	highway:MINI/HIGHWAY.BIN.dec chocobo:MINI/CHOCOBO.BIN.dec condor:MINI/CONDOR.BIN.dec snobo:MINI/SNOBO.BIN.dec \
-	snobo2:MINI/SNOBO2.BIN.dec field:FIELD/FIELD.BIN.dec
+	snobo2:MINI/SNOBO2.BIN.dec field:FIELD/FIELD.BIN.dec world:WORLD/WORLD.BIN.dec
 # Every module the build relinks, as its config's path:the file it rebuilds.
 MODULES := $(foreach m,$(MENUS),menu/$(m):MENU/$(shell echo $(m) | tr a-z A-Z).MNU) $(addprefix overlay/,$(OVERLAYS))
 MODULE_FILES := $(foreach m,$(MODULES),build/$(word 2,$(subst :, ,$(m))))
@@ -249,6 +249,12 @@ build/src/overlay/field.o: GCC = 2.6.3
 build/src/overlay/field.o: MASPSXFLAGS = --expand-div
 build/src/overlay/field.o: CFLAGS = -O2 -G0
 build/src/overlay/field.o: JTBL_ALIGN = 0:0,24:4,E0:0,104:4,FF8:0
+# WORLD.BIN: two objects, the world map and its model code (FIELD.BIN's), each followed by its data; built like
+# FIELD.BIN.
+build/src/overlay/world.o build/src/overlay/world_figure.o: ASPSX = 2.21
+build/src/overlay/world.o build/src/overlay/world_figure.o: GCC = 2.6.3
+build/src/overlay/world.o build/src/overlay/world_figure.o: MASPSXFLAGS = --expand-div
+build/src/overlay/world.o build/src/overlay/world_figure.o: CFLAGS = -O2 -G0
 # BATRES.X: ASPSX 2.34 (indexed loads fold into `%lo`) with its divide checks, like NAMEMENU's level-up code.
 build/src/overlay/batres.o: ASPSX = 2.34
 build/src/overlay/batres.o: MASPSXFLAGS = --expand-div
@@ -432,7 +438,7 @@ PC_GAME += $(foreach m,$(MENUS),build/pc/game/menu/$(m).o) $(if $(filter namemen
 	$(if $(filter savemenu,$(MENUS)),build/pc/game/menu/savecard.o build/pc/game/menu/saveload.o) \
 	$(if $(filter eqipmenu,$(MENUS)),build/pc/game/menu/eqipmateria.o)
 PC_GAME += $(foreach o,$(OVERLAYS),build/pc/game/overlay/$(firstword $(subst :, ,$(o))).o)
-PC_GAME += $(addprefix build/pc/game/overlay/,chocobo_init.o chocobo_race.o chocobo_figure.o)
+PC_GAME += $(addprefix build/pc/game/overlay/,chocobo_init.o chocobo_race.o chocobo_figure.o world_figure.o)
 PC_RUNTIME := $(addprefix build/pc/obj/,main.o memory.o exe.o dispatch.o bios.o hw.o mdec.o spu.o gpu.o buttons.o gte.o display.o cd_native.o sdl.o controls.o lab.o card.o)
 build/pc/obj/sdl.o build/pc/obj/controls.o: PC_CFLAGS += $(PC_SDL_CFLAGS)
 build/pc/ff7.native: $(PC_GAME) $(PC_RUNTIME)

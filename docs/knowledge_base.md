@@ -955,12 +955,13 @@ recovered C. Details in §7.
 | `MINI/SNOBO.BIN` (`src/overlay/snobo.c`) | `0x800A0390`–`0x800BFD74` | 354 functions: 323 in C, 31 more parked with their C |
 | `MINI/SNOBO2.BIN` (`src/overlay/snobo2.c`) | `0x800A0448`–`0x800B8260` | 481 functions: 449 in C, 32 more parked with their C |
 | `FIELD/FIELD.BIN` (`src/overlay/field.c`) | `0x800A1368`–`0x800DA5B8` | 435 functions: 381 in C, 51 more parked with their C, and its copies of `HIGHWAY.BIN`'s three hand-written figure drawers still asm |
+| `WORLD/WORLD.BIN` (`src/overlay/world.c`, `world_figure.c`) | `0x800A0B40`–`0x800C65EC` | 458 functions: 427 in C, 31 more parked with their C (7 of them hand-written in the game) |
 
 Not recovered yet: 12 of the exe's game functions, 20 menu functions, `DSCHANGE.X`'s disc prompt, 7 functions of
 `BATINI.X` and `BATRES.X`, `ENDING.X`'s star field, 29 functions of `JET.BIN`, 52 of `SUBMAR.BIN`, 28 of
-`HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN`, 32 of `SNOBO2.BIN` and 54 of
-`FIELD.BIN`, parked or kept as asm (§7), and every other overlay: `BATTLE.X`, world, the 289 `MAGIC/*.BIN`
-effects, `BATTLE/TITLE.BIN` (probably the title screen).
+`HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN`, 32 of `SNOBO2.BIN`, 54 of
+`FIELD.BIN` and 31 of `WORLD.BIN`, parked or kept as asm (§7), and every other overlay: `BATTLE.X`, the 289
+`MAGIC/*.BIN` effects, `BATTLE/TITLE.BIN` (probably the title screen).
 
 ### PC vs PS1
 
@@ -2385,6 +2386,15 @@ same set). They give the original module and file split, and the staff folders b
   but not after `field_setup_part_prims` (parked for that). Parked (51): register choice and scheduling. On the PC
   the operand readers and writers, the compares and `kawai` set values the game leaves unset, and the `int`
   functions that return nothing return 0.
+- **`WORLD.BIN`** is two objects, each followed by its data, so its splat config has two segments (one would link
+  both code areas before both data areas): `world.c` and `world_figure.c`, both built like `FIELD.BIN` (GCC 2.6.3,
+  ASPSX 2.21, `-O2 -G0`). Its jump tables all sit at 0 mod 8, as GCC places them. The strings at `0x800A0000`, which
+  only its data reaches, stay asm. Its model code and dialogue windows are `FIELD.BIN`'s, function for function. Seven
+  functions are hand-written in the game, parked with C that does the same work: the model code's three drawers and
+  four terrain routines (`world_curve`, `world_project`, `world_build_triangles`, `world_triangle_height`). Parked
+  (31): register choice and scheduling. On the PC the position getters give the origin when there's no entity, the
+  packet allocator 0 when its buffer is full, the ground search 0 where it finds no triangle (the game leaves each
+  unset).
 
 **Main exe layout** (splat's guess, corrected by hand):
 
@@ -2717,9 +2727,17 @@ NEW GAME into the field module, which loads `MD1STIN` and plays the opening movi
 - **World map** (`WORLD/WORLD.BIN`, packed; runs at `0x800A0000`, entered at `func_800A460C`): a field ID below
   `STARTMAP` (`--field 1`) asks for it. It reads `WM0.TXZ`, `WM0.BOT` and `WM0.BSZ`, then streams `WM0.MAP` in blocks
   as the party walks (§2, `WORLD/WM*.MAP`).
-  - It was linked from two or more objects: data sits between their code (`0x800BD130`-`0x800BFBF0`), so
+  - It was linked from two objects, each followed by its data: the world map (code `0x800A0B40`-`0x800BD130`,
+    data to `0x800BFBF0`) and its model code, `FIELD.BIN`'s (code to `0x800C65EC`, data to `0x800C80C0`). So
     `module_yaml.py` ends a run of code at a word no R3000 runs (from the last return before it), and `recomp.py` ends
     a function where its asm file's code ends.
+  - **In C** (`src/overlay/world.c` and `world_figure.c`, every function named `world_*`): the loop
+    `world_main`, the pad `world_controls`, the script machine `world_script_run` and its operators
+    `world_script_operator`, the exit `world_exit`, random battles `world_random_battle` and
+    `world_pick_battle`. An entity is `WorldEntity` (0xE0 bytes: position, its script's call frames and
+    priority, the ground under it, its shadow's packets), a block slot `WorldBlock`, a mesh `WorldMesh`. The
+    dialogue windows (`world_window_*`, `world_message`, `world_ask`) and the model code are `FIELD.BIN`'s,
+    kept with its types (`FieldWindow`, `Figure`, `Part`).
   - Its loop runs while `D_800E566C` is below 6; `func_800B7620` then hands the main loop the exit (`D_8011626C`: 1 is
     a battle, read by `func_800112E8`), the battle and the field asked for.
   - Random battles (`func_800B832C`, each frame): none while `D_8009AC2F` is set (the field reads it the same way; a

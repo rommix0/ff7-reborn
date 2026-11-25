@@ -13,14 +13,13 @@ and `BATRES.X` (7 functions parked), the logo and credits in `FIELD/ENDING.X` (i
 Square, `MINI/JET.BIN` (29 functions parked), the submarine, `MINI/SUBMAR.BIN` (12 of its functions; 48 parked), the motorcycle chase,
 `MINI/HIGHWAY.BIN` (108 of its functions; 21 parked), the chocobo race, `MINI/CHOCOBO.BIN` (35; 17 parked),
 Fort Condor, `MINI/CONDOR.BIN` (93; 55 parked) and both snowboards, `MINI/SNOBO.BIN` (323; 31 parked) and
-`MINI/SNOBO2.BIN` (449; 32 parked): every mini-game; and the field engine, `FIELD/FIELD.BIN` (381; 51 parked).
+`MINI/SNOBO2.BIN` (449; 32 parked): every mini-game; the field engine, `FIELD/FIELD.BIN` (381; 51 parked); and the world map, `WORLD/WORLD.BIN` (427; 31 parked).
 Outside them, nothing is recovered:
 
 | Module | Unpacked |
 |---|---|
 | Battle (`BATTLE/BATTLE.X`) | 334 KiB |
 | Title (`BATTLE/TITLE.BIN`) | 140 KiB |
-| World map (`WORLD/WORLD.BIN`) | 160 KiB |
 | Mini-games (`MINI/*.BIN`, 22) and magic effects (`MAGIC/*.BIN`, 289) | ~47 MB, mostly graphics |
 
 ## The plan
@@ -71,6 +70,9 @@ Outside them, nothing is recovered:
    - The field with `field.c` (a save continued into Shinra Bldg 67F: walking, the camera scrolling, a message
      window, the menu) gives the same traces and screens as fully recompiled, and with its parked C (all 435
      functions native) the same again.
+   - The world map with `world.c` (a save continued by Kalm: walking, the camera turning, the menu, the large map)
+     gives the same traces and screens as fully recompiled, and with its parked C (all 458 functions native) the
+     same again.
    - C that calls `rand` or `srand` gets the game's own (`common.h` maps them to the recompiled `psx_rand` and
      `psx_srand`), not the host C library's.
 

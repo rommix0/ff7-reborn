@@ -1,0 +1,54 @@
+# splat config for WORLD/WORLD.BIN, the world map, run at 0x800A0000. The disc's file is
+# packed; this is it unpacked (WORLD.BIN.dec). Started from tools/module_yaml.py's.
+name: WORLD.BIN
+sha1: a6b26b066e6fb8b5985c928d76faeb6f5f29ce2c
+options:
+  basename: world
+  target_path: disks/WORLD/WORLD.BIN.dec
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/overlay/world
+  src_path: src/overlay
+  build_path: build
+  ld_script_path: build/overlay/world.ld
+  undefined_funcs_auto_path: build/overlay/world_undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/overlay/world_undefined_syms_auto.txt
+  symbol_addrs_path:
+    - config/symbols.main.txt
+    - config/symbols.main.psyq.txt
+    - config/symbols.world.txt
+
+  find_file_boundaries: False
+  gp_value: 0x80062D44
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  generate_asm_macros_files: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  subalign: 4
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: world
+    type: code
+    start: 0
+    vram: 0x800A0000
+    subsegments:
+      - [0x0, rodata]
+      - [0x28, .rodata, world]
+      - [0xB40, c, world]
+      - [0x1D130, data]
+  - name: world_figure
+    type: code
+    start: 0x1FBF0
+    vram: 0x800BFBF0
+    subsegments:
+      - [0x1FBF0, c, world_figure]
+      - [0x265EC, data]
+  - [0x280C0]
