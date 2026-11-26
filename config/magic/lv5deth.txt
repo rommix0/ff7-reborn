@@ -1,1 +1,16 @@
 // MAGIC/LV5DETH.BIN
+lv5deth_flip_task = 0x801B0000; // type:func
+lv5deth_start = 0x801B0054; // type:func
+lv5deth_model_task = 0x801B0074; // type:func
+lv5deth_sprites_task = 0x801B01BC; // type:func
+lv5deth_fade_task = 0x801B0310; // type:func
+lv5deth_target = 0x801B0414; // type:func
+lv5deth_begin = 0x801B0508; // type:func
+lv5deth_tim = 0x801B05E0;
+lv5deth_model = 0x801C0868;
+lv5deth_sprites = 0x801C0E44;
+lv5deth_packets0 = 0x801C0E50;
+lv5deth_packets1 = 0x801CCE50;
+lv5deth_packet = 0x801D8E50;
+lv5deth_flip = 0x801D8E54;
+lv5deth_running = 0x801D8E58;

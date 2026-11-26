@@ -1,1 +1,24 @@
 // MAGIC/MGBEAM.BIN
+mgbeam_start = 0x801B0000; // type:func
+mgbeam_flip_task = 0x801B0020; // type:func
+mgbeam_flash_task = 0x801B008C; // type:func
+mgbeam_spark_task = 0x801B01D8; // type:func
+mgbeam_shot_task = 0x801B0294; // type:func
+mgbeam_main_task = 0x801B03DC; // type:func
+mgbeam_target = 0x801B0864; // type:func
+mgbeam_begin = 0x801B099C; // type:func
+mgbeam_shot_model = 0x801B0A30;
+mgbeam_texture2 = 0x801B0B14;
+mgbeam_spark_book = 0x801B1B54;
+mgbeam_texture = 0x801B1C1C;
+mgbeam_flash_book = 0x801B3C5C;
+mgbeam_flash_sprites = 0x801B3CC4;
+mgbeam_flash_rot = 0x801B3CD0;
+mgbeam_flash_scale = 0x801B3CD8;
+mgbeam_spark_sprites = 0x801B3CE8;
+mgbeam_shot_scale = 0x801B3CF4;
+mgbeam_shot_draw = 0x801B3D04;
+mgbeam_shot_rot = 0x801B3D14;
+mgbeam_packets = 0x801B3D20;
+mgbeam_packet = 0x801CBD20;
+mgbeam_aim = 0x801CBD24;

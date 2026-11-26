@@ -1,1 +1,21 @@
 // MAGIC/MEIKYO.BIN
+meikyo_start = 0x801B0000; // type:func
+meikyo_flip_task = 0x801B0028; // type:func
+meikyo_spark = 0x801B0094; // type:func
+meikyo_streak = 0x801B0180; // type:func
+meikyo_motes = 0x801B0378; // type:func
+meikyo_new_mote = 0x801B0418; // type:func
+meikyo_rings_task = 0x801B04A0; // type:func
+meikyo_main_task = 0x801B089C; // type:func
+meikyo_begin = 0x801B0A80; // type:func
+meikyo_tim = 0x801B0B28;
+meikyo_ring_model = 0x801C0B88;
+meikyo_ring2_model = 0x801C196C;
+meikyo_sections = 0x801C1EB0;
+meikyo_spark_sprites = 0x801C39B4;
+meikyo_ring_draw = 0x801C39C0;
+meikyo_ring_rot = 0x801C39D0;
+meikyo_packets = 0x801C39D8;
+meikyo_packet = 0x801DB9D8;
+meikyo_motes_pool = 0x801DB9DC;
+meikyo_targets = 0x801DD14C;

@@ -1,1 +1,13 @@
 // MAGIC/MAGEND.BIN
+magend_start = 0x801B0000; // type:func
+magend_flip_task = 0x801B0020; // type:func
+magend_drop_task = 0x801B0080; // type:func
+magend_target_task = 0x801B0174; // type:func
+magend_target = 0x801B03F4; // type:func
+magend_begin = 0x801B0448; // type:func
+magend_tim = 0x801B04B4;
+magend_hit = 0x801B1730;
+magend_drop_sprites = 0x801B1734;
+magend_drop_speed = 0x801B1740;
+magend_packets = 0x801B1748;
+magend_packet = 0x801C1748;

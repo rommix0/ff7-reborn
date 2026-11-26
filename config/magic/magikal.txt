@@ -1,1 +1,16 @@
 // MAGIC/MAGIKAL.BIN
+magikal_flip_task = 0x801B0000; // type:func
+magikal_start = 0x801B0054; // type:func
+magikal_flame_task = 0x801B0074; // type:func
+magikal_clock_task = 0x801B0214; // type:func
+magikal_begin_task = 0x801B058C; // type:func
+magikal_setup = 0x801B068C; // type:func
+magikal_tim = 0x801B0734;
+magikal_flame = 0x801C09A0;
+magikal_packets0 = 0x801C09AC;
+magikal_packets1 = 0x801CC9AC;
+magikal_packet = 0x801D89AC;
+magikal_flip = 0x801D89B0;
+magikal_targets = 0x801D89B4;
+magikal_attacker = 0x801D89B8;
+magikal_origin = 0x801D89BC;

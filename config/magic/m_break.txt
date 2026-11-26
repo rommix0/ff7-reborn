@@ -1,1 +1,20 @@
 // MAGIC/M_BREAK.BIN
+m_break_start = 0x801B0000; // type:func
+m_break_flash_task = 0x801B0028; // type:func
+m_break_trail_spark_task = 0x801B0258; // type:func
+m_break_spark_task = 0x801B0370; // type:func
+m_break_target_task = 0x801B04E8; // type:func
+m_break_target = 0x801B09A0; // type:func
+m_break_flip_task = 0x801B09F4; // type:func
+m_break_begin = 0x801B0A54; // type:func
+m_break_sections = 0x801B0AC4;
+m_break_texture = 0x801B1430;
+m_break_flash_matrix = 0x801B5914;
+m_break_flash_draw = 0x801B5934;
+m_break_flash_rot = 0x801B5944;
+m_break_flash_rot2 = 0x801B594C;
+m_break_flash_stretch = 0x801B5958;
+m_break_trail_sprites = 0x801B5968;
+m_break_spark_sprites = 0x801B5974;
+m_break_packets = 0x801B5FE0;
+m_break_packet = 0x801D5FE0;

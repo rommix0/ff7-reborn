@@ -1,1 +1,15 @@
 // MAGIC/MAGMA.BIN
+magma_start = 0x801B0000; // type:func
+magma_flip_task = 0x801B0020; // type:func
+magma_new_drop = 0x801B008C; // type:func
+magma_drops_task = 0x801B0118; // type:func
+magma_target_task = 0x801B05C0; // type:func
+magma_target = 0x801B071C; // type:func
+magma_begin = 0x801B07E0; // type:func
+magma_texture = 0x801B08A0;
+magma_drop_sprite = 0x801B0D80;
+magma_flash = 0x801B0D8C;
+magma_source = 0x801B0D90;
+magma_packets = 0x801B0D98;
+magma_packet = 0x801C8D98;
+magma_drops = 0x801C8D9C;

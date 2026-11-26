@@ -1,1 +1,19 @@
 // MAGIC/MDANCE.BIN
+mdance_flip_task = 0x801B0000; // type:func
+mdance_start = 0x801B0054; // type:func
+mdance_sparkle_task = 0x801B007C; // type:func
+mdance_spawner_task = 0x801B01B8; // type:func
+mdance_spawner = 0x801B0460; // type:func
+mdance_sparkles = 0x801B04B4; // type:func
+mdance_dance_task = 0x801B0524; // type:func
+mdance_begin_task = 0x801B0678; // type:func
+mdance_begin = 0x801B0754; // type:func
+mdance_sections = 0x801B07C8;
+mdance_sparkle_u = 0x801B6278;
+mdance_palettes = 0x801B6284;
+mdance_packets0 = 0x801B6290;
+mdance_packets1 = 0x801C2290;
+mdance_packet = 0x801CE290;
+mdance_flip = 0x801CE294;
+mdance_targets = 0x801CE298;
+mdance_attacker = 0x801CE29C;
