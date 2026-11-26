@@ -1,1 +1,27 @@
 // MAGIC/DISE.BIN
+dise_flip_task = 0x801B0000; // type:func
+dise_start = 0x801B0054; // type:func
+dise_angle_axis = 0x801B007C; // type:func
+dise_axis_matrix = 0x801B0158; // type:func
+dise_onto_plane = 0x801B02D4; // type:func
+dise_plane_height = 0x801B03B0; // type:func
+dise_fall_frames = 0x801B0494; // type:func
+dise_die_task = 0x801B04E0; // type:func
+dise_timeline_task = 0x801B1084; // type:func
+dise_begin_task = 0x801B15B4; // type:func
+dise_setup = 0x801B1634; // type:func
+dise_tim = 0x801B1700;
+dise_die_model = 0x801B5760;
+dise_result = 0x801B5964;
+dise_face_normals = 0x801B6020;
+dise_up = 0x801B6120;
+dise_ahead = 0x801B6130;
+dise_packets0 = 0x801B6140;
+dise_packets1 = 0x801C2140;
+dise_packet = 0x801CE140;
+dise_flip = 0x801CE144;
+dise_targets = 0x801CE148;
+dise_target = 0x801CE14C;
+dise_attacker = 0x801CE150;
+dise_motions = 0x801CE154;
+dise_places = 0x801CE2D4;

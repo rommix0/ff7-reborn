@@ -1,1 +1,19 @@
 // MAGIC/GOBLINP.BIN
+goblinp_flip_task = 0x801B0000; // type:func
+goblinp_start = 0x801B0054; // type:func
+goblinp_flash_task = 0x801B0074; // type:func
+goblinp_streaks_task = 0x801B0188; // type:func
+goblinp_spark_task = 0x801B0518; // type:func
+goblinp_main_task = 0x801B05E4; // type:func
+goblinp_aim_task = 0x801B0D14; // type:func
+goblinp_begin = 0x801B0E64; // type:func
+goblinp_texture = 0x801B0F38;
+goblinp_flash = 0x801BA3B0;
+goblinp_spark = 0x801BA3BC;
+goblinp_packets0 = 0x801BA3C8;
+goblinp_packets1 = 0x801C63C8;
+goblinp_packet = 0x801D23C8;
+goblinp_flip = 0x801D23CC;
+goblinp_target = 0x801D23D0;
+goblinp_next_streak = 0x801D23D4;
+goblinp_streaks = 0x801D23D8;

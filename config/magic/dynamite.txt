@@ -1,1 +1,27 @@
 // MAGIC/DYNAMITE.BIN
+dynamite_start = 0x801B0000; // type:func
+dynamite_targets_middle = 0x801B0028; // type:func
+dynamite_tipped_vector = 0x801B01D4; // type:func
+dynamite_set_gte = 0x801B0304; // type:func
+dynamite_flip_task = 0x801B0464; // type:func
+dynamite_sparks = 0x801B04D0; // type:func
+dynamite_thrown_task = 0x801B0898; // type:func
+dynamite_held_task = 0x801B0A30; // type:func
+dynamite_splash_task = 0x801B0DB4; // type:func
+dynamite_ring_task = 0x801B0FD0; // type:func
+dynamite_timeline_task = 0x801B111C; // type:func
+dynamite_begin = 0x801B13F8; // type:func
+dynamite_tim = 0x801B1484;
+dynamite_result = 0x801C2648;
+dynamite_fuse_tip = 0x801C4858;
+dynamite_spark_reach = 0x801C4860;
+dynamite_thrown_scale = 0x801C4868;
+dynamite_thrown_draw = 0x801C4878;
+dynamite_thrown_rot = 0x801C4888;
+dynamite_held_scale = 0x801C4890;
+dynamite_held_draw = 0x801C48A0;
+dynamite_splash_sprites = 0x801C48B0;
+dynamite_ring_draw = 0x801C48C0;
+dynamite_packets = 0x801C48D0;
+dynamite_packet = 0x801DC8D0;
+dynamite_targets = 0x801DC8D4;

@@ -1,1 +1,14 @@
 // MAGIC/ESNA.BIN
+esna_start = 0x801B0000; // type:func
+esna_spark_task = 0x801B0020; // type:func
+esna_target_task = 0x801B01E0; // type:func
+esna_target = 0x801B0404; // type:func
+esna_flip_task = 0x801B04BC; // type:func
+esna_begin = 0x801B051C; // type:func
+esna_tim = 0x801B05F4;
+esna_sprite = 0x801B4814;
+esna_turn = 0x801B4824;
+esna_sparks = 0x801B4834;
+esna_target_count = 0x801B4838;
+esna_packets = 0x801B483C;
+esna_packet = 0x801D483C;

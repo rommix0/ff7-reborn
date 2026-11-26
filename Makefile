@@ -292,13 +292,13 @@ build/src/overlay/brom.o: MASPSXFLAGS = --expand-div
 build/src/magic/%.o: ASPSX = 2.21
 build/src/magic/%.o: GCC = 2.6.3
 # ...and some with ASPSX's divide checks.
-MAGIC_EXPAND_DIV := alex almighty angermax antlion aqua ayasii beam beast beat beata berserk brizag brizag2 bushin2 carel catastro cho_kyu choco0 club1 club2 conf daichi
+MAGIC_EXPAND_DIV := alex almighty angermax antlion aqua ayasii beam beast beat beata berserk brizag brizag2 bushin2 carel catastro cho_kyu choco0 club1 club2 conf daichi daisenp death debaria debucho dethfo dethper dia dia1 dia2 dise dynamite elevator energy erave esna faiga faiga2 fire flame flea frog gaisei garyu gas geki2 gesui goblinp gospel graviga2 hades hado hadoho hakai
 $(foreach m,$(MAGIC_EXPAND_DIV),$(eval build/src/magic/$(m).o: MASPSXFLAGS = --expand-div))
 # ...and some by ASPSX 2.34 (indexed loads fold into `%lo`).
 MAGIC_ASPSX_234 := antlion choco0
 $(foreach m,$(MAGIC_ASPSX_234),$(eval build/src/magic/$(m).o: ASPSX = 2.34))
 # ...and some by GCC 2.7.2.
-MAGIC_GCC_272 := beam
+MAGIC_GCC_272 := beam garyu
 $(foreach m,$(MAGIC_GCC_272),$(eval build/src/magic/$(m).o: GCC = 2.7.2))
 # NAMEMENU's level-up code is an object of its own: ASPSX 2.34 (indexed loads fold into `%lo`), with divide checks.
 build/src/menu/namelevel.o: ASPSX = 2.34

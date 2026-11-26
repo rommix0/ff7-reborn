@@ -1,1 +1,17 @@
 // MAGIC/DOKUFUKI.BIN
+dokufuki_flip_task = 0x801B0000; // type:func
+dokufuki_splash_task = 0x801B006C; // type:func
+dokufuki_drop_task = 0x801B01E8; // type:func
+dokufuki_stream_task = 0x801B031C; // type:func
+dokufuki_spit_task = 0x801B0454; // type:func
+dokufuki_target = 0x801B07F8; // type:func
+dokufuki_start = 0x801B08C4; // type:func
+dokufuki_start_bone8 = 0x801B096C; // type:func
+dokufuki_tim = 0x801B0A20;
+dokufuki_drop_frames = 0x801C8AA4;
+dokufuki_bone = 0x801C8E78;
+dokufuki_splash_sprites = 0x801C8E7C;
+dokufuki_splash_flipbooks = 0x801C8E88;
+dokufuki_drop_sprites = 0x801C8E90;
+dokufuki_packets = 0x801C8E9C;
+dokufuki_packet = 0x801E0E9C;

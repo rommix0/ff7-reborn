@@ -1,1 +1,26 @@
 // MAGIC/DAISENP.BIN
+daisenp_flip_task = 0x801B0000; // type:func
+daisenp_start = 0x801B0054; // type:func
+daisenp_start_crossing = 0x801B007C; // type:func
+daisenp_swirl_task = 0x801B00A8; // type:func
+daisenp_dust_task = 0x801B0250; // type:func
+daisenp_wind_task = 0x801B04AC; // type:func
+daisenp_wind_start_task = 0x801B0B18; // type:func
+daisenp_begin = 0x801B0E38; // type:func
+daisenp_tim = 0x801B0ED8;
+daisenp_sprite_frames = 0x801B6F18;
+daisenp_swirl_set = 0x801B72D4;
+daisenp_dust_set = 0x801B72E0;
+daisenp_packets0 = 0x801B72EC;
+daisenp_packets1 = 0x801C32EC;
+daisenp_packet = 0x801CF2EC;
+daisenp_flip = 0x801CF2F0;
+daisenp_crossing = 0x801CF2F4;
+daisenp_targets = 0x801CF2F8;
+daisenp_next_grain = 0x801CF2FC;
+daisenp_grains = 0x801CF300;
+daisenp_foot = 0x801CFCB8;
+daisenp_line = 0x801CFCC0;
+daisenp_dir = 0x801CFCC8;
+daisenp_side = 0x801CFCD8;
+daisenp_step = 0x801CFCE8;

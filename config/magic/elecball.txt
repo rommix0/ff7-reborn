@@ -1,1 +1,21 @@
 // MAGIC/ELECBALL.BIN
+elecball_start = 0x801B0000; // type:func
+elecball_trail_task = 0x801B0020; // type:func
+elecball_ball_task = 0x801B00E8; // type:func
+elecball_flash_task = 0x801B01C0; // type:func
+elecball_ring_task = 0x801B02FC; // type:func
+elecball_crackle_task = 0x801B0518; // type:func
+elecball_target_task = 0x801B0694; // type:func
+elecball_target = 0x801B0B10; // type:func
+elecball_flip_task = 0x801B0B64; // type:func
+elecball_charge_task = 0x801B0BD0; // type:func
+elecball_main_task = 0x801B0D4C; // type:func
+elecball_begin = 0x801B0E98; // type:func
+elecball_texture = 0x801B0F18;
+elecball_trail = 0x801D11A0;
+elecball_flash = 0x801D11AC;
+elecball_spark = 0x801D11BC;
+elecball_crackle = 0x801D11CC;
+elecball_charge = 0x801D11D8;
+elecball_packets = 0x801D11E4;
+elecball_packet = 0x801EF1E4;

@@ -1,1 +1,19 @@
 // MAGIC/DETHFO.BIN
+dethfo_flip_task = 0x801B0000; // type:func
+dethfo_start = 0x801B0054; // type:func
+dethfo_puff_task = 0x801B0074; // type:func
+dethfo_model_task = 0x801B0144; // type:func
+dethfo_sin = 0x801B04CC; // type:func
+dethfo_wave = 0x801B0570; // type:func
+dethfo_main_task = 0x801B073C; // type:func
+dethfo_begin_task = 0x801B09A0; // type:func
+dethfo_begin = 0x801B0A90; // type:func
+dethfo_tim = 0x801B0B5C;
+dethfo_model = 0x801B7920;
+dethfo_sine = 0x801B8004;
+dethfo_puff = 0x801B8808;
+dethfo_packets0 = 0x801B8818;
+dethfo_packets1 = 0x801C4818;
+dethfo_packet = 0x801D0818;
+dethfo_flip = 0x801D081C;
+dethfo_target = 0x801D0820;

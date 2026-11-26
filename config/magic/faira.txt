@@ -1,1 +1,13 @@
 // MAGIC/FAIRA.BIN
+faira_start = 0x801B0000; // type:func
+faira_flame_task = 0x801B0020; // type:func
+faira_target = 0x801B020C; // type:func
+faira_flip_task = 0x801B02BC; // type:func
+faira_begin = 0x801B031C; // type:func
+faira_tim = 0x801B03A4;
+faira_flame_model = 0x801BD3E4;
+faira_flame_turn = 0x801BD7B8;
+faira_flame_uvs = 0x801BD7C0;
+faira_matrix = 0x801BD7C8;
+faira_packets = 0x801BD7E8;
+faira_packet = 0x801DD7E8;

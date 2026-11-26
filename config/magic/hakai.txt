@@ -1,1 +1,14 @@
 // MAGIC/HAKAI.BIN
+hakai_start = 0x801B0000; // type:func
+hakai_flip_task = 0x801B0020; // type:func
+hakai_burst_task = 0x801B008C; // type:func
+hakai_target_task = 0x801B0180; // type:func
+hakai_target = 0x801B03F4; // type:func
+hakai_begin = 0x801B0448; // type:func
+hakai_texture = 0x801B04C4;
+hakai_flipbook0 = 0x801B6504;
+hakai_flipbook1 = 0x801B662C;
+hakai_bursts = 0x801B6754;
+hakai_flipbooks = 0x801B6760;
+hakai_packets = 0x801B6768;
+hakai_packet = 0x801CE768;

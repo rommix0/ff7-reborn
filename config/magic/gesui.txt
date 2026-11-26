@@ -1,1 +1,23 @@
 // MAGIC/GESUI.BIN
+gesui_start = 0x801B0000; // type:func
+gesui_start2 = 0x801B0020; // type:func
+gesui_flip_task = 0x801B0040; // type:func
+gesui_splash_task = 0x801B00AC; // type:func
+gesui_mirror_uv = 0x801B01AC; // type:func
+gesui_wave_height = 0x801B01FC; // type:func
+gesui_wave_task = 0x801B0290; // type:func
+gesui_main_task = 0x801B07EC; // type:func
+gesui_begin = 0x801B0BE8; // type:func
+gesui_begin2 = 0x801B0D44; // type:func
+gesui_texture = 0x801B0E9C;
+gesui_splash_flipbook0 = 0x801C0EFC;
+gesui_splash_flipbook1 = 0x801C1024;
+gesui_direction = 0x801C10EC;
+gesui_splash = 0x801C10F0;
+gesui_splash_flipbooks = 0x801C10FC;
+gesui_grey = 0x801C1104;
+gesui_front_speed = 0x801C1106;
+gesui_packets = 0x801C1108;
+gesui_packet = 0x801D9108;
+gesui_sine = 0x801D910C;
+gesui_targets = 0x801DB10C;

@@ -1,1 +1,16 @@
 // MAGIC/DOKUEKI.BIN
+dokueki_start = 0x801B0000; // type:func
+dokueki_flip_task = 0x801B0020; // type:func
+dokueki_splash_task = 0x801B008C; // type:func
+dokueki_drop_task = 0x801B01A8; // type:func
+dokueki_stream_task = 0x801B02A4; // type:func
+dokueki_spit_task = 0x801B03DC; // type:func
+dokueki_target = 0x801B0780; // type:func
+dokueki_begin = 0x801B0840; // type:func
+dokueki_tim = 0x801B08DC;
+dokueki_drop_frames = 0x801C0940;
+dokueki_splash_sprites = 0x801C0D14;
+dokueki_splash_flipbooks = 0x801C0D20;
+dokueki_drop_sprites = 0x801C0D28;
+dokueki_packets = 0x801C0D34;
+dokueki_packet = 0x801D8D34;

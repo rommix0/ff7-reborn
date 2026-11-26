@@ -1,1 +1,13 @@
 // MAGIC/ESCAPE.BIN
+escape_start = 0x801B0000; // type:func
+escape_copy_screen = 0x801B0020; // type:func
+escape_init_tiles = 0x801B009C; // type:func
+escape_shatter_task = 0x801B063C; // type:func
+escape_hide_task = 0x801B0E00; // type:func
+escape_begin = 0x801B0E60; // type:func
+escape_buffer = 0x801B0EB8;
+escape_swell = 0x801B0EBC;
+escape_tile_scale = 0x801B0EC0;
+escape_grid = 0x801B0ED4;
+escape_tiles = 0x801B391C;
+escape_black = 0x801CDD1C;

@@ -1,1 +1,24 @@
 // MAGIC/DEJON.BIN
+dejon_start = 0x801B0000; // type:func
+dejon_hole_task = 0x801B0020; // type:func
+dejon_spark_task = 0x801B0238; // type:func
+dejon_ring_task = 0x801B03A4; // type:func
+dejon_sink_task = 0x801B0590; // type:func
+dejon_main_task = 0x801B0818; // type:func
+dejon_flip_task = 0x801B0CAC; // type:func
+dejon_begin = 0x801B0D0C; // type:func
+dejon_tim = 0x801B0E24;
+dejon_colors = 0x801B0E3A;
+dejon_hole0 = 0x801C6BB0;
+dejon_hole1 = 0x801C6BBC;
+dejon_hole_matrix = 0x801C6BC8;
+dejon_palette_rect = 0x801C6BE8;
+dejon_spark = 0x801C6BF0;
+dejon_ring_rot = 0x801C6C00;
+dejon_ring_scale = 0x801C6C08;
+dejon_ring_draw = 0x801C6C18;
+dejon_palettes = 0x801C6C28;
+dejon_targets = 0x801C6E28;
+dejon_middle = 0x801C6E2C;
+dejon_packets = 0x801C6E34;
+dejon_packet = 0x801E6E34;

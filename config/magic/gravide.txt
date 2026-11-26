@@ -1,1 +1,14 @@
 // MAGIC/GRAVIDE.BIN
+gravide_trail_task = 0x801B0000; // type:func
+gravide_sphere_task = 0x801B00F0; // type:func
+gravide_swirl_task = 0x801B01F4; // type:func
+gravide_ball_task = 0x801B02E8; // type:func
+gravide_target = 0x801B0568; // type:func
+gravide_flip_task = 0x801B06C4; // type:func
+gravide_start = 0x801B0730; // type:func
+gravide_tim = 0x801B07A0;
+gravide_trail_sprites = 0x801D0A40;
+gravide_sphere_sprites = 0x801D0A4C;
+gravide_swirl_sprites = 0x801D0A58;
+gravide_packets = 0x801D0A64;
+gravide_packet = 0x801EEA64;

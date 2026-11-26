@@ -1,1 +1,12 @@
 // MAGIC/ECHOES.BIN
+echoes_start = 0x801B0000; // type:func
+echoes_sparkle_task = 0x801B0020; // type:func
+echoes_sparkles_task = 0x801B0108; // type:func
+echoes_target = 0x801B02BC; // type:func
+echoes_flip_task = 0x801B03A4; // type:func
+echoes_begin = 0x801B0404; // type:func
+echoes_tim = 0x801B0474;
+echoes_sparkle_frames = 0x801B64B8;
+echoes_sparkle_sprites = 0x801B6870;
+echoes_packets = 0x801B687C;
+echoes_packet = 0x801D687C;

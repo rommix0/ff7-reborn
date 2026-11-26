@@ -1,1 +1,24 @@
 // MAGIC/FAIGA.BIN
+faiga_flip_task = 0x801B0030; // type:func
+faiga_start = 0x801B0084; // type:func
+faiga_ring1_task = 0x801B00A4; // type:func
+faiga_ring2_task = 0x801B0284; // type:func
+faiga_ring3_task = 0x801B0458; // type:func
+faiga_burst_task = 0x801B062C; // type:func
+faiga_flash_task = 0x801B0914; // type:func
+faiga_ember_task = 0x801B0A38; // type:func
+faiga_embers_task = 0x801B0B04; // type:func
+faiga_setup_task = 0x801B0D48; // type:func
+faiga_begin = 0x801B0F28; // type:func
+faiga_tim = 0x801B0FC0;
+faiga_flash_frames = 0x801C9060;
+faiga_ember_frames = 0x801C90BC;
+faiga_ring1_model = 0x801C9364;
+faiga_ring_model = 0x801C9D88;
+faiga_flash = 0x801CAFAC;
+faiga_ember = 0x801CAFB8;
+faiga_packets0 = 0x801CAFC4;
+faiga_packets1 = 0x801D6FC4;
+faiga_packet = 0x801E2FC4;
+faiga_flip = 0x801E2FC8;
+faiga_targets = 0x801E2FCC;

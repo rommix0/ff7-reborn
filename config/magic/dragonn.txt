@@ -1,1 +1,21 @@
 // MAGIC/DRAGONN.BIN
+dragonn_flip_task = 0x801B0000; // type:func
+dragonn_start = 0x801B0054; // type:func
+dragonn_glow_task = 0x801B0074; // type:func
+dragonn_ring_task = 0x801B01D8; // type:func
+dragonn_shrink_task = 0x801B037C; // type:func
+dragonn_grow_task = 0x801B054C; // type:func
+dragonn_timeline_task = 0x801B0720; // type:func
+dragonn_begin_task = 0x801B08E0; // type:func
+dragonn_setup = 0x801B0A54; // type:func
+dragonn_tim = 0x801B0B20;
+dragonn_ring_model = 0x801C26FC;
+dragonn_glow_sprites = 0x801C2918;
+dragonn_shrink_models = 0x801C2924;
+dragonn_grow_models = 0x801C2934;
+dragonn_model_frames = 0x801C2944;
+dragonn_packets0 = 0x801C2954;
+dragonn_packets1 = 0x801CE954;
+dragonn_packet = 0x801DA954;
+dragonn_flip = 0x801DA958;
+dragonn_target = 0x801DA95C;

@@ -1,1 +1,22 @@
 // MAGIC/GEKI1.BIN
+geki1_start = 0x801B0000; // type:func
+geki1_flip_task = 0x801B0020; // type:func
+geki1_dust_task = 0x801B008C; // type:func
+geki1_puff_task = 0x801B0180; // type:func
+geki1_rock_task = 0x801B0238; // type:func
+geki1_ring_task = 0x801B0468; // type:func
+geki1_wave_task = 0x801B05EC; // type:func
+geki1_target_task = 0x801B0854; // type:func
+geki1_target = 0x801B0D98; // type:func
+geki1_begin = 0x801B0E5C; // type:func
+geki1_texture = 0x801B0EF4;
+geki1_puff_frames = 0x801BD3C4;
+geki1_dust = 0x801BD488;
+geki1_dust_books = 0x801BD494;
+geki1_puff = 0x801BD49C;
+geki1_rock = 0x801BD4A8;
+geki1_ring_rot = 0x801BD4B4;
+geki1_ring_draw = 0x801BD4BC;
+geki1_packets = 0x801BD4CC;
+geki1_packet = 0x801D54CC;
+geki1_attacker_bone = 0x801D54D0;

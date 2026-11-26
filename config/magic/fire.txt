@@ -1,1 +1,12 @@
 // MAGIC/FIRE.BIN
+fire_flame_task = 0x801B0000; // type:func
+fire_target_task = 0x801B00B8; // type:func
+fire_target = 0x801B0210; // type:func
+fire_flip_task = 0x801B0294; // type:func
+fire_begin = 0x801B02EC; // type:func
+fire_start = 0x801B037C; // type:func
+fire_tim = 0x801B039C;
+fire_flame_frames = 0x801C043C;
+fire_flame = 0x801C05F8;
+fire_packets = 0x801C0604;
+fire_packet = 0x801C8604;

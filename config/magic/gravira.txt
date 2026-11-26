@@ -1,1 +1,18 @@
 // MAGIC/GRAVIRA.BIN
+gravira_start = 0x801B0000; // type:func
+gravira_trail_task = 0x801B0020; // type:func
+gravira_ball_task = 0x801B0108; // type:func
+gravira_glow_task = 0x801B01E0; // type:func
+gravira_ring_task = 0x801B033C; // type:func
+gravira_sphere_task = 0x801B0558; // type:func
+gravira_target_task = 0x801B06D4; // type:func
+gravira_target = 0x801B0B50; // type:func
+gravira_flip_task = 0x801B0BA4; // type:func
+gravira_begin = 0x801B0C10; // type:func
+gravira_texture = 0x801B0C80;
+gravira_trail = 0x801D0F08;
+gravira_glow = 0x801D0F14;
+gravira_ring_sprite = 0x801D0F24;
+gravira_sphere = 0x801D0F34;
+gravira_packets = 0x801D0F40;
+gravira_packet = 0x801EEF40;
