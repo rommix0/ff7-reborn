@@ -1,1 +1,12 @@
 // MAGIC/QUEIK.BIN
+queik_flip_task = 0x801B0000; // type:func
+queik_start = 0x801B0054; // type:func
+queik_flash_task = 0x801B0074; // type:func
+queik_flash = 0x801B024C; // type:func
+queik_begin = 0x801B0330; // type:func
+queik_texture = 0x801B03CC;
+queik_flash_model = 0x801B840C;
+queik_packets0 = 0x801B8AE8;
+queik_packets1 = 0x801C4AE8;
+queik_packet = 0x801D0AE8;
+queik_flip = 0x801D0AEC;

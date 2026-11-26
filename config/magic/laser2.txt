@@ -1,1 +1,22 @@
 // MAGIC/LASER2.BIN
+laser2_start = 0x801B0010; // type:func
+laser2_flip_task = 0x801B0030; // type:func
+laser2_ring_task = 0x801B009C; // type:func
+laser2_spark_task = 0x801B01F8; // type:func
+laser2_new_line = 0x801B02B4; // type:func
+laser2_draw_lines = 0x801B0340; // type:func
+laser2_lines_task = 0x801B0558; // type:func
+laser2_beam_point = 0x801B065C; // type:func
+laser2_beam_task = 0x801B06EC; // type:func
+laser2_target_task = 0x801B082C; // type:func
+laser2_target = 0x801B0D30; // type:func
+laser2_begin = 0x801B0E20; // type:func
+laser2_texture = 0x801B0EE0;
+laser2_ring_frames = 0x801B2F24;
+laser2_spark_frames = 0x801B2F8C;
+laser2_side = 0x801B3050;
+laser2_ring_sprite = 0x801B3054;
+laser2_spark_sprite = 0x801B3060;
+laser2_lines = 0x801B306C;
+laser2_packets = 0x801B577C;
+laser2_packet = 0x801CD77C;

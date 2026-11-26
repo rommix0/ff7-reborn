@@ -1,1 +1,18 @@
 // MAGIC/MISSILE.BIN
+missile_start = 0x801B0000; // type:func
+missile_flip_task = 0x801B0020; // type:func
+missile_burst_task = 0x801B008C; // type:func
+missile_task = 0x801B0148; // type:func
+missile_target_task = 0x801B0704; // type:func
+missile_target = 0x801B09F0; // type:func
+missile_begin = 0x801B0AB0; // type:func
+missile_texture = 0x801B0B2C;
+missile_flame_frames = 0x801C9734;
+missile_burst_frames = 0x801C981C;
+missile_burst = 0x801C99A0;
+missile_scale = 0x801C99AC;
+missile_draw = 0x801C99BC;
+missile_flame = 0x801C99CC;
+missile_smoke = 0x801C99D8;
+missile_packets = 0x801C99E8;
+missile_packet = 0x801E19E8;

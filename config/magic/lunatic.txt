@@ -1,1 +1,24 @@
 // MAGIC/LUNATIC.BIN
+lunatic_flip_task = 0x801B0000; // type:func
+lunatic_start = 0x801B0054; // type:func
+lunatic_dust_task = 0x801B007C; // type:func
+lunatic_glow_task = 0x801B0484; // type:func
+lunatic_inner_ring_task = 0x801B05F0; // type:func
+lunatic_outer_ring_task = 0x801B0798; // type:func
+lunatic_target_task = 0x801B0944; // type:func
+lunatic_main_task = 0x801B0B28; // type:func
+lunatic_begin = 0x801B0D44; // type:func
+lunatic_texture = 0x801B0E10;
+lunatic_inner_ring_model = 0x801C8FF8;
+lunatic_outer_ring_model = 0x801C936C;
+lunatic_returned = 0x801C96E0;
+lunatic_puff = 0x801CA3C0;
+lunatic_glow = 0x801CA3CC;
+lunatic_packets0 = 0x801CA3D8;
+lunatic_packets1 = 0x801D63D8;
+lunatic_packet = 0x801E23D8;
+lunatic_flip = 0x801E23DC;
+lunatic_targets = 0x801E23E0;
+lunatic_first_target = 0x801E23E4;
+lunatic_attacker = 0x801E23E8;
+lunatic_dust = 0x801E23EC;

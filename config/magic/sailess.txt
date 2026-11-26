@@ -1,1 +1,12 @@
 // MAGIC/SAILESS.BIN
+sailess_flip_task = 0x801B0000; // type:func
+sailess_start = 0x801B0054; // type:func
+sailess_flash_task = 0x801B0074; // type:func
+sailess_flash = 0x801B02E0; // type:func
+sailess_begin = 0x801B03FC; // type:func
+sailess_tim = 0x801B0498;
+sailess_flash_model = 0x801B84D8;
+sailess_packets0 = 0x801B8E7C;
+sailess_packets1 = 0x801C4E7C;
+sailess_packet = 0x801D0E7C;
+sailess_flip = 0x801D0E80;

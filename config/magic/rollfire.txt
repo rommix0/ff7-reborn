@@ -1,1 +1,20 @@
 // MAGIC/ROLLFIRE.BIN
+rollfire_start = 0x801B0000; // type:func
+rollfire_flame_draw = 0x801B0020; // type:func
+rollfire_pool_task = 0x801B0230; // type:func
+rollfire_pool_clear = 0x801B02F4; // type:func
+rollfire_pool_take = 0x801B0320; // type:func
+rollfire_flames = 0x801B0384; // type:func
+rollfire_main_task = 0x801B0610; // type:func
+rollfire_flip_task = 0x801B0864; // type:func
+rollfire_begin = 0x801B08C4; // type:func
+rollfire_tim = 0x801B093C;
+rollfire_sprites = 0x801BCE2C;
+rollfire_point = 0x801BCE38;
+rollfire_sources = 0x801BCE3C;
+rollfire_scratch = 0x801BCE5C;
+rollfire_packets = 0x801BCE60;
+rollfire_packet = 0x801DCE60;
+rollfire_targets = 0x801DCE64;
+rollfire_attacker = 0x801DCE68;
+rollfire_pool = 0x801DCE6C;

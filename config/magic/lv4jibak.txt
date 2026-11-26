@@ -1,1 +1,26 @@
 // MAGIC/LV4JIBAK.BIN
+lv4jibak_flip_task = 0x801B001C; // type:func
+lv4jibak_start = 0x801B0070; // type:func
+lv4jibak_turn_between = 0x801B0090; // type:func
+lv4jibak_axis_matrix = 0x801B016C; // type:func
+lv4jibak_onto_plane = 0x801B02E8; // type:func
+lv4jibak_plane_drop = 0x801B03C4; // type:func
+lv4jibak_spark_task = 0x801B04A8; // type:func
+lv4jibak_target_task = 0x801B0574; // type:func
+lv4jibak_draw_sparks = 0x801B096C; // type:func
+lv4jibak_draw_bolt = 0x801B0CF4; // type:func
+lv4jibak_draw_band = 0x801B0DF0; // type:func
+lv4jibak_project_point = 0x801B0FE4; // type:func
+lv4jibak_draw_line = 0x801B115C; // type:func
+lv4jibak_target = 0x801B128C; // type:func
+lv4jibak_begin = 0x801B1858; // type:func
+lv4jibak_texture = 0x801B1904;
+lv4jibak_ahead = 0x801B7D00;
+lv4jibak_spark = 0x801B7D20;
+lv4jibak_packets0 = 0x801B7D2C;
+lv4jibak_packets1 = 0x801C3D2C;
+lv4jibak_packet = 0x801CFD2C;
+lv4jibak_flip = 0x801CFD30;
+lv4jibak_feet = 0x801CFD34;
+lv4jibak_next_bolt = 0x801CFD3C;
+lv4jibak_bolts = 0x801CFD40;

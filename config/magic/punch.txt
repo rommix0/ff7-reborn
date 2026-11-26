@@ -1,1 +1,18 @@
 // MAGIC/PUNCH.BIN
+punch_start = 0x801B0010; // type:func
+punch_start_one = 0x801B0048; // type:func
+punch_flip_task = 0x801B0074; // type:func
+punch_flash_task = 0x801B00E0; // type:func
+punch_fist_draw_task = 0x801B01D8; // type:func
+punch_fist_task = 0x801B0388; // type:func
+punch_target_task = 0x801B0490; // type:func
+punch_target = 0x801B07EC; // type:func
+punch_begin = 0x801B0880; // type:func
+punch_both_fists = 0x801B176C;
+punch_flash_red = 0x801B176E;
+punch_fist_rot = 0x801B1770;
+punch_fist_draw = 0x801B1778;
+punch_fist_models = 0x801B1788;
+punch_packets = 0x801B1790;
+punch_packet = 0x801C9790;
+punch_flight = 0x801C9794;

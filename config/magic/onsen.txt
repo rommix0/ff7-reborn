@@ -1,1 +1,15 @@
 // MAGIC/ONSEN.BIN
+onsen_start = 0x801B0000; // type:func
+onsen_flip_task = 0x801B0020; // type:func
+onsen_new_drop = 0x801B008C; // type:func
+onsen_drops_task = 0x801B0118; // type:func
+onsen_target_task = 0x801B05AC; // type:func
+onsen_target = 0x801B06C8; // type:func
+onsen_begin = 0x801B078C; // type:func
+onsen_texture = 0x801B084C;
+onsen_drop_sprite = 0x801B0D2C;
+onsen_flash = 0x801B0D38;
+onsen_source = 0x801B0D3C;
+onsen_packets = 0x801B0D44;
+onsen_packet = 0x801C8D44;
+onsen_drops = 0x801C8D48;

@@ -1,1 +1,16 @@
 // MAGIC/ONPA.BIN
+onpa_start = 0x801B0000; // type:func
+onpa_flip_task = 0x801B0020; // type:func
+onpa_note_task = 0x801B0080; // type:func
+onpa_ring_task = 0x801B0158; // type:func
+onpa_target_task = 0x801B02D0; // type:func
+onpa_target = 0x801B04DC; // type:func
+onpa_begin = 0x801B059C; // type:func
+onpa_ring_model = 0x801B0600;
+onpa_note_book = 0x801B0894;
+onpa_note_frames = 0x801B0898;
+onpa_note_sprite = 0x801B0AF8;
+onpa_ring_draw = 0x801B0B04;
+onpa_ring_tilt = 0x801B0B14;
+onpa_packets = 0x801B0B1C;
+onpa_packet = 0x801C0B1C;

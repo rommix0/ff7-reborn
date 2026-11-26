@@ -1,1 +1,16 @@
 // MAGIC/RANTO.BIN
+ranto_start = 0x801B0000; // type:func
+ranto_flip_task = 0x801B0028; // type:func
+ranto_spark_task = 0x801B0088; // type:func
+ranto_main_task = 0x801B0170; // type:func
+ranto_begin = 0x801B079C; // type:func
+ranto_texture = 0x801B0830;
+ranto_spark_frames = 0x801B6874;
+ranto_result = 0x801B6C2C;
+ranto_spark = 0x801B9648;
+ranto_hits = 0x801B9654;
+ranto_hit_frames = 0x801B9658;
+ranto_packets = 0x801B9668;
+ranto_packet = 0x801C9668;
+ranto_targets = 0x801C966C;
+ranto_middle = 0x801C9670;

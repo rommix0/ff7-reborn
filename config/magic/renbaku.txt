@@ -1,1 +1,21 @@
 // MAGIC/RENBAKU.BIN
+renbaku_flip_task = 0x801B0000; // type:func
+renbaku_start = 0x801B0054; // type:func
+renbaku_puffs_task = 0x801B0074; // type:func
+renbaku_walk_task = 0x801B02D0; // type:func
+renbaku_begin_task = 0x801B067C; // type:func
+renbaku_begin = 0x801B08C4; // type:func
+renbaku_texture = 0x801B0948;
+renbaku_puff = 0x801C1160;
+renbaku_packets0 = 0x801C116C;
+renbaku_packets1 = 0x801CD16C;
+renbaku_packet = 0x801D916C;
+renbaku_flip = 0x801D9170;
+renbaku_targets = 0x801D9174;
+renbaku_next_puff = 0x801D9178;
+renbaku_puffs = 0x801D917C;
+renbaku_point = 0x801D9B34;
+renbaku_line = 0x801D9B3C;
+renbaku_dir = 0x801D9B44;
+renbaku_across = 0x801D9B54;
+renbaku_step = 0x801D9B64;

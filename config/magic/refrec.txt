@@ -1,1 +1,13 @@
 // MAGIC/REFREC.BIN
+refrec_start = 0x801B0000; // type:func
+refrec_shell_task = 0x801B0020; // type:func
+refrec_target_task = 0x801B01C0; // type:func
+refrec_target = 0x801B03A8; // type:func
+refrec_flip_task = 0x801B04AC; // type:func
+refrec_begin = 0x801B050C; // type:func
+refrec_model = 0x801B0584;
+refrec_shell_draw = 0x801B0C00;
+refrec_scale = 0x801B0C10;
+refrec_fade_hold = 0x801B0C14;
+refrec_packets = 0x801B0C18;
+refrec_packet = 0x801D0C18;

@@ -1,1 +1,18 @@
 // MAGIC/MIZU.BIN
+mizu_start = 0x801B0000; // type:func
+mizu_flip_task = 0x801B0020; // type:func
+mizu_splash_task = 0x801B008C; // type:func
+mizu_drop_task = 0x801B01A8; // type:func
+mizu_jet_task = 0x801B032C; // type:func
+mizu_target_task = 0x801B04E4; // type:func
+mizu_target = 0x801B0A18; // type:func
+mizu_begin = 0x801B0AD8; // type:func
+mizu_texture = 0x801B0B54;
+mizu_splash = 0x801C2864;
+mizu_splash_files = 0x801C2870;
+mizu_jet_draw = 0x801C2878;
+mizu_jet_scale = 0x801C2888;
+mizu_jet_rot = 0x801C2898;
+mizu_jet_reach = 0x801C28A0;
+mizu_packets = 0x801C28A4;
+mizu_packet = 0x801DA8A4;

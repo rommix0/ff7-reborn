@@ -1,1 +1,24 @@
 // MAGIC/OIL.BIN
+oil_start = 0x801B0000; // type:func
+oil_flip_task = 0x801B0020; // type:func
+oil_splash_task = 0x801B008C; // type:func
+oil_stream_task = 0x801B01FC; // type:func
+oil_puddle_task = 0x801B03B4; // type:func
+oil_target_task = 0x801B057C; // type:func
+oil_target = 0x801B0A04; // type:func
+oil_begin = 0x801B0AC4; // type:func
+oil_texture = 0x801B0B40;
+oil_stream_model = 0x801D0BE0;
+oil_splash_book = 0x801D4470;
+oil_big_splash_book = 0x801D4598;
+oil_splash_sprite = 0x801D4708;
+oil_splash_books = 0x801D4714;
+oil_stream_draw = 0x801D471C;
+oil_stream_scale = 0x801D472C;
+oil_stream_tilt = 0x801D473C;
+oil_stream_growth = 0x801D4744;
+oil_puddle_shade = 0x801D4746;
+oil_puddle_draw = 0x801D4748;
+oil_puddle_models = 0x801D4758;
+oil_packets = 0x801D4778;
+oil_packet = 0x801EC778;

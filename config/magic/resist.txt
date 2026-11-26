@@ -1,1 +1,13 @@
 // MAGIC/RESIST.BIN
+resist_spark_task = 0x801B0010; // type:func
+resist_target_task = 0x801B0218; // type:func
+resist_target = 0x801B044C; // type:func
+resist_flip_task = 0x801B0504; // type:func
+resist_start = 0x801B0564; // type:func
+resist_sprite_init = 0x801B0000;
+resist_tim = 0x801B063C;
+resist_turn = 0x801C075C;
+resist_sparks = 0x801C076C;
+resist_packets = 0x801C0770;
+resist_packet = 0x801E0770;
+resist_target_count = 0x801E0774;

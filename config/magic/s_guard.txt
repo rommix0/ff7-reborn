@@ -1,1 +1,20 @@
 // MAGIC/S_GUARD.BIN
+s_guard_start = 0x801B0000; // type:func
+s_guard_sparks_task = 0x801B0028; // type:func
+s_guard_sparks_clear = 0x801B0200; // type:func
+s_guard_spark_alloc = 0x801B0228; // type:func
+s_guard_trail_task = 0x801B0268; // type:func
+s_guard_orb_task = 0x801B0444; // type:func
+s_guard_target_task = 0x801B064C; // type:func
+s_guard_sound_task = 0x801B09F0; // type:func
+s_guard_target = 0x801B0A7C; // type:func
+s_guard_flip_task = 0x801B0AFC; // type:func
+s_guard_begin = 0x801B0B5C; // type:func
+s_guard_tim = 0x801B0BFC;
+s_guard_model = 0x801B10DC;
+s_guard_spark_set = 0x801B3210;
+s_guard_orb_set = 0x801B321C;
+s_guard_sparks = 0x801B3228;
+s_guard_packets = 0x801B3B88;
+s_guard_packet = 0x801D3B88;
+s_guard_targets = 0x801D3B8C;

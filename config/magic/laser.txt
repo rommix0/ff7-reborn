@@ -1,1 +1,14 @@
 // MAGIC/LASER.BIN
+laser_start = 0x801B0000; // type:func
+laser_beam_task = 0x801B0020; // type:func
+laser_flash_task = 0x801B02F8; // type:func
+laser_burst_task = 0x801B03D8; // type:func
+laser_target_task = 0x801B048C; // type:func
+laser_target = 0x801B0640; // type:func
+laser_flip_task = 0x801B0694; // type:func
+laser_begin = 0x801B06F4; // type:func
+laser_texture = 0x801B0764;
+laser_flash = 0x801C88DC;
+laser_burst = 0x801C88E8;
+laser_packets = 0x801C88F4;
+laser_packet = 0x801E88F4;

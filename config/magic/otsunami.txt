@@ -1,1 +1,21 @@
 // MAGIC/OTSUNAMI.BIN
+otsunami_start = 0x801B0000; // type:func
+otsunami_flip_task = 0x801B0020; // type:func
+otsunami_splash_task = 0x801B008C; // type:func
+otsunami_mirror_uv = 0x801B018C; // type:func
+otsunami_wave_height = 0x801B01DC; // type:func
+otsunami_wave_task = 0x801B0270; // type:func
+otsunami_main_task = 0x801B07CC; // type:func
+otsunami_begin = 0x801B0BC8; // type:func
+otsunami_texture = 0x801B0D20;
+otsunami_splash_flipbook0 = 0x801C0D80;
+otsunami_splash_flipbook1 = 0x801C0EA8;
+otsunami_direction = 0x801C0F70;
+otsunami_splash = 0x801C0F74;
+otsunami_splash_flipbooks = 0x801C0F80;
+otsunami_grey = 0x801C0F88;
+otsunami_front_speed = 0x801C0F8A;
+otsunami_packets = 0x801C0F8C;
+otsunami_packet = 0x801D8F8C;
+otsunami_sine = 0x801D8F90;
+otsunami_targets = 0x801DAF90;

@@ -1,1 +1,22 @@
 // MAGIC/NORTHERN.BIN
+northern_start = 0x801B0000; // type:func
+northern_flip_task = 0x801B0020; // type:func
+northern_splash_task = 0x801B008C; // type:func
+northern_ring_task = 0x801B018C; // type:func
+northern_sparkle_task = 0x801B0334; // type:func
+northern_shard_task = 0x801B04E8; // type:func
+northern_main_task = 0x801B06FC; // type:func
+northern_begin = 0x801B0E10; // type:func
+northern_texture = 0x801B0F08;
+northern_ring_model2 = 0x801CB5CC;
+northern_ring_model1 = 0x801CB6C8;
+northern_splash = 0x801CC210;
+northern_splash_flipbooks = 0x801CC21C;
+northern_ring_draw = 0x801CC234;
+northern_sparkle = 0x801CC244;
+northern_shard_draw = 0x801CC250;
+northern_ring_scale = 0x801CC260;
+northern_packets = 0x801CC274;
+northern_packet = 0x801E4274;
+northern_middle = 0x801E4278;
+northern_targets = 0x801E4280;

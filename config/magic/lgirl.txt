@@ -1,1 +1,24 @@
 // MAGIC/LGIRL.BIN
+lgirl_flip_task = 0x801B0000; // type:func
+lgirl_start = 0x801B0054; // type:func
+lgirl_trail_add = 0x801B0078; // type:func
+lgirl_glow_task = 0x801B00F8; // type:func
+lgirl_orb_task = 0x801B0270; // type:func
+lgirl_sparkle_task = 0x801B07D4; // type:func
+lgirl_main_task = 0x801B093C; // type:func
+lgirl_begin_task = 0x801B0BFC; // type:func
+lgirl_begin = 0x801B0C9C; // type:func
+lgirl_texture = 0x801B0D28;
+lgirl_frame = 0x801D0D72;
+lgirl_glow = 0x801D0E98;
+lgirl_orb = 0x801D0EA4;
+lgirl_sparkle = 0x801D0EB0;
+lgirl_packets0 = 0x801D0EBC;
+lgirl_packets1 = 0x801DCEBC;
+lgirl_packet = 0x801E8EBC;
+lgirl_flip = 0x801E8EC0;
+lgirl_targets = 0x801E8EC4;
+lgirl_attacker = 0x801E8EC8;
+lgirl_above = 0x801E8ECC;
+lgirl_trail = 0x801E8ED4;
+lgirl_trail_places = 0x801E8F44;

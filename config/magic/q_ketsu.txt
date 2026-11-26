@@ -1,1 +1,27 @@
 // MAGIC/Q_KETSU.BIN
+q_ketsu_flip_task = 0x801B0010; // type:func
+q_ketsu_glint_task = 0x801B007C; // type:func
+q_ketsu_puff_task = 0x801B0138; // type:func
+q_ketsu_spark_task = 0x801B0264; // type:func
+q_ketsu_sparkle_task = 0x801B03FC; // type:func
+q_ketsu_orb_task = 0x801B04B4; // type:func
+q_ketsu_ball_task = 0x801B08E0; // type:func
+q_ketsu_target_task = 0x801B0C5C; // type:func
+q_ketsu_target = 0x801B0F5C; // type:func
+q_ketsu_start = 0x801B1028; // type:func
+q_ketsu_texture = 0x801B10A4;
+q_ketsu_ball_model = 0x801BD644;
+q_ketsu_sparkle_frames = 0x801BD84C;
+q_ketsu_spark_frames = 0x801BD8E4;
+q_ketsu_orb_frames = 0x801BD9AC;
+q_ketsu_glint_frames = 0x801BD9CC;
+q_ketsu_glint = 0x801BDA90;
+q_ketsu_puff = 0x801BDA9C;
+q_ketsu_puff_books = 0x801BDAA8;
+q_ketsu_spark = 0x801BDAB0;
+q_ketsu_sparkle = 0x801BDABC;
+q_ketsu_orb = 0x801BDAC8;
+q_ketsu_ball_shade = 0x801BDAD4;
+q_ketsu_ball_scale = 0x801BDAD8;
+q_ketsu_packets = 0x801BDAE8;
+q_ketsu_packet = 0x801D5AE8;
