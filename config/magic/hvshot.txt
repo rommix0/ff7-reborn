@@ -1,1 +1,23 @@
 // MAGIC/HVSHOT.BIN
+hvshot_start = 0x801B0000; // type:func
+hvshot_flash_task = 0x801B0028; // type:func
+hvshot_trail_spark_task = 0x801B0258; // type:func
+hvshot_shard_task = 0x801B03C0; // type:func
+hvshot_spark_task = 0x801B0680; // type:func
+hvshot_target_task = 0x801B07F8; // type:func
+hvshot_target = 0x801B0F88; // type:func
+hvshot_flip_task = 0x801B0FDC; // type:func
+hvshot_begin = 0x801B103C; // type:func
+hvshot_sections = 0x801B10AC;
+hvshot_texture = 0x801B1A18;
+hvshot_flash_matrix = 0x801B52B4;
+hvshot_flash_draw = 0x801B52D4;
+hvshot_flash_rot = 0x801B52E4;
+hvshot_flash_rot2 = 0x801B52EC;
+hvshot_flash_stretch = 0x801B52F8;
+hvshot_trail_sprites = 0x801B5308;
+hvshot_shard_sprites = 0x801B5338;
+hvshot_spark_sprites = 0x801B5368;
+hvshot_tumbles = 0x801B53B8;
+hvshot_packets = 0x801B59F8;
+hvshot_packet = 0x801D59F8;

@@ -1,1 +1,10 @@
 // MAGIC/JINRAI.BIN
+jinrai_start = 0x801B0000; // type:func
+jinrai_sparkle_task = 0x801B0028; // type:func
+jinrai_target_task = 0x801B00E0; // type:func
+jinrai_target = 0x801B01E4; // type:func
+jinrai_begin = 0x801B02B0; // type:func
+jinrai_texture = 0x801B0310;
+jinrai_sparkle_frames = 0x801B3354;
+jinrai_sections = 0x801B3470;
+jinrai_sparkle = 0x801B5220;

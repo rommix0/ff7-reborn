@@ -1,1 +1,14 @@
 // MAGIC/HANMMER.BIN
+hanmmer_flip_task = 0x801B0000; // type:func
+hanmmer_start = 0x801B0054; // type:func
+hanmmer_hammer_task = 0x801B0074; // type:func
+hanmmer_puff_task = 0x801B02B8; // type:func
+hanmmer_dust_task = 0x801B0398; // type:func
+hanmmer_target = 0x801B05E0; // type:func
+hanmmer_begin = 0x801B0810; // type:func
+hanmmer_hammer_model = 0x801B087C;
+hanmmer_puff = 0x801B1BE0;
+hanmmer_packets0 = 0x801B1BF0;
+hanmmer_packets1 = 0x801BDBF0;
+hanmmer_packet = 0x801C9BF0;
+hanmmer_flip = 0x801C9BF4;

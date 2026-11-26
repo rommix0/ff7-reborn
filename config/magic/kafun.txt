@@ -1,1 +1,23 @@
 // MAGIC/KAFUN.BIN
+kafun_flip_task = 0x801B0020; // type:func
+kafun_drop_task = 0x801B008C; // type:func
+kafun_haze_task = 0x801B0148; // type:func
+kafun_new_dot = 0x801B0308; // type:func
+kafun_draw_dots = 0x801B0388; // type:func
+kafun_spray_task = 0x801B06E4; // type:func
+kafun_wave_task = 0x801B08B4; // type:func
+kafun_target_task = 0x801B0A64; // type:func
+kafun_target = 0x801B0E14; // type:func
+kafun_start = 0x801B0F18; // type:func
+kafun_start2 = 0x801B0F94; // type:func
+kafun_texture = 0x801B1460;
+kafun_drop_frames = 0x801D1504;
+kafun_from_bone = 0x801D16A8;
+kafun_drop = 0x801D16AC;
+kafun_haze = 0x801D16B8;
+kafun_wave_shade = 0x801D16C4;
+kafun_wave_scale = 0x801D16C8;
+kafun_wave_draw = 0x801D16D8;
+kafun_dots = 0x801D16E8;
+kafun_packets = 0x801D1D28;
+kafun_packet = 0x801E9D28;

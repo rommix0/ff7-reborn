@@ -1,1 +1,13 @@
 // MAGIC/KINZAN.BIN
+kinzan_start = 0x801B0000; // type:func
+kinzan_flip_task = 0x801B0020; // type:func
+kinzan_rock_task = 0x801B008C; // type:func
+kinzan_target_task = 0x801B02B0; // type:func
+kinzan_target = 0x801B05B4; // type:func
+kinzan_begin = 0x801B0678; // type:func
+kinzan_texture = 0x801B06F4;
+kinzan_rock_sprite = 0x801B109C;
+kinzan_flash_level = 0x801B10A8;
+kinzan_source = 0x801B10AC;
+kinzan_packets = 0x801B10B4;
+kinzan_packet = 0x801C90B4;

@@ -1,1 +1,24 @@
 // MAGIC/HARI1000.BIN
+hari1000_targets_middle = 0x801B0030; // type:func
+hari1000_tipped_vector = 0x801B01DC; // type:func
+hari1000_set_gte = 0x801B030C; // type:func
+hari1000_flip_task = 0x801B046C; // type:func
+hari1000_spark_task = 0x801B04D8; // type:func
+hari1000_set_spun_gte = 0x801B0594; // type:func
+hari1000_flare_task = 0x801B069C; // type:func
+hari1000_needle_task = 0x801B07A0; // type:func
+hari1000_main_task = 0x801B0A38; // type:func
+hari1000_target = 0x801B0F04; // type:func
+hari1000_start = 0x801B0FC4; // type:func
+hari1000_needle_model = 0x801B1070;
+hari1000_texture0 = 0x801B119C;
+hari1000_texture1 = 0x801B21DC;
+hari1000_texture2 = 0x801B321C;
+hari1000_flare_book = 0x801B425C;
+hari1000_spark_book = 0x801B4444;
+hari1000_spark_sprites = 0x801B450C;
+hari1000_flare_rot = 0x801B4518;
+hari1000_flare_sprites = 0x801B4520;
+hari1000_needle_scale = 0x801B4530;
+hari1000_packets = 0x801B4540;
+hari1000_packet = 0x801CC540;

@@ -1,1 +1,14 @@
 // MAGIC/KYOGIRI.BIN
+kyogiri_copy_task = 0x801B0000; // type:func
+kyogiri_slash_task = 0x801B0168; // type:func
+kyogiri_target_task = 0x801B0348; // type:func
+kyogiri_target = 0x801B059C; // type:func
+kyogiri_flip_task = 0x801B063C; // type:func
+kyogiri_start = 0x801B069C; // type:func
+kyogiri_table = 0x801B0714;
+kyogiri_tim = 0x801B14CC;
+kyogiri_slash0 = 0x801B350C;
+kyogiri_slash1 = 0x801B352C;
+kyogiri_slash2 = 0x801B3588;
+kyogiri_packets = 0x801B3620;
+kyogiri_packet = 0x801D3620;

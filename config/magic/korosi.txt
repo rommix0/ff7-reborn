@@ -1,1 +1,24 @@
 // MAGIC/KOROSI.BIN
+korosi_flip_task = 0x801B0000; // type:func
+korosi_start = 0x801B0054; // type:func
+korosi_turn_between = 0x801B0074; // type:func
+korosi_axis_matrix = 0x801B0150; // type:func
+korosi_onto_plane = 0x801B02CC; // type:func
+korosi_plane_drop = 0x801B03A8; // type:func
+korosi_flash_task = 0x801B048C; // type:func
+korosi_spark_task = 0x801B0640; // type:func
+korosi_main_task = 0x801B070C; // type:func
+korosi_begin_task = 0x801B0AB0; // type:func
+korosi_begin = 0x801B0BFC; // type:func
+korosi_tim = 0x801B0CBC;
+korosi_ahead = 0x801D1178;
+korosi_burst_dirs = 0x801D1188;
+korosi_flash_set = 0x801D11B8;
+korosi_spark_set = 0x801D11C4;
+korosi_packets0 = 0x801D11D0;
+korosi_packets1 = 0x801DD1D0;
+korosi_packet = 0x801E91D0;
+korosi_flip = 0x801E91D4;
+korosi_target = 0x801E91D8;
+korosi_fan_matrix = 0x801E91DC;
+korosi_fan_pending = 0x801E91FC;

@@ -1,1 +1,14 @@
 // MAGIC/KONOHA.BIN
+konoha_start = 0x801B0000; // type:func
+konoha_flip_task = 0x801B0020; // type:func
+konoha_leaf_task = 0x801B008C; // type:func
+konoha_main_task = 0x801B03E0; // type:func
+konoha_begin = 0x801B0704; // type:func
+konoha_tim = 0x801B07DC;
+konoha_brightness = 0x801BDA78;
+konoha_leaf_scale = 0x801BDA7C;
+konoha_leaf_draw = 0x801BDA8C;
+konoha_leaf_models = 0x801BDA9C;
+konoha_packets = 0x801BDAA8;
+konoha_packet = 0x801D5AA8;
+konoha_targets = 0x801D5AAC;

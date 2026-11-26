@@ -1,1 +1,27 @@
 // MAGIC/JAKI.BIN
+jaki_start = 0x801B0000; // type:func
+jaki_pool_clear = 0x801B0028; // type:func
+jaki_pool_new = 0x801B004C; // type:func
+jaki_pool_task = 0x801B00C4; // type:func
+jaki_spark = 0x801B01BC; // type:func
+jaki_turned_spark = 0x801B02C4; // type:func
+jaki_burst_task = 0x801B0454; // type:func
+jaki_target_task = 0x801B08A8; // type:func
+jaki_target = 0x801B0970; // type:func
+jaki_sound_task = 0x801B09F0; // type:func
+jaki_flip_task = 0x801B0AE0; // type:func
+jaki_begin = 0x801B0B40; // type:func
+jaki_next_matrix = 0x801B0C2C;
+jaki_texture = 0x801B0C30;
+jaki_sections = 0x801B1828;
+jaki_spark_set = 0x801B2424;
+jaki_turned_set = 0x801B2430;
+jaki_turn = 0x801B243C;
+jaki_matrices = 0x801B2480;
+jaki_packets = 0x801B3740;
+jaki_packet = 0x801D3740;
+jaki_sparks = 0x801D3744;
+jaki_turned_sparks = 0x801D3748;
+jaki_targets = 0x801D374C;
+jaki_pool = 0x801D3750;
+jaki_pool_fns = 0x801D47B8;

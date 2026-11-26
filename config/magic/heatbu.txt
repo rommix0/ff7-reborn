@@ -1,1 +1,16 @@
 // MAGIC/HEATBU.BIN
+heatbu_flip_task = 0x801B0000; // type:func
+heatbu_start = 0x801B0054; // type:func
+heatbu_flame_task = 0x801B0074; // type:func
+heatbu_clock_task = 0x801B0214; // type:func
+heatbu_begin_task = 0x801B05CC; // type:func
+heatbu_setup = 0x801B06CC; // type:func
+heatbu_tim = 0x801B0774;
+heatbu_flame = 0x801C09E0;
+heatbu_packets0 = 0x801C09EC;
+heatbu_packets1 = 0x801CC9EC;
+heatbu_packet = 0x801D89EC;
+heatbu_flip = 0x801D89F0;
+heatbu_targets = 0x801D89F4;
+heatbu_attacker = 0x801D89F8;
+heatbu_origin = 0x801D89FC;

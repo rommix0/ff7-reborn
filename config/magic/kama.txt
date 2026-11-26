@@ -1,1 +1,18 @@
 // MAGIC/KAMA.BIN
+kama_start = 0x801B0010; // type:func
+kama_flip_task = 0x801B0030; // type:func
+kama_flash_task = 0x801B009C; // type:func
+kama_smoke_task = 0x801B0190; // type:func
+kama_blade_task = 0x801B0258; // type:func
+kama_target_task = 0x801B049C; // type:func
+kama_target = 0x801B0904; // type:func
+kama_begin = 0x801B09C4; // type:func
+kama_texture = 0x801B0A40;
+kama_blade_model = 0x801C8AE0;
+kama_smoke_frames = 0x801C8EC8;
+kama_flash_sprite = 0x801C9284;
+kama_flash_books = 0x801C9290;
+kama_smoke_sprite = 0x801C92A4;
+kama_blade_scale = 0x801C92B0;
+kama_packets = 0x801C92C0;
+kama_packet = 0x801E12C0;

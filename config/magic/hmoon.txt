@@ -1,1 +1,25 @@
 // MAGIC/HMOON.BIN
+hmoon_flip_task = 0x801B0000; // type:func
+hmoon_start = 0x801B0054; // type:func
+hmoon_angle_axis = 0x801B007C; // type:func
+hmoon_axis_matrix = 0x801B0158; // type:func
+hmoon_onto_plane = 0x801B02D4; // type:func
+hmoon_plane_height = 0x801B03B0; // type:func
+hmoon_sparkle_task = 0x801B0494; // type:func
+hmoon_draw_column = 0x801B05E8; // type:func
+hmoon_column_task = 0x801B08B4; // type:func
+hmoon_clock_task = 0x801B0B00; // type:func
+hmoon_begin_task = 0x801B1014; // type:func
+hmoon_setup = 0x801B1140; // type:func
+hmoon_tim = 0x801B11CC;
+hmoon_sections = 0x801C93D4;
+hmoon_sparkle = 0x801CB714;
+hmoon_facing = 0x801CB72C;
+hmoon_packets0 = 0x801CB73C;
+hmoon_packets1 = 0x801D773C;
+hmoon_packet = 0x801E373C;
+hmoon_flip = 0x801E3740;
+hmoon_targets = 0x801E3744;
+hmoon_attacker = 0x801E3748;
+hmoon_to_camera = 0x801E374C;
+hmoon_column_matrix = 0x801E375C;

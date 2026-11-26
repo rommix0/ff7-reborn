@@ -1,1 +1,16 @@
 // MAGIC/KUSAI.BIN
+kusai_flip_task = 0x801B0000; // type:func
+kusai_start = 0x801B0054; // type:func
+kusai_sprites_task = 0x801B0074; // type:func
+kusai_rain_task = 0x801B0190; // type:func
+kusai_rain = 0x801B0428; // type:func
+kusai_begin = 0x801B04E4; // type:func
+kusai_texture = 0x801B0584;
+kusai_sprite_set = 0x801B6980;
+kusai_packets0 = 0x801B698C;
+kusai_packets1 = 0x801C298C;
+kusai_packet = 0x801CE98C;
+kusai_flip = 0x801CE990;
+kusai_targets = 0x801CE994;
+kusai_ring_next = 0x801CE998;
+kusai_ring = 0x801CE99C;

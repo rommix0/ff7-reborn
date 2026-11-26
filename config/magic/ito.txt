@@ -1,1 +1,23 @@
 // MAGIC/ITO.BIN
+ito_start = 0x801B0000; // type:func
+ito_flip_task = 0x801B0020; // type:func
+ito_ring_task = 0x801B008C; // type:func
+ito_spark_task = 0x801B0178; // type:func
+ito_new_line = 0x801B0268; // type:func
+ito_draw_lines = 0x801B02F4; // type:func
+ito_lines_task = 0x801B0440; // type:func
+ito_strand_point = 0x801B0574; // type:func
+ito_strand_task = 0x801B0604; // type:func
+ito_target_task = 0x801B076C; // type:func
+ito_target = 0x801B0CA8; // type:func
+ito_begin = 0x801B0D98; // type:func
+ito_texture = 0x801B0E70;
+ito_texture2 = 0x801B50D8;
+ito_ring_frames = 0x801B551C;
+ito_side = 0x801B5550;
+ito_ring_sprite = 0x801B5554;
+ito_spark_sprite = 0x801B5560;
+ito_spark_books = 0x801B556C;
+ito_packets = 0x801B5578;
+ito_packet = 0x801CD578;
+ito_lines = 0x801CD57C;

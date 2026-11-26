@@ -1,1 +1,11 @@
 // MAGIC/JIBAKU1.BIN
+jibaku1_flip_task = 0x801B0000; // type:func
+jibaku1_burst_task = 0x801B006C; // type:func
+jibaku1_target_task = 0x801B0128; // type:func
+jibaku1_target = 0x801B02B0; // type:func
+jibaku1_start = 0x801B0338; // type:func
+jibaku1_texture = 0x801B03B4;
+jibaku1_burst_frames = 0x801B83F8;
+jibaku1_burst = 0x801B857C;
+jibaku1_packets = 0x801B8588;
+jibaku1_packet = 0x801D0588;

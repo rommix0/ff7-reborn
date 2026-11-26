@@ -1,1 +1,22 @@
 // MAGIC/HIKARI3.BIN
+hikari3_start = 0x801B0000; // type:func
+hikari3_flip_task = 0x801B0020; // type:func
+hikari3_flash_view_task = 0x801B008C; // type:func
+hikari3_flash_in = 0x801B0120; // type:func
+hikari3_flash_out = 0x801B0190; // type:func
+hikari3_flash_task = 0x801B01E8; // type:func
+hikari3_spark_task = 0x801B02A0; // type:func
+hikari3_target_task = 0x801B035C; // type:func
+hikari3_target = 0x801B078C; // type:func
+hikari3_setup = 0x801B0814; // type:func
+hikari3_tim0 = 0x801B08A8;
+hikari3_flash_frames = 0x801B48EC;
+hikari3_tim1 = 0x801B4980;
+hikari3_spark_frames = 0x801B89C4;
+hikari3_level = 0x801B8A88;
+hikari3_step = 0x801B8A8A;
+hikari3_flash = 0x801B8A8C;
+hikari3_spark = 0x801B8A98;
+hikari3_packets = 0x801B8AA4;
+hikari3_packet = 0x801D0AA4;
+hikari3_saved_flags = 0x801D0AA8;

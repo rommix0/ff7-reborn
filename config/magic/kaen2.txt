@@ -1,1 +1,23 @@
 // MAGIC/KAEN2.BIN
+kaen2_start = 0x801B0000; // type:func
+kaen2_targets_middle = 0x801B0020; // type:func
+kaen2_tipped_vector = 0x801B01CC; // type:func
+kaen2_set_gte = 0x801B02FC; // type:func
+kaen2_flip_task = 0x801B045C; // type:func
+kaen2_dust_task = 0x801B04C8; // type:func
+kaen2_drop_task = 0x801B0658; // type:func
+kaen2_puff_task = 0x801B0888; // type:func
+kaen2_target_task = 0x801B0B40; // type:func
+kaen2_target = 0x801B0FF0; // type:func
+kaen2_begin = 0x801B10BC; // type:func
+kaen2_texture = 0x801B1128;
+kaen2_dust = 0x801D40C8;
+kaen2_dust_books = 0x801D40D4;
+kaen2_drop = 0x801D40E0;
+kaen2_cloud_rot = 0x801D40EC;
+kaen2_cloud_scale = 0x801D40F4;
+kaen2_cloud_draw = 0x801D4104;
+kaen2_glow = 0x801D4114;
+kaen2_cloud_models = 0x801D4120;
+kaen2_packets = 0x801D4140;
+kaen2_packet = 0x801EC140;

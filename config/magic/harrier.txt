@@ -1,1 +1,26 @@
 // MAGIC/HARRIER.BIN
+harrier_start = 0x801B0000; // type:func
+harrier_flip_task = 0x801B0020; // type:func
+harrier_flash_task = 0x801B008C; // type:func
+harrier_burst_task = 0x801B01D8; // type:func
+harrier_shot_task = 0x801B0324; // type:func
+harrier_main_task = 0x801B04B4; // type:func
+harrier_target = 0x801B0C20; // type:func
+harrier_begin = 0x801B0D58; // type:func
+harrier_shot_model0 = 0x801B0DD4;
+harrier_shot_model1 = 0x801B0EB8;
+harrier_texture = 0x801B0F9C;
+harrier_flash_book = 0x801C9334;
+harrier_flash_sprites = 0x801C939C;
+harrier_flash_rot = 0x801C93A8;
+harrier_flash_scale = 0x801C93B0;
+harrier_burst_sprites = 0x801C93C0;
+harrier_burst_books = 0x801C93CC;
+harrier_burst_scales = 0x801C93D8;
+harrier_shot_scale = 0x801C93E0;
+harrier_shot_draw = 0x801C93F0;
+harrier_shot_rot = 0x801C9400;
+harrier_debris_heading = 0x801C9408;
+harrier_packets = 0x801C940C;
+harrier_packet = 0x801E140C;
+harrier_aim = 0x801E1410;

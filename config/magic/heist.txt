@@ -1,1 +1,26 @@
 // MAGIC/HEIST.BIN
+heist_flip_task = 0x801B0000; // type:func
+heist_start = 0x801B0054; // type:func
+heist_angle_axis = 0x801B0074; // type:func
+heist_axis_matrix = 0x801B0150; // type:func
+heist_onto_plane = 0x801B02CC; // type:func
+heist_plane_height = 0x801B03A8; // type:func
+heist_arm_task = 0x801B048C; // type:func
+heist_set_shape = 0x801B0C5C; // type:func
+heist_shape_step = 0x801B0CA8; // type:func
+heist_morph_task = 0x801B0D00; // type:func
+heist_begin_task = 0x801B0E88; // type:func
+heist_setup = 0x801B1170; // type:func
+heist_tim = 0x801B1208;
+heist_tip_model = 0x801B9288;
+heist_arm_model = 0x801B92D4;
+heist_arm_verts = 0x801B92D8;
+heist_shape0 = 0x801BA378;
+heist_shape1 = 0x801BA788;
+heist_shape2 = 0x801BAB98;
+heist_packets0 = 0x801BAFA8;
+heist_packets1 = 0x801C6FA8;
+heist_packet = 0x801D2FA8;
+heist_flip = 0x801D2FAC;
+heist_targets = 0x801D2FB0;
+heist_morph_step = 0x801D2FB4;

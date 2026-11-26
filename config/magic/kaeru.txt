@@ -1,1 +1,25 @@
 // MAGIC/KAERU.BIN
+kaeru_flip_task = 0x801B0000; // type:func
+kaeru_start = 0x801B0054; // type:func
+kaeru_turn_between = 0x801B0074; // type:func
+kaeru_axis_matrix = 0x801B0150; // type:func
+kaeru_onto_plane = 0x801B02CC; // type:func
+kaeru_plane_drop = 0x801B03A8; // type:func
+kaeru_sparkles_task = 0x801B048C; // type:func
+kaeru_rain_task = 0x801B05A8; // type:func
+kaeru_ring_task = 0x801B0838; // type:func
+kaeru_rings_task = 0x801B09E8; // type:func
+kaeru_setup_task = 0x801B0B68; // type:func
+kaeru_begin = 0x801B0D08; // type:func
+kaeru_texture = 0x801B0DDC;
+kaeru_rain_sprite = 0x801BD268;
+kaeru_ring_sprite = 0x801BD274;
+kaeru_up = 0x801BD280;
+kaeru_packets0 = 0x801BD290;
+kaeru_packets1 = 0x801C9290;
+kaeru_packet = 0x801D5290;
+kaeru_flip = 0x801D5294;
+kaeru_target = 0x801D5298;
+kaeru_rain_next = 0x801D529C;
+kaeru_rain = 0x801D52A0;
+kaeru_ground_turn = 0x801D5990;
