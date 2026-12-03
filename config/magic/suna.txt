@@ -1,1 +1,26 @@
 // MAGIC/SUNA.BIN
+suna_flip_task = 0x801B0000; // type:func
+suna_burst_task = 0x801B006C; // type:func
+suna_new_dot = 0x801B0160; // type:func
+suna_draw_dots = 0x801B01E0; // type:func
+suna_spray_task = 0x801B052C; // type:func
+suna_wave_task = 0x801B06FC; // type:func
+suna_shot_task = 0x801B08AC; // type:func
+suna_unused = 0x801B0CD4; // type:func
+suna_start = 0x801B0CDC; // type:func
+suna_wave_model = 0x801B0E04;
+suna_texture = 0x801B1248;
+suna_texture2 = 0x801B9288;
+suna_burst_book0 = 0x801BA2C8;
+suna_burst_book1 = 0x801BA390;
+suna_burst_book2 = 0x801BA458;
+suna_burst_book3 = 0x801BA520;
+suna_burst = 0x801BA5E8;
+suna_burst_books = 0x801BA5F4;
+suna_wave_shade = 0x801BA604;
+suna_wave_scale = 0x801BA608;
+suna_wave_draw = 0x801BA618;
+suna_dots = 0x801BA628;
+suna_targets = 0x801BAC68;
+suna_packets = 0x801BAC6C;
+suna_packet = 0x801D2C6C;

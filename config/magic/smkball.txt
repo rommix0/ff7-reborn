@@ -1,1 +1,12 @@
 // MAGIC/SMKBALL.BIN
+smkball_start = 0x801B0000; // type:func
+smkball_puff_task = 0x801B0020; // type:func
+smkball_main_task = 0x801B0124; // type:func
+smkball_flip_task = 0x801B0250; // type:func
+smkball_begin = 0x801B02B0; // type:func
+smkball_texture = 0x801B0310;
+smkball_puff_flipbook = 0x801B6350;
+smkball_screen_matrix = 0x801B670C;
+smkball_puff_set = 0x801B672C;
+smkball_packets = 0x801B6738;
+smkball_packet = 0x801D6738;

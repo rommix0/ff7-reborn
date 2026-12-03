@@ -1,1 +1,19 @@
 // MAGIC/THUNDER.BIN
+thunder_start = 0x801B0000; // type:func
+thunder_bolt_task = 0x801B0020; // type:func
+thunder_flash_task = 0x801B0180; // type:func
+thunder_spark_task = 0x801B023C; // type:func
+thunder_target_task = 0x801B0350; // type:func
+thunder_target = 0x801B05A4; // type:func
+thunder_flip_task = 0x801B066C; // type:func
+thunder_begin = 0x801B06CC; // type:func
+thunder_flash_book = 0x801B073C;
+thunder_spark_book = 0x801B07D0;
+thunder_bolt_model = 0x801B0898;
+thunder_texture = 0x801B0DAC;
+thunder_bolt_matrix = 0x801C0E2C;
+thunder_bolt_draw = 0x801C0E4C;
+thunder_flash = 0x801C0E5C;
+thunder_spark = 0x801C0E68;
+thunder_packets = 0x801C0E78;
+thunder_packet = 0x801E0E78;

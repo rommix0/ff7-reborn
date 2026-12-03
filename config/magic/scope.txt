@@ -1,1 +1,23 @@
 // MAGIC/SCOPE.BIN
+scope_targets_middle = 0x801B0028; // type:func
+scope_tipped_vector = 0x801B01D4; // type:func
+scope_set_gte = 0x801B0304; // type:func
+scope_flip_task = 0x801B0464; // type:func
+scope_place_scaled_unused = 0x801B04D0; // type:func
+scope_spark_task = 0x801B05B4; // type:func
+scope_beam_task = 0x801B06D0; // type:func
+scope_clock_task = 0x801B0A48; // type:func
+scope_start = 0x801B0C94; // type:func
+scope_texture = 0x801B0DD8;
+scope_beam_wide = 0x801BCE38;
+scope_beam_narrow = 0x801BD21C;
+scope_spark_book0 = 0x801BD720;
+scope_spark_book1 = 0x801BD7E8;
+scope_sparks = 0x801BD910;
+scope_fade = 0x801BD91C;
+scope_beam_draw = 0x801BD920;
+scope_dir = 0x801BD938;
+scope_look = 0x801BD940;
+scope_targets = 0x801BD960;
+scope_packets = 0x801BD964;
+scope_packet = 0x801D5964;

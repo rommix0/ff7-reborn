@@ -1,1 +1,22 @@
 // MAGIC/SHOWER.BIN
+shower_start = 0x801B0000; // type:func
+shower_flip_task = 0x801B0020; // type:func
+shower_splash_task = 0x801B008C; // type:func
+shower_drop_task = 0x801B018C; // type:func
+shower_model_task = 0x801B02B4; // type:func
+shower_bubble_task = 0x801B056C; // type:func
+shower_stream_task = 0x801B06FC; // type:func
+shower_target_task = 0x801B08A0; // type:func
+shower_target = 0x801B0C80; // type:func
+shower_begin = 0x801B0D58; // type:func
+shower_texture = 0x801B0DC4;
+shower_bubble_book = 0x801C3038;
+shower_splash = 0x801C33F0;
+shower_splash_books = 0x801C33FC;
+shower_drop = 0x801C3404;
+shower_model_draw = 0x801C3410;
+shower_model_rot = 0x801C3420;
+shower_bubble = 0x801C3428;
+shower_glint = 0x801C3434;
+shower_packets = 0x801C3454;
+shower_packet = 0x801DB454;

@@ -1,1 +1,25 @@
 // MAGIC/SHINRA.BIN
+shinra_start = 0x801B0000; // type:func
+shinra_flip_task = 0x801B0028; // type:func
+shinra_ring_task = 0x801B0088; // type:func
+shinra_model_task = 0x801B01E8; // type:func
+shinra_flash_task = 0x801B0504; // type:func
+shinra_main_task = 0x801B0664; // type:func
+shinra_begin = 0x801B0950; // type:func
+shinra_texture = 0x801B09F0;
+shinra_model_vertices = 0x801B9048;
+shinra_morph_from = 0x801BA5C8;
+shinra_morph_to = 0x801BA998;
+shinra_result = 0x801BAD68;
+shinra_ring_rot = 0x801BC878;
+shinra_ring_draw = 0x801BC880;
+shinra_model_shade = 0x801BC890;
+shinra_model_scale = 0x801BC894;
+shinra_model_rot = 0x801BC8A4;
+shinra_model_draw = 0x801BC8AC;
+shinra_flash_red = 0x801BC8BC;
+shinra_flash_cyan = 0x801BC8BE;
+shinra_packets = 0x801BC8C0;
+shinra_packet = 0x801CC8C0;
+shinra_targets = 0x801CC8C4;
+shinra_middle = 0x801CC8C8;

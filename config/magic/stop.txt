@@ -1,1 +1,18 @@
 // MAGIC/STOP.BIN
+stop_flip_task = 0x801B0000; // type:func
+stop_start = 0x801B0054; // type:func
+stop_card_task = 0x801B0074; // type:func
+stop_upper_card_task = 0x801B02AC; // type:func
+stop_side_card_task = 0x801B0510; // type:func
+stop_cards = 0x801B0890; // type:func
+stop_begin = 0x801B0DB8; // type:func
+stop_tim = 0x801B0E54;
+stop_side_card_model = 0x801B2E94;
+stop_card_model = 0x801B2EF0;
+stop_upper_card_model = 0x801B3194;
+stop_glow_angles = 0x801B3270;
+stop_glow_shades = 0x801B3278;
+stop_packets0 = 0x801B3280;
+stop_packets1 = 0x801BF280;
+stop_packet = 0x801CB280;
+stop_flip = 0x801CB284;

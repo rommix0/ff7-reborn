@@ -1,1 +1,16 @@
 // MAGIC/SLIPL.BIN
+slipl_flip_task = 0x801B0000; // type:func
+slipl_start = 0x801B0054; // type:func
+slipl_ring_task = 0x801B0074; // type:func
+slipl_sparkle_task = 0x801B035C; // type:func
+slipl_spawner_task = 0x801B0460; // type:func
+slipl_target = 0x801B0614; // type:func
+slipl_begin = 0x801B0824; // type:func
+slipl_texture = 0x801B08C0;
+slipl_ring_model = 0x801B8960;
+slipl_sparkle = 0x801B8E34;
+slipl_sparkle_matrix = 0x801B8E44;
+slipl_packets0 = 0x801B8E64;
+slipl_packets1 = 0x801C4E64;
+slipl_packet = 0x801D0E64;
+slipl_flip = 0x801D0E68;

@@ -1,1 +1,18 @@
 // MAGIC/SUMI.BIN
+sumi_flip_task = 0x801B0000; // type:func
+sumi_drop_task = 0x801B006C; // type:func
+sumi_splash_task = 0x801B0174; // type:func
+sumi_blot_task = 0x801B03E8; // type:func
+sumi_shot_task = 0x801B0514; // type:func
+sumi_target = 0x801B0964; // type:func
+sumi_start = 0x801B0B38; // type:func
+sumi_start2 = 0x801B0BB4; // type:func
+sumi_tim = 0x801B0C3C;
+sumi_burst = 0x801B501C;
+sumi_drop_sprites = 0x801B5020;
+sumi_drop_flipbooks = 0x801B502C;
+sumi_splash_sprites = 0x801B503C;
+sumi_blot_sprites = 0x801B5048;
+sumi_blot_sizes = 0x801B5054;
+sumi_packets = 0x801B5060;
+sumi_packet = 0x801CD060;

@@ -1,35 +1,544 @@
-#include "common.h"
+/* MAGIC/SHAKU.BIN: 0x801B0000-0x801B1B38, then its texture, models, flipbooks and draw records, and its packet
+ * buffers (zeros in the file) to 0x801ED76C. HADOHO.BIN's effect function for function, with a red flash and 70 frames
+ * to its run: a core and a pulsing glow gather at the attacker's bone 8, then a beam and a ball fly at the targets'
+ * middle, the ball trailing smoke and throwing splashes and ripples off the ground under it; the targets burst from
+ * frame 0x25, are hit at 0x28, and the camera shakes from frame 21. Sounds 0x174, 0x176, 0xFA. Needs
+ * MASPSXFLAGS=--expand-div (its divides carry break checks). The (unsigned) casts before >> into a short: the game's
+ * shifts are logical there. */
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0000);
+#include "magic.h"
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0020);
+/* battle_scene.c's BattleSpriteSet, its colour as bytes. */
+typedef struct {
+    unsigned char *data;
+    unsigned char r, g, b, code;
+    unsigned short frame, clut;
+} BattleSpriteSet;
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B01CC);
+/* Every task of the file sees its slot this way. */
+typedef struct {
+    short state, frame;
+    SVECTOR pos;
+    SVECTOR vel;
+    short spin; /* a turn about z */
+    short kind; /* a flipbook frame or model */
+    short pad18[3];
+    short attacker;
+} ShakuTask;
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B02FC);
+void battle_queue_tim(void *tim, short page, short x, short y);
+void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
+MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
+POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
+void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
+void battle_look_matrix(SVECTOR *dir, MATRIX *m);
+void battle_ease_start(int to, int n);
+int battle_task60_start(void (*fn)(void));
+int rsin(int a);
+int rcos(int a);
+VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
+void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
+SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
+int VectorNormal(VECTOR *v0, VECTOR *v1);
+void RotMatrix(SVECTOR *r, MATRIX *m);
+MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
+MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B045C);
+extern short D_801590D4; /* the battle task running */
+extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
+extern BattleVec D_801031E8; /* the camera's target */
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B04C8);
+extern unsigned char shaku_texture[]; /* the texture */
+extern unsigned char shaku_beam_model0[], shaku_beam_model1[], shaku_ball_model0[], shaku_ball_model1[], shaku_ball_model2[];
+extern int shaku_flipbook_frames; /* the flipbook's frames */
+extern int shaku_burst_frames; /* the burst's frames */
+extern short shaku_flash_level; /* the flash's level */
+extern BattleSpriteSet shaku_flipbook; /* a flipbook */
+extern BattleSpriteSet shaku_splash; /* the splash */
+extern VECTOR shaku_ripple_scale; /* the ripple's scale */
+extern BattleDraw shaku_ripple_draw; /* the ripple */
+extern void *shaku_ripple_models[4]; /* its models */
+extern SVECTOR shaku_core_rot;
+extern BattleDraw shaku_core_draw; /* the core */
+extern SVECTOR shaku_smoke_rot;
+extern BattleDraw shaku_smoke_draw; /* the smoke */
+extern BattleSpriteSet shaku_burst; /* the burst on a target */
+extern BattleSpriteSet shaku_glow; /* the glow */
+extern short shaku_beam_fade; /* the beam's fade */
+extern BattleDraw shaku_beam_draw; /* the beam */
+extern SVECTOR shaku_beam_rot;
+extern short shaku_ball_fade; /* the ball's fade */
+extern VECTOR shaku_ball_scale;
+extern BattleDraw shaku_ball_draw; /* the ball */
+extern BattleSpriteSet shaku_ball_glow; /* its glow */
+extern SVECTOR shaku_ball_rot;
+extern short shaku_angle; /* an angle */
+extern MATRIX shaku_flight; /* the flight's frame: turned toward the targets */
+extern short shaku_targets; /* the targets */
+extern SVECTOR shaku_middle; /* their middle */
+extern unsigned char shaku_packets[2][0xC000]; /* the packets of this frame and the last */
+extern void *shaku_packet; /* the next free packet */
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B05A8);
+void shaku_begin(int targets, int attacker);
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0664);
+void shaku_start(int targets, int attacker)
+{
+    shaku_begin(targets, attacker);
+}
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0880);
+/* The middle of the targets' hit bones. */
+void shaku_targets_middle(short mask, SVECTOR *out)
+{
+    VECTOR sum;
+    SVECTOR p;
+    short i, n;
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B09E0);
+    n = 0;
+    sum.vx = sum.vy = sum.vz = 0;
+    for (i = 0; i < 10; i++) {
+        if (mask >> i & 1) {
+            battle_bone_position(i, D_801518E4[i].bone[0], &p);
+            n++;
+            sum.vx += p.vx;
+            sum.vy += p.vy;
+            sum.vz += p.vz;
+        }
+    }
+    out->vx = sum.vx / n;
+    out->vy = sum.vy / n;
+    out->vz = sum.vz / n;
+}
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0B3C);
+/* A vector of y base +- range, tipped a little at random; nothing here calls it. */
+void shaku_tipped_vector(short base, short range, SVECTOR *out)
+{
+    SVECTOR v, r;
+    MATRIX m;
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0CC0);
+    v.vx = v.vz = 0;
+    v.vy = base + (rand() % range * 2 - range);
+    r.vy = 0;
+    r.vx = rand() % 800 - 400;
+    r.vz = rand() % 800 - 400;
+    RotMatrix(&r, &m);
+    ApplyMatrixSV(&m, &v, out);
+}
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0DAC);
+/* Sets the GTE to draw at pos turned by rot and scaled, pushed dist away from the eye; nothing here calls it. */
+void shaku_set_gte(SVECTOR *pos, SVECTOR *rot, short scale, int dist)
+{
+    MATRIX m, r;
+    VECTOR n;
+    long flag;
+    short i;
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B0EAC);
+    for (i = 0; i < 3; i++)
+        m.m[0][i] = m.m[1][i] = m.m[2][i] = 0;
+    SetRotMatrix(&D_800FA63C.m);
+    SetTransMatrix(&D_800FA63C.m);
+    RotTrans(pos, (VECTOR *)m.t, &flag);
+    if (dist) {
+        VectorNormal((VECTOR *)m.t, &n);
+        m.t[0] += dist * n.vx >> 12;
+        m.t[1] += dist * n.vy >> 12;
+        m.t[2] += dist * n.vz >> 12;
+    }
+    m.m[0][0] = m.m[1][1] = m.m[2][2] = scale;
+    RotMatrixYXZ(rot, &r);
+    MulMatrix(&m, &r);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+}
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B10A0);
+/* Swaps the packet buffers each frame; ends when it's the last task running. */
+void shaku_flip_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B1590);
+    shaku_packet = shaku_packets[t->frame];
+    t->frame ^= 1;
+    if (D_80162080 < 2)
+        t->state = -1;
+}
 
-INCLUDE_ASM("asm/magic/shaku/nonmatchings/shaku", func_801B1970);
+/* The flash, red: up over 16 frames, down from 35, 50 frames. */
+void shaku_flash_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+
+    D_80163C74 = VIEW(battle_flash_view, void *(*)(int, int, int))(shaku_flash_level, 0, 0);
+    if (D_80062D98)
+        return;
+    if (t->frame < 16)
+        shaku_flash_level += 15;
+    if (t->frame >= 35)
+        shaku_flash_level -= 15;
+    if (++t->frame == 50)
+        t->state = -1;
+}
+
+/* A flipbook at pos (a battle task); nothing here starts it. */
+void shaku_flipbook_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_801621F0[D_801590D4];
+
+    battle_place_scaled(&t->pos, 0x2800, 0);
+    shaku_flipbook.frame = t->frame;
+    D_80163C74 = battle_draw_sprite_set(&shaku_flipbook, D_801517C0->ot, 12, D_80163C74);
+    if (D_80062D98)
+        return;
+    if (++t->frame >= shaku_flipbook_frames)
+        t->state = -1;
+}
+
+/* A splash thrown off the ground, bouncing, 20 frames. */
+void shaku_splash_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    MATRIX r, m;
+    SVECTOR rot;
+    long flag;
+    short i, grey;
+
+    for (i = 0; i < 3; i++)
+        m.m[0][i] = m.m[1][i] = m.m[2][i] = 0;
+    if (t->frame < 12)
+        grey = 8;
+    else
+        grey = 20 - t->frame;
+    rot.vx = rot.vy = 0;
+    rot.vz = t->spin;
+    SetRotMatrix(&D_800FA63C.m);
+    SetTransMatrix(&D_800FA63C.m);
+    RotTrans(&t->pos, (VECTOR *)m.t, &flag);
+    m.m[0][0] = m.m[1][1] = m.m[2][2] = 0x2000;
+    RotMatrixYXZ(&rot, &r);
+    MulMatrix(&m, &r);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    shaku_splash.frame = t->kind;
+    shaku_splash.code = grey == 8 ? 0x2C : 0x2E;
+    shaku_splash.r = shaku_splash.g = shaku_splash.b = grey << 4;
+    D_80163C74 = battle_draw_sprite_set(&shaku_splash, D_801517C0->ot, 12, D_80163C74);
+    if (D_80062D98)
+        return;
+    t->pos.vx += t->vel.vx;
+    t->pos.vy += t->vel.vy;
+    t->pos.vz += t->vel.vz;
+    if (t->pos.vy > 0) {
+        t->pos.vy = 0;
+        t->vel.vy *= -1;
+    }
+    t->vel.vy += 20;
+    t->spin += 0x200;
+    if (++t->frame == 20)
+        t->state = -1;
+}
+
+/* A ripple on the ground, rising and fading, 20 frames. */
+void shaku_ripple_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    MATRIX m, w;
+    SVECTOR rot;
+
+    rot.vx = rot.vy = 0;
+    rot.vz = t->spin;
+    RotMatrix(&rot, &m);
+    ScaleMatrix(&m, &shaku_ripple_scale);
+    m.t[0] = t->pos.vx;
+    m.t[1] = t->pos.vy;
+    m.t[2] = t->pos.vz;
+    CompMatrix(&D_800FA63C.m, &m, &w);
+    SetRotMatrix(&w);
+    SetTransMatrix(&w);
+    shaku_ripple_draw.shade = 0x80 - t->frame * 6;
+    shaku_ripple_draw.model = shaku_ripple_models[t->kind];
+    shaku_packet = battle_draw_part(&shaku_ripple_draw, D_801517C0->ot, 12, shaku_packet);
+    if (D_80062D98)
+        return;
+    t->pos.vy -= 200;
+    t->spin += 0x100;
+    if (++t->frame == 20)
+        t->state = -1;
+}
+
+/* The core at the attacker, growing along the flight, 20 frames. */
+void shaku_core_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    MATRIX m, w;
+    VECTOR scale;
+
+    RotMatrixYXZ(&shaku_core_rot, &m);
+    MulMatrix0(&shaku_flight, &m, &m);
+    scale.vx = scale.vy = scale.vz = t->frame * 1500;
+    ScaleMatrix(&m, &scale);
+    m.t[0] = t->pos.vx;
+    m.t[1] = t->pos.vy;
+    m.t[2] = t->pos.vz;
+    CompMatrix(&D_800FA63C.m, &m, &w);
+    SetRotMatrix(&w);
+    SetTransMatrix(&w);
+    SetFarColor(0, 0, 0);
+    shaku_core_draw.shade = t->frame * 256;
+    shaku_packet = battle_draw_part(&shaku_core_draw, D_801517C0->ot, 12, shaku_packet);
+    if (D_80062D98)
+        return;
+    if (++t->frame == 20)
+        t->state = -1;
+}
+
+/* A puff of smoke behind the ball, shrinking and fading from its frame 3 to 20. */
+void shaku_smoke_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    MATRIX m, w;
+    VECTOR scale;
+
+    if (t->frame >= 3) {
+        RotMatrixYXZ(&shaku_smoke_rot, &m);
+        MulMatrix0(&shaku_flight, &m, &m);
+        scale.vx = scale.vy = scale.vz = 0x4000 - t->frame * 400;
+        ScaleMatrix(&m, &scale);
+        m.t[0] = t->pos.vx;
+        m.t[1] = t->pos.vy;
+        m.t[2] = t->pos.vz;
+        CompMatrix(&D_800FA63C.m, &m, &w);
+        SetRotMatrix(&w);
+        SetTransMatrix(&w);
+        SetFarColor(0, 0, 0);
+        shaku_smoke_draw.shade = t->frame * 200;
+        shaku_packet = battle_draw_part(&shaku_smoke_draw, D_801517C0->ot, 12, shaku_packet);
+    }
+    if (D_80062D98)
+        return;
+    if (++t->frame == 20)
+        t->state = -1;
+}
+
+/* The burst on a target (a battle task): its flipbook drifting along vel. */
+void shaku_burst_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_801621F0[D_801590D4];
+
+    battle_place_scaled(&t->pos, 0x4000, 0);
+    shaku_burst.frame = t->frame;
+    D_80163C74 = battle_draw_sprite_set(&shaku_burst, D_801517C0->ot, 12, D_80163C74);
+    if (D_80062D98)
+        return;
+    t->pos.vx += t->vel.vx;
+    t->pos.vy += t->vel.vy;
+    t->pos.vz += t->vel.vz;
+    if (++t->frame >= shaku_burst_frames)
+        t->state = -1;
+}
+
+/* The glow at the attacker, pulsing, 40 frames. */
+void shaku_glow_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    int scale;
+
+    scale = ((short)(rsin(t->frame * 51) >> 5) << 7) + 0x1000;
+    VIEW(battle_place_scaled, MATRIX * (*)(SVECTOR *, short, int))(&t->pos, scale, 0);
+    shaku_glow.frame = t->frame % 2;
+    shaku_packet = battle_draw_sprite_set(&shaku_glow, D_801517C0->ot, 12, shaku_packet);
+    if (D_80062D98)
+        return;
+    if (++t->frame == 40)
+        t->state = -1;
+}
+
+/* The beam from the attacker along the flight: two layers, narrowing as it stretches, 20 frames. */
+void shaku_beam_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    MATRIX m, w;
+    VECTOR scale;
+
+    RotMatrixYXZ(&shaku_beam_rot, &m);
+    MulMatrix0(&shaku_flight, &m, &m);
+    scale.vx = scale.vz = 0x4000 - t->frame * 300;
+    scale.vy = t->frame * 900;
+    ScaleMatrix(&m, &scale);
+    m.t[0] = t->pos.vx;
+    m.t[1] = t->pos.vy;
+    m.t[2] = t->pos.vz;
+    CompMatrix(&D_800FA63C.m, &m, &w);
+    SetRotMatrix(&w);
+    SetTransMatrix(&w);
+    SetFarColor(0, 0, 0);
+    shaku_beam_draw.shade = 0x1000 - shaku_beam_fade * 256;
+    shaku_beam_draw.model = shaku_beam_model0;
+    shaku_packet = battle_draw_part(&shaku_beam_draw, D_801517C0->ot, 12, shaku_packet);
+    shaku_beam_draw.model = shaku_beam_model1;
+    shaku_packet = battle_draw_part(&shaku_beam_draw, D_801517C0->ot, 12, shaku_packet);
+    if (D_80062D98)
+        return;
+    if (t->frame >= 13)
+        shaku_beam_fade--;
+    if (++t->frame == 20)
+        t->state = -1;
+}
+
+/* The ball: three layers and a glow, flying along vel, shedding smoke, and splashes (and every third frame a ripple)
+ * on the ground under it while it's above it; 20 frames. */
+void shaku_ball_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    ShakuTask *n;
+    MATRIX m, w;
+
+    RotMatrixYXZ(&shaku_ball_rot, &m);
+    MulMatrix0(&shaku_flight, &m, &m);
+    ScaleMatrix(&m, &shaku_ball_scale);
+    m.t[0] = t->pos.vx;
+    m.t[1] = t->pos.vy;
+    m.t[2] = t->pos.vz;
+    CompMatrix(&D_800FA63C.m, &m, &w);
+    SetRotMatrix(&w);
+    SetTransMatrix(&w);
+    shaku_ball_draw.shade = shaku_ball_fade << 4;
+    shaku_ball_draw.model = shaku_ball_model0;
+    shaku_packet = battle_draw_part(&shaku_ball_draw, D_801517C0->ot, 12, shaku_packet);
+    shaku_ball_draw.model = shaku_ball_model1;
+    shaku_packet = battle_draw_part(&shaku_ball_draw, D_801517C0->ot, 12, shaku_packet);
+    shaku_ball_draw.model = shaku_ball_model2;
+    shaku_packet = battle_draw_part(&shaku_ball_draw, D_801517C0->ot, 12, shaku_packet);
+    battle_place_scaled(&t->pos, 0x4000, 0);
+    shaku_ball_glow.r = shaku_ball_glow.g = shaku_ball_glow.b = shaku_ball_fade * 20;
+    shaku_ball_glow.frame = t->frame % 2;
+    shaku_packet = battle_draw_sprite_set(&shaku_ball_glow, D_801517C0->ot, 12, shaku_packet);
+    if (D_80062D98)
+        return;
+    t->pos.vx += t->vel.vx;
+    t->pos.vy += t->vel.vy;
+    t->pos.vz += t->vel.vz;
+    if (!(t->frame & 1)) {
+        n = (ShakuTask *)&D_80162978[battle_task_start(shaku_smoke_task)];
+        n->pos.vx = t->pos.vx;
+        n->pos.vy = t->pos.vy;
+        n->pos.vz = t->pos.vz;
+    }
+    if (t->pos.vy < 0) {
+        n = (ShakuTask *)&D_80162978[battle_task_start(shaku_splash_task)];
+        n->pos.vx = t->pos.vx;
+        n->pos.vz = t->pos.vz;
+        n->pos.vy = 0;
+        shaku_angle = rand() % 4096;
+        n->vel.vx = (unsigned)(rcos(shaku_angle) * 15) >> 9;
+        n->vel.vz = (unsigned)(rsin(shaku_angle) * 15) >> 9;
+        n->vel.vy = -rand() % 300 - 50;
+        n->kind = rand() % 7;
+        if (!(t->frame % 3)) {
+            n = (ShakuTask *)&D_80162978[battle_task_start(shaku_ripple_task)];
+            n->pos.vx = t->pos.vx + rand() % 4000 - 2000;
+            n->pos.vz = t->pos.vz + rand() % 4000 - 2000;
+            n->pos.vy = 0;
+            n->kind = rand() % 4;
+        }
+    }
+    if (t->frame >= 13)
+        shaku_ball_fade--;
+    if (++t->frame == 20)
+        t->state = -1;
+}
+
+/* The effect's run, 70 frames. */
+void shaku_main_task(void)
+{
+    ShakuTask *t = (ShakuTask *)&D_80162978[D_8015169C];
+    ShakuTask *n;
+    SVECTOR v, r;
+    MATRIX m;
+    long flag;
+    short i;
+
+    if (D_80062D98)
+        return;
+    if (!t->frame) {
+        n = (ShakuTask *)&D_80162978[battle_task_start(shaku_core_task)];
+        n->pos.vx = t->pos.vx;
+        n->pos.vy = t->pos.vy;
+        n->pos.vz = t->pos.vz;
+        n = (ShakuTask *)&D_80162978[battle_task_start(shaku_glow_task)];
+        n->pos.vx = t->pos.vx;
+        n->pos.vy = t->pos.vy;
+        n->pos.vz = t->pos.vz;
+        VIEW(battle_play_effect_at_actor, void (*)(int, int, int))(0x174, t->attacker, 0x40);
+    }
+    if (t->frame == 20) {
+        n = (ShakuTask *)&D_80162978[battle_task_start(shaku_beam_task)];
+        n->pos.vx = t->pos.vx;
+        n->pos.vy = t->pos.vy;
+        n->pos.vz = t->pos.vz;
+        n = (ShakuTask *)&D_80162978[battle_task_start(shaku_ball_task)];
+        n->pos.vx = t->pos.vx;
+        n->pos.vy = t->pos.vy;
+        n->pos.vz = t->pos.vz;
+        n->vel.vx = t->vel.vx;
+        n->vel.vy = t->vel.vy;
+        n->vel.vz = t->vel.vz;
+        VIEW(battle_play_effect_at_actor, void (*)(int, int, int))(0x176, t->attacker, 0x40);
+    }
+    if (t->frame == 20)
+        battle_task_start(shaku_flash_task);
+    if (t->frame == 0x36)
+        battle_ease_start(0, 0x10);
+    if (t->frame >= 0x25 && t->frame < 0x2C) {
+        for (i = 0; i < 10; i++) {
+            if (shaku_targets >> i & 1) {
+                n = (ShakuTask *)&D_801621F0[battle_task60_start(shaku_burst_task)];
+                battle_bone_position(i, D_801518E4[i].bone[0], &n->pos);
+                v.vy = 80;
+                v.vz = 0;
+                v.vx = 0;
+                r.vx = rand() % 4096;
+                r.vz = rand() % 4096;
+                r.vy = 0;
+                RotMatrixYXZ(&r, &m);
+                m.t[0] = m.t[1] = m.t[2] = 0;
+                SetRotMatrix(&m);
+                SetTransMatrix(&m);
+                RotTransSV(&v, &n->vel, &flag);
+            }
+        }
+    }
+    if (t->frame == 0x28) {
+        for (i = 0; i < 10; i++) {
+            if (shaku_targets >> i & 1)
+                battle_queue_target_hit(i);
+        }
+        VIEW(battle_play_effect_at_actor, void (*)(int, int, int))(0xFA, -1, 0x40);
+    }
+    if (t->frame > 20)
+        D_801031E8.y += 0x10 - (short)(t->frame % 2) * 32;
+    if (++t->frame == 70)
+        t->state = -1;
+}
+
+void shaku_begin(int targets, int attacker)
+{
+    ShakuTask *t;
+    VECTOR v;
+    SVECTOR d;
+
+    battle_task_start(shaku_flip_task);
+    shaku_targets = targets;
+    t = (ShakuTask *)&D_80162978[battle_task_start(shaku_main_task)];
+    battle_bone_position(attacker, D_801518E4[attacker].bone[8], &t->pos);
+    shaku_targets_middle(targets, &shaku_middle);
+    v.vx = d.vx = shaku_middle.vx - t->pos.vx;
+    v.vy = d.vy = shaku_middle.vy - t->pos.vy;
+    v.vz = d.vz = shaku_middle.vz - t->pos.vz;
+    battle_look_matrix(&d, &shaku_flight);
+    VectorNormal(&v, &v);
+    t->vel.vx = (unsigned)(v.vx * 75) >> 9;
+    t->vel.vy = (unsigned)(v.vy * 75) >> 9;
+    t->vel.vz = (unsigned)(v.vz * 75) >> 9;
+    t->attacker = attacker;
+    battle_queue_tim(shaku_texture, 0, 0, 0);
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
+    battle_ease_start(0x1000, 0x10);
+}

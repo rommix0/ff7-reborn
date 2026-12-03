@@ -1,1 +1,10 @@
 // MAGIC/TEARS.BIN
+tears_start = 0x801B0000; // type:func
+tears_drop_task = 0x801B0020; // type:func
+tears_target_task = 0x801B0158; // type:func
+tears_target = 0x801B0304; // type:func
+tears_flip_task = 0x801B0384; // type:func
+tears_begin = 0x801B03E4; // type:func
+tears_drop = 0x801B0450;
+tears_packets = 0x801B0460;
+tears_packet = 0x801D0460;

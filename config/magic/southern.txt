@@ -1,1 +1,22 @@
 // MAGIC/SOUTHERN.BIN
+southern_start = 0x801B0000; // type:func
+southern_flip_task = 0x801B0020; // type:func
+southern_splash_task = 0x801B008C; // type:func
+southern_ring_task = 0x801B018C; // type:func
+southern_sparkle_task = 0x801B0334; // type:func
+southern_shard_task = 0x801B04E8; // type:func
+southern_main_task = 0x801B06FC; // type:func
+southern_begin = 0x801B0E30; // type:func
+southern_texture = 0x801B0F28;
+southern_ring_model2 = 0x801CB5EC;
+southern_ring_model1 = 0x801CB6E8;
+southern_splash = 0x801CC230;
+southern_splash_flipbooks = 0x801CC23C;
+southern_ring_draw = 0x801CC254;
+southern_sparkle = 0x801CC264;
+southern_shard_draw = 0x801CC270;
+southern_ring_scale = 0x801CC280;
+southern_packets = 0x801CC294;
+southern_packet = 0x801E4294;
+southern_middle = 0x801E4298;
+southern_targets = 0x801E42A0;

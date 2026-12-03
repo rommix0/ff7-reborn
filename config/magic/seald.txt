@@ -1,1 +1,21 @@
 // MAGIC/SEALD.BIN
+seald_flip_task = 0x801B0000; // type:func
+seald_start = 0x801B0054; // type:func
+seald_make_tris = 0x801B0074; // type:func
+seald_make_shards = 0x801B0330; // type:func
+seald_draw_tris = 0x801B0388; // type:func
+seald_draw_shards = 0x801B0728; // type:func
+seald_spin_task = 0x801B07A0; // type:func
+seald_seal_task = 0x801B0974; // type:func
+seald_main_task = 0x801B0B3C; // type:func
+seald_begin_task = 0x801B0D4C; // type:func
+seald_begin = 0x801B0E98; // type:func
+seald_tim = 0x801B0F64;
+seald_seal_model = 0x801C1084;
+seald_spin_model = 0x801C22A8;
+seald_packets0 = 0x801C33AC;
+seald_packets1 = 0x801CF3AC;
+seald_packet = 0x801DB3AC;
+seald_flip = 0x801DB3B0;
+seald_target = 0x801DB3B4;
+seald_shards = 0x801DB3B8;

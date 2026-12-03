@@ -1,1 +1,20 @@
 // MAGIC/THUNDERA.BIN
+thundera_start = 0x801B0000; // type:func
+thundera_bolt_task = 0x801B0020; // type:func
+thundera_flash_task = 0x801B01A0; // type:func
+thundera_burst_task = 0x801B028C; // type:func
+thundera_spark_task = 0x801B0348; // type:func
+thundera_target_task = 0x801B04D8; // type:func
+thundera_target = 0x801B07F0; // type:func
+thundera_flip_task = 0x801B0894; // type:func
+thundera_begin = 0x801B08F4; // type:func
+thundera_flash_book = 0x801B097C;
+thundera_spark_book = 0x801B09B0;
+thundera_spark_book2 = 0x801B0A78;
+thundera_burst_book = 0x801B0B40;
+thundera_bolt_model = 0x801B0C08;
+thundera_texture = 0x801B0E9C;
+thundera_burst = 0x801C90BC;
+thundera_spark_matrix = 0x801C90C8;
+thundera_packets = 0x801C90EC;
+thundera_packet = 0x801E90EC;

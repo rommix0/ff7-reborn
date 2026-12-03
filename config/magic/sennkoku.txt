@@ -1,1 +1,25 @@
 // MAGIC/SENNKOKU.BIN
+sennkoku_flip_task = 0x801B0000; // type:func
+sennkoku_start = 0x801B0054; // type:func
+sennkoku_start_roulette = 0x801B0084; // type:func
+sennkoku_shake_task = 0x801B00B8; // type:func
+sennkoku_roulette_task = 0x801B01C8; // type:func
+sennkoku_begin_task = 0x801B0650; // type:func
+sennkoku_setup = 0x801B089C; // type:func
+sennkoku_texture = 0x801B0930;
+sennkoku_sections = 0x801B0A70;
+sennkoku_hop_delays = 0x801B54DC;
+sennkoku_packets0 = 0x801B559C;
+sennkoku_packets1 = 0x801C159C;
+sennkoku_packet = 0x801CD59C;
+sennkoku_flip = 0x801CD5A0;
+sennkoku_actors_mask = 0x801CD5A4;
+sennkoku_targets = 0x801CD5A8;
+sennkoku_target = 0x801CD5AC;
+sennkoku_roulette = 0x801CD5B0;
+sennkoku_actors = 0x801CD5B4;
+sennkoku_hand = 0x801CD5DC;
+sennkoku_actor_count = 0x801CD5E0;
+sennkoku_hops = 0x801CD5E4;
+sennkoku_hop_wait = 0x801CD5E8;
+sennkoku_stopped = 0x801CD5EC;
