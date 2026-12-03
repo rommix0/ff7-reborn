@@ -45,4 +45,3 @@ napalm_shockwave_fade = 0x801D8878;
 napalm_shockwave_draw = 0x801D887C;
 napalm_packets = 0x801D888C;
 napalm_packet = 0x801F088C;
-D_80062D98x = 0x80062D98;

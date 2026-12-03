@@ -537,18 +537,8 @@ void siva_camera_task(void)
         siva_cam_other = &siva_eye;
     }
 place:
-#ifdef NATIVE
     if (D_80062D98)
         return;
-#else
-    {
-        /* The game reads it as volatile here; a modern compiler won't take the redeclaration. */
-        extern volatile unsigned char D_80062D98;
-
-        if (D_80062D98)
-            return;
-    }
-#endif
     if (t->space) {
         if (siva_eye.op != 9) {
             SetRotMatrix(t->space);

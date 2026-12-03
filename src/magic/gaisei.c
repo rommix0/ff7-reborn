@@ -1008,18 +1008,8 @@ void gaisei_ground_task(void)
         RotMatrixZ((t->frame - 30) * 200, &r);
         gaisei_packet = gaisei_draw_pieces(&gaisei_ground_draw, D_801517C0->ot, 12, gaisei_packet, gaisei_pieces, &w, &r);
     }
-#ifdef NATIVE
     if (D_80062D98)
         return;
-#else
-    {
-        /* The game reads it as volatile here; a modern compiler won't take the redeclaration. */
-        extern volatile unsigned char D_80062D98;
-
-        if (D_80062D98)
-            return;
-    }
-#endif
     if (t->frame < 30) {
         SVECTOR *from = gaisei_ground_from, *to = gaisei_ground_to, *verts = gaisei_ground_part.v;
         SVECTOR *a, *b, *v;

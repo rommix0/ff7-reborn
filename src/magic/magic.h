@@ -10,7 +10,7 @@
 
 extern short D_8015169C;       /* the effect task running */
 extern short D_80162080;       /* how many effect tasks run */
-extern unsigned char D_80062D98; /* set while the battle is paused: tasks hold still */
+extern volatile unsigned char D_80062D98; /* set while the battle is paused: tasks hold still */
 extern BattleNode D_800FA63C;  /* the camera */
 extern short D_80151774;       /* the action's targets, a bit each */
 /* The stage's far colour: fog and fades go to it. BATTLE.X's three bytes; files the game addressed from one base view

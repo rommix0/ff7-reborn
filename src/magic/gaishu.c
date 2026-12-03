@@ -176,18 +176,8 @@ void gaishu_main_task(void)
     short i;
     SVECTOR unused[3]; /* the game's frame has 24 bytes it never uses */
 
-#ifdef NATIVE
     if (D_80062D98)
         return;
-#else
-    {
-        /* The game reads it as volatile here; a modern compiler won't take the redeclaration. */
-        extern volatile unsigned char D_80062D98;
-
-        if (D_80062D98)
-            return;
-    }
-#endif
     if (t->frame == 20) {
         snd_request.id = 0x21;
         snd_request.arg[0] = battle_pan_of_targets(gaishu_targets);

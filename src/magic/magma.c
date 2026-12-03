@@ -89,18 +89,8 @@ void magma_drops_task(void)
             magma_packet = battle_draw_sprite_set(&magma_drop_sprite, D_801517C0->ot, 12, magma_packet);
         }
     }
-#ifdef NATIVE
     if (D_80062D98)
         return;
-#else
-    {
-        /* The game reads it as volatile here; a modern compiler won't take the redeclaration. */
-        extern volatile unsigned char D_80062D98;
-
-        if (D_80062D98)
-            return;
-    }
-#endif
     if (t->frame < 60) {
         for (i = 0; i < (60 - t->frame) / 5 + 1; i++) {
             d = magma_new_drop();

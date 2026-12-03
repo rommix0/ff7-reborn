@@ -1236,18 +1236,8 @@ void odin2_cut_task(void)
         AddPrim(&D_801517C0->ot[t->z >> 2], &odin2_halves[odin2_halves_buffer][1]);
         odin2_halves_buffer ^= 1;
     }
-#ifdef NATIVE
     if (D_80062D98)
         return;
-#else
-    {
-        /* The game reads it as volatile here; a modern compiler won't take the redeclaration. */
-        extern volatile unsigned char D_80062D98;
-
-        if (D_80062D98)
-            return;
-    }
-#endif
     t->frame++;
 }
 

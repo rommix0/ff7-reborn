@@ -53,7 +53,6 @@ extern unsigned char napalm_packets[2][0xC000]; /* the packets of this frame and
 extern void *napalm_packet; /* the next free packet */
 
 void napalm_begin(int targets, int attacker);
-extern volatile unsigned char D_80062D98x; /* D_80062D98x (.ld): the shockwave reads the pause flag as volatile */
 
 void napalm_start(int targets, int attacker)
 {
@@ -144,7 +143,7 @@ void napalm_flame_task(void)
     napalm_flame.frame = t->frame;
     napalm_flame.data = napalm_flame_books[t->kind];
     napalm_packet = battle_draw_sprite_set(&napalm_flame, D_801517C0->ot, 12, napalm_packet);
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     if (!t->kind) {
         t->pos.vx += t->vel.vx;
@@ -164,7 +163,7 @@ void napalm_spark_task(void)
     napalm_spark.frame = t->frame;
     napalm_spark.r = napalm_spark.g = napalm_spark.b = 0x40 - t->frame * 4;
     D_80163C74 = battle_draw_sprite_set(&napalm_spark, D_801517C0->ot, 12, D_80163C74);
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     if (++t->frame >= napalm_spark_frames)
         t->state = -1;
@@ -176,7 +175,7 @@ void napalm_blob_task(void)
     NapalmTask *t = (NapalmTask *)&D_80162978[D_8015169C];
     NapalmTask *n;
 
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     t->pos.vx += t->vel.vx;
     t->pos.vy += t->vel.vy;
@@ -229,7 +228,7 @@ void napalm_fireball_task(void)
         p.vx += d.vx;
         p.vz += d.vz;
     }
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     t->pos.vx += t->vel.vx;
     t->pos.vy += t->vel.vy;
@@ -267,7 +266,7 @@ void napalm_splash_task(void)
     napalm_splash.code = grey == 8 ? 0x2C : 0x2E;
     napalm_splash.r = napalm_splash.g = napalm_splash.b = grey << 4;
     D_80163C74 = battle_draw_sprite_set(&napalm_splash, D_801517C0->ot, 12, D_80163C74);
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     t->pos.vx += t->vel.vx;
     t->pos.vy += t->vel.vy;
@@ -301,7 +300,7 @@ void napalm_ring_task(void)
     SetFarColor(0, 0, 0);
     napalm_ring_draw.shade = t->frame * 256;
     napalm_packet = battle_draw_part(&napalm_ring_draw, D_801517C0->ot, 12, napalm_packet);
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     if (++t->frame == 15)
         t->state = -1;
@@ -344,7 +343,7 @@ void napalm_shockwave_task(void)
     napalm_shockwave_draw.model = napalm_shockwave_model3;
     napalm_shockwave_draw.shade = 0x1000 - napalm_shockwave_fade * 512;
     napalm_packet = battle_draw_part(&napalm_shockwave_draw, D_801517C0->ot, 12, napalm_packet);
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     from = napalm_wave_shape0;
     to = napalm_wave_shape1;
@@ -388,7 +387,7 @@ void napalm_target_task(void)
     short i, a;
     int b;
 
-    if (D_80062D98x)
+    if (D_80062D98)
         return;
     if (t->frame < 10) {
         for (i = 0; i < 4; i++) {

@@ -288,7 +288,7 @@ extern BattleSections vahamut0_model; /* the summon's model */
 extern SVECTOR *vahamut0_morph_verts;      /* the scratchpad the morphed vertices are put in */
 extern MATRIX vahamut0_scaled;         /* vahamut0_place_scaled's: a place, scaled */
 extern MATRIX vahamut0_frame_view;         /* the effect's frame of view */
-extern short vahamut0_script_vars[];        /* the camera script's variables, from 1 */
+extern short vahamut0_script_vars[]; /* the camera script's variables: script value -1 is [0] */
 extern VahaCamPoint vahamut0_eye, vahamut0_look;  /* the eye, the point it looks at */
 extern VahaCamPoint *vahamut0_cam_point, *vahamut0_cam_other; /* the one a word drives, the other */
 extern VahaBit *vahamut0_pool;
@@ -513,7 +513,7 @@ int vahamut0_script_value(short **pc)
     int v = *(*pc)++;
 
     if (v < 0)
-        v = vahamut0_script_vars[-v];
+        v = vahamut0_script_vars[-v - 1];
     return v;
 }
 
