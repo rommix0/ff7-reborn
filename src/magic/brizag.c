@@ -235,21 +235,13 @@ extern SVECTOR brizag_middle; /* the middle of the targets */
 extern IceShard brizag_shards[];
 
 /* The scene's far colour and how far it fades (the game reloads them after storing: one struct). */
-extern struct {
+typedef struct {
     unsigned char r, g, b, pad;
     short fade;
-} D_800F5B70;
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-void DpqColor(CVECTOR *v0, int p, CVECTOR *v1);
 void DpqColor3(CVECTOR *v0, CVECTOR *v1, CVECTOR *v2, int p, CVECTOR *v3, CVECTOR *v4, CVECTOR *v5);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
 
 void brizag_begin(int targets);
 int *brizag_make_falling(ShardJob *job, unsigned char *verts, int *tris);
@@ -721,7 +713,7 @@ void brizag_crystal_falls_task(void)
         shade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = shade;
+    FOG.fade = shade;
     if (D_80062D98)
         return;
     if (t->frame == 15)
@@ -788,7 +780,7 @@ void brizag_crystal_bursts_task(void)
         shade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = shade;
+    FOG.fade = shade;
     if (D_80062D98)
         return;
     if (t->frame == 8)
@@ -929,10 +921,10 @@ void brizag_grow_task(void)
     }
     if (!t->burst) {
         if (t->frame < 10) {
-            D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
-            D_800F5B70.fade = t->frame * 204;
+            FOG.r = FOG.g = FOG.b = 0;
+            FOG.fade = t->frame * 204;
         } else
-            D_800F5B70.fade = 0x800;
+            FOG.fade = 0x800;
     }
     t->frame++;
 }
@@ -1097,10 +1089,10 @@ void brizag_storm_task(void)
         battle_sound(0x28, battle_pan_of_targets(brizag_targets), 0x79);
     }
     if (t->frame < 10) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
-        D_800F5B70.fade = t->frame * 204;
+        FOG.r = FOG.g = FOG.b = 0;
+        FOG.fade = t->frame * 204;
     } else
-        D_800F5B70.fade = 0x800;
+        FOG.fade = 0x800;
     if (t->frame >= 50)
         t->state = -1;
     t->frame++;

@@ -21,12 +21,6 @@ typedef struct {
     short target;
 } GravideTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(GravideSprites *set, unsigned int *ot, int shift, void *p);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char gravide_tim[]; /* the TIM */
 extern GravideSprites gravide_trail_sprites; /* the trail */
 extern GravideSprites gravide_sphere_sprites; /* the sphere */

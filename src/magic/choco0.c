@@ -63,20 +63,8 @@ typedef struct {
     short state, frame;
 } ChocoTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
 void battle_queue_clear_image(RECT *rect);
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-long ReadGeomScreen(void);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
 
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and target */
 

@@ -12,12 +12,6 @@ typedef struct {
     unsigned short frame, clut;
 } BattleSpriteSet;
 
-/* BATTLE.X's screen fade: its colour and how far it fades. */
-typedef struct {
-    unsigned char r, g, b, pad;
-    short fade;
-} BattleFade;
-
 /* A target's task, and the flash and sparks it starts: the flash is turned to face from the target to look (never
  * set: whatever the slot held). */
 typedef struct {
@@ -27,20 +21,6 @@ typedef struct {
     short pad14[3];
     short target;
 } HikariTask;
-
-void SetRotMatrix(MATRIX *m);
-void SetTransMatrix(MATRIX *m);
-int ratan2(int y, int x);
-int rand(void);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-
-extern BattleFade D_800F5B70;
 
 extern unsigned char hikari_tim0[], hikari_tim1[]; /* the textures (TIMs) */
 extern int hikari_flash_frames; /* the flash's frames */
@@ -116,15 +96,15 @@ void hikari_target_task(void)
         s->pos.vz = t->pos.vz + v.vz;
     }
     if (t->frame == 2) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
-        D_800F5B70.fade = 0x1000;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
+        D_800F5B74.v = 0x1000;
         for (i = 0; i < 10; i++) {
             hikari_saved_flags[i] = D_801518E4[i].flags25;
             D_801518E4[i].flags25 |= 2;
         }
     }
     if (t->frame == 4) {
-        D_800F5B70.fade = 0;
+        D_800F5B74.v = 0;
         battle_fade_in(15);
         for (i = 0; i < 10; i++)
             D_801518E4[i].flags25 = hikari_saved_flags[i];

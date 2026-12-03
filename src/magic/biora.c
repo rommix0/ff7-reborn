@@ -36,13 +36,6 @@ typedef struct {
     SVECTOR pos;
 } BioraBlob;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void *battle_draw_sprite_set(BioraSprites *set, unsigned int *ot, int shift, void *p);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char biora_tim[]; /* the TIM */
 extern BattleDraw biora_blob_draw; /* a blob */
 extern int *biora_blob_models[4]; /* the blobs' models: a size in bytes, then the vertices */

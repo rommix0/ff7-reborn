@@ -52,18 +52,7 @@ typedef struct {
 } GesuiTask;
 #define TASK(i) ((GesuiTask *)&D_80162978[i])
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-int rand(void);
-int rsin(int a);
 unsigned short GetTPage(int tp, int abr, int x, int y);
-unsigned short GetClut(int x, int y);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
 
 extern unsigned char gesui_texture[]; /* the texture */
 extern short gesui_direction; /* the wave's direction along z: 1 or -1 */

@@ -6,12 +6,6 @@
 
 #include "magic.h"
 
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_effect_at_point(SVECTOR *at, int effect, int y);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
 extern BattleVec D_801031E8; /* the point the camera looks at */
 
 /* A target's task: 30 frames; the fists leave on the first, arrive on frame punch_flight. */

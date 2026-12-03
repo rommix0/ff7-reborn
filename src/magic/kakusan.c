@@ -23,25 +23,6 @@ typedef struct {
     short height; /* a flame's */
 } KakusanTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
 extern void *D_80163C74; /* BATTLE.X's packet pointer */
 
 extern unsigned char kakusan_texture[];               /* the texture */

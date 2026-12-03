@@ -5,9 +5,6 @@
 
 #include "magic.h"
 
-int rsin(int a);
-int rcos(int a);
-
 /* Every task of the file sees its slot this way. */
 typedef struct {
     short state, frame;

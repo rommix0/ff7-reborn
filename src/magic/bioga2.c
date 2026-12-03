@@ -28,15 +28,7 @@ typedef struct {
     short rise; /* a bubble's, a frame */
 } Bioga2Part;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(Bioga2Sprites *set, unsigned int *ot, int shift, void *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int rsin(int a);
-
 extern unsigned char D_801517BC; /* set on an action's later runs */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72;
 extern unsigned char bioga2_tim1[]; /* the first TIM; once loaded, the packets of every other frame */
 extern unsigned char bioga2_tim2[]; /* the second TIM */
 extern SVECTOR bioga2_core_verts[746]; /* the big blob's vertices */

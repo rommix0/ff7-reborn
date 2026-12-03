@@ -45,16 +45,6 @@ typedef struct {
 
 extern short D_80161DE8; /* actors with a hit flag bit, a bit each */
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrixZ(long r, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-void battle_actor_ready(unsigned char actor);
-
 extern unsigned char h_blow_texture[];          /* the texture */
 extern unsigned char h_blow_spark_sprites[];          /* the spark's sprites: their count at +4 */
 extern unsigned char h_blow_sections[];          /* the models' sections, handed back to BATTLE.X */

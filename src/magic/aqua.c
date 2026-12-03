@@ -11,17 +11,10 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-extern struct {
-    short v;
-} D_800F5B74; /* and how far it fogs */
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 /* A bubble: grows by grow a frame to size, then shrinks. */
 typedef struct {
@@ -126,9 +119,9 @@ void aqua_rain_task(void)
         aqua_next_bubble = n;
     }
     if (r->frame < 8) {
-        D_800F5B70.g = 0;
-        D_800F5B70.r = 0;
-        D_800F5B70.b = 0x30;
+        FOG.g = 0;
+        FOG.r = 0;
+        FOG.b = 0x30;
         fog = r->frame * 384;
     } else if (r->frame >= 40) {
         fog = 0xC00 - (r->frame - 40) * 384;
@@ -143,7 +136,7 @@ void aqua_rain_task(void)
     }
     if (r->frame >= 48) {
         fog = 0;
-        D_800F5B70.b = 0;
+        FOG.b = 0;
         r->state = -1;
     }
     D_800F5B74.v = fog;

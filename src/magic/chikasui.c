@@ -31,13 +31,6 @@ typedef struct {
     short state, frame;
 } ChikasuiFlip;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char chikasui_texture[];         /* the texture */
 extern BattleSpriteSet chikasui_drop_sprite;         /* the drop's sprite */
 extern SVECTOR chikasui_source;                 /* the attacker's bone the drops well up from */

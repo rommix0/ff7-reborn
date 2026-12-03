@@ -31,12 +31,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-int rand(void);
-
 extern unsigned char slipl_texture[]; /* the texture */
 extern unsigned char slipl_ring_model[]; /* the ring */
 extern SliplSprite slipl_sparkle; /* the sparkle */

@@ -31,7 +31,6 @@ extern unsigned char brizara_texture[]; /* the crystals' texture */
 extern unsigned char brizara_packets[2][0x10000]; /* past the file: the packets of this frame and the last */
 extern unsigned int *brizara_packet; /* the next free packet */
 
-void battle_queue_tim(void *tim, short page, short x, short y);
 void brizara_spin_crystal_task(void);
 void brizara_grow_crystal_task(void);
 

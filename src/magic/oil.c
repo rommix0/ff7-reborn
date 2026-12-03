@@ -35,19 +35,6 @@ typedef struct {
     short target;
 } OilTarget;
 
-int rand(void);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int battle_task60_start(void (*fn)(void));
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-
 extern short D_801590D4; /* the battle task running */
 extern void *D_80163C74;
 extern unsigned char oil_texture[];          /* the texture */

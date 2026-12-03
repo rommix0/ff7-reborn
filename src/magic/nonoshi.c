@@ -35,23 +35,8 @@ typedef struct {
 } NonoshiTask;
 #define TASK(i) ((NonoshiTask *)&D_80162978[i])
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_task60_start(void (*fn)(void));
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-
 /* Single GTE moves and commands for the renderers' C; the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mtc2(reg, v) gte_write(reg, (v))
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))

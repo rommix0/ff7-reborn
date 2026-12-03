@@ -84,18 +84,7 @@ typedef struct {
     unsigned char pad7;
 } RaiseKept;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 BattleHitRequest *battle_new_hit_request(int kind);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-int rand(void);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's far colour */
-extern short D_800F5B74; /* battle_scene.c's eased value: the scene's light */
 
 extern unsigned char raise_texture[]; /* the texture */
 extern unsigned char raise_glow_flipbook[]; /* the glow's flipbook */
@@ -474,11 +463,11 @@ void raise_dim_task(void)
     }
     if (t->frame < 10) {
         D_800F5B72 = D_800F5B71 = D_800F5B70 = 0;
-        D_800F5B74 = t->frame * 409;
+        D_800F5B74.v = t->frame * 409;
     } else if (t->frame >= 67)
-        D_800F5B74 = 0x1000 - ((t->frame - 67) << 9);
+        D_800F5B74.v = 0x1000 - ((t->frame - 67) << 9);
     else
-        D_800F5B74 = 0x1000;
+        D_800F5B74.v = 0x1000;
     if (t->frame >= 75) {
         for (i = 0; i < 10; i++) {
             D_801518E4[i].flags25 &= ~1;
@@ -488,7 +477,7 @@ void raise_dim_task(void)
             D_801518E4[i].far[1] = raise_kept[i].far[1];
             D_801518E4[i].far[2] = raise_kept[i].far[2];
         }
-        D_800F5B74 = 0;
+        D_800F5B74.v = 0;
         t->state = -1;
     }
     t->frame++;

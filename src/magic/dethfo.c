@@ -25,20 +25,15 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
 void func_80044A68(void *p, int dfe, int dtd, int tpage, RECT *tw); /* SetDrawMode */
 
 extern volatile int D_800F8368; /* which frame's buffers */
 /* The scene's far colour and how far it fades, 0x1000 dark. */
-extern struct {
+typedef struct {
     unsigned char r, g, b, pad;
     short fade;
-} D_800F5B70;
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 extern unsigned char dethfo_tim[]; /* the texture (a TIM) */
 extern short dethfo_sine[]; /* sine, a quarter turn */
@@ -226,7 +221,7 @@ void dethfo_main_task(void)
     }
     dethfo_wave(amp, 32, phase, grey);
     if (t->frame < 12) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = FOG.g = FOG.b = 0;
         fade = t->frame << 8;
     } else if (t->frame >= 62)
         fade = 0xC00 - (t->frame - 62) * 384;
@@ -236,7 +231,7 @@ void dethfo_main_task(void)
         fade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = fade;
+    FOG.fade = fade;
     if (D_80062D98)
         return;
     if (t->frame == 55)

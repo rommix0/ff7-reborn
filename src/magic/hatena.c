@@ -18,7 +18,6 @@
 /* libgte's inline macros as this file has them: straight from pointers' registers, single GTE moves and commands;
  * the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_SetRotMatrix_r(r) gte_SetRotMatrix(r)
 #define gte_SetTransMatrix_r(r) gte_SetTransMatrix(r)
 #define gte_ldv0_r(v) gte_ldv0(v)
@@ -92,7 +91,6 @@ unsigned int gte_read_ctrl(int reg);
                      : "$12", "$13", "$14")
 #endif
 
-
 /* A model's polygons as the drawers read them: corners (byte offsets into the vertices), then for the textured ones
  * the texture's corners (the first with the CLUT, the second gets the page), for the shaded ones each corner's colour
  * and code. */
@@ -149,14 +147,6 @@ typedef struct {
     unsigned int rgbc;
     unsigned short frame, clut;
 } BattleSpriteSet;
-
-int rand(void);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 
 extern unsigned char hatena_tim[]; /* the texture (a TIM) */
 extern unsigned int hatena_mark_model[]; /* the model */

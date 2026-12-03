@@ -19,7 +19,6 @@
 /* libgte's inline macros as this file has them: straight from pointers' registers, single GTE moves and commands;
  * the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_SetRotMatrix_r(r) gte_SetRotMatrix(r)
 #define gte_SetTransMatrix_r(r) gte_SetTransMatrix(r)
 #define gte_ldv0_r(v) gte_ldv0(v)
@@ -301,34 +300,8 @@ extern G2Shard brizag2_burst_shards[], brizag2_ring_shards[]; /* the burst's and
 extern G2Sparkle brizag2_sparkles[222];
 extern unsigned short D_800D3544[2]; /* counts of polygons drawn */
 extern short D_80158D00, D_80158D04; /* the camera's x and z */
-extern struct {
-    unsigned char r, g, b; /* the scene's darkening colour */
-} D_800F5B70;
-extern struct {
-    short v; /* how dark the scene is */
-} D_800F5B74;
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot0(int a);
-int SquareRoot12(int a);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-int RotTransPers(SVECTOR *v0, long *sxy, long *p, long *flag);
-void DpqColor(CVECTOR *v0, int p, CVECTOR *v1);
 void DpqColor3(CVECTOR *v0, CVECTOR *v1, CVECTOR *v2, int p, CVECTOR *v3, CVECTOR *v4, CVECTOR *v5);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(G2Sprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite_set(G2SpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
 
 void brizag2_begin_task(void);
 void brizag2_axis_matrix(int angle, MATRIX *m, VECTOR *axis);
@@ -1764,7 +1737,7 @@ void brizag2_main_task(void)
         r->size = t->size;
     }
     if (t->frame < 10) {
-        D_800F5B70.b = D_800F5B70.g = D_800F5B70.r = 0;
+        D_800F5B72 = D_800F5B71 = D_800F5B70 = 0;
         dark = t->frame * 204;
     } else if (t->frame < 60)
         dark = 0x800;

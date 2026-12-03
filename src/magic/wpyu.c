@@ -30,18 +30,6 @@ typedef struct {
 /* The scratchpad's renderer record the copies are drawn through. */
 #define DRAW ((BattleDraw *)0x1F800000)
 
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot0(int a);
-int SquareRoot12(int a);
-int battle_pan_of(SVECTOR *v);
-
 /* the weapons' models */
 extern unsigned char wpyu_model_0[], wpyu_model_1[], wpyu_model_2[], wpyu_model_3[], wpyu_model_4[], wpyu_model_5[], wpyu_model_6[],
     wpyu_model_7[], wpyu_model_8[], wpyu_model_9[], wpyu_model_10[], wpyu_model_11[], wpyu_model_12[], wpyu_model_13[], wpyu_model_14[];

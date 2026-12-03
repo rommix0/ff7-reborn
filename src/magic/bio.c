@@ -27,10 +27,6 @@ typedef struct {
     short rise; /* a bubble's, a frame */
 } BioPart;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BioSprites *set, unsigned int *ot, int shift, void *p);
-
 extern unsigned char bio_tim[]; /* the TIM */
 extern BioSprites bio_bubble_sprites; /* the bubble */
 extern BioSprites bio_splash_sprites; /* the splash */

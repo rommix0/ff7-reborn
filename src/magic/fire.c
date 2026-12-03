@@ -29,9 +29,6 @@ typedef struct {
     short dist;
 } FireTarget;
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
 void func_8001C3C4(int targets, int attacker);
 
 extern unsigned char fire_tim[]; /* the texture (a TIM) */

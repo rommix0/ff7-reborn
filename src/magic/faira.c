@@ -12,8 +12,6 @@ typedef struct {
     short scale;
 } FairaFlame;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char faira_tim[]; /* the texture (a TIM) */
 extern unsigned char faira_flame_model[]; /* the flame's model */
 extern SVECTOR faira_flame_turn;         /* its turn */

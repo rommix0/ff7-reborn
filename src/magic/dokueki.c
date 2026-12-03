@@ -38,18 +38,6 @@ typedef struct {
     short target;
 } DokuekiMain;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-void RotMatrixY(int a, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char dokueki_tim[]; /* the texture (a TIM) */
 extern int dokueki_drop_frames; /* the drop's frame count */
 extern BattleSpriteSet dokueki_splash_sprites; /* the splashes */

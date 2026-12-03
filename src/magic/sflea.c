@@ -50,24 +50,10 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-int rand(void);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
 BattleHitRequest *battle_new_hit_request(int kind);
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
-extern struct {
-    short v;
-} D_800F5B74; /* the fog's level */
 extern unsigned char D_800F8380; /* 7: the scene fades */
 extern short D_800F836C; /* actors with a hit flag bit, a bit each */
 
@@ -704,6 +690,6 @@ void sflea_begin(int targets, int arg)
         if (targets >> i & 1 && ++n == 1)
             sflea_target_actor = i;
     battle_task_start(sflea_scene_task);
-    D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     sflea_dim.on = 0;
 }

@@ -31,7 +31,6 @@ typedef struct {
     short target, attacker;
 } Jibaku2Task;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern short D_801590D4; /* the battle task running (D_801621F0) */
 extern unsigned char jibaku2_texture[]; /* the texture */
 extern Jibaku2Sprites jibaku2_smoke; /* smoke */
@@ -43,24 +42,6 @@ extern BattleDraw jibaku2_dome_draw; /* a dome */
 extern VECTOR jibaku2_dome_scale; /* its scale */
 extern unsigned char jibaku2_packets[2][0xC000]; /* the packets of this frame and the last */
 extern unsigned int *jibaku2_packet; /* the next free packet */
-
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-void battle_ease_start(int to, int n);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(Jibaku2Sprites *set, unsigned int *ot, int shift, void *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
 
 void jibaku2_begin(int targets, int attacker);
 

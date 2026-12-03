@@ -20,7 +20,6 @@
 /* libgte's inline macros as this file has them: straight from pointers' registers, single GTE moves and commands;
  * the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_SetRotMatrix_r(r) gte_SetRotMatrix(r)
 #define gte_SetTransMatrix_r(r) gte_SetTransMatrix(r)
 #define gte_ldv0_r(v) gte_ldv0(v)
@@ -151,15 +150,6 @@ typedef struct {
     int cells; /* cells of the grid looked in */
 } SatanJob;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot12(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-
 extern unsigned char satan_packets0[0xC000], satan_packets1[0xC000]; /* the packets of the two frames */
 extern void *satan_packet; /* the next free packet */
 extern int *satan_flip;  /* the flip task's record */
@@ -191,11 +181,6 @@ typedef struct {
     short curve; /* op 5's, as satan_ease takes it */
     short pad2A;
 } SatanCam;
-
-int SquareRoot0(int a);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
 
 extern short D_801590D4; /* the battle task running (D_801621F0) */
 extern SVECTOR D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
@@ -299,10 +284,11 @@ typedef struct {
 } DR_AREA;
 
 /* The stage's far colour, and battle_scene.c's eased value: the stage's fade. */
-extern struct {
+typedef struct {
     unsigned char r, g, b, pad;
     short fade;
-} D_800F5B70;
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 extern unsigned char D_800FAFDC; /* set while an effect moves the camera */
 extern void *D_8016209C; /* the stage's section 1 */
 
@@ -337,20 +323,6 @@ extern SatanTrail satan_trails[8];
 extern SVECTOR satan_trail_points[8][8]; /* the trails' places */
 extern SatanHandCam satan_hand_cam;
 
-int battle_task60_start(void (*fn)(void));
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(SatanSprites *set, unsigned int *ot, int shift, void *p);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-void gteMIMefunc(SVECTOR *otp, SVECTOR *dfp, long n, long p);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(long x, long y);
 void func_80044AC0(DR_ENV *p, DRAWENV *env); /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r); /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
@@ -367,7 +339,6 @@ void satan_run_task(void);
 void satan_setup_task(void);
 void satan_begin(int targets, int attacker);
 void satan_continue(int targets, int attacker);
-
 
 /* Swaps the packet buffers each frame; ends when it's the last task running. Nothing calls it. */
 void satan_flip_task_unused(void)
@@ -1309,8 +1280,6 @@ place:
     }
 }
 
-
-
 void satan_camera_start(short *script, MATRIX *m, int actor)
 {
     SatanCamera *t = (SatanCamera *)&D_801621F0[battle_task60_start(satan_camera_task)];
@@ -1842,7 +1811,7 @@ void satan_draw_stage_texture(RECT *r)
     JOB->depth = 0;
     JOB->packet = satan_packet;
     JOB->flags = 1;
-    SetFarColor(D_800F5B70.r, D_800F5B70.g, D_800F5B70.b);
+    SetFarColor(FOG.r, FOG.g, FOG.b);
     satan_packet = satan_draw_ground(JOB, 0x200);
     SetGeomOffset(ofx, ofy);
     AddPrim(&D_801517C0->tail[5], &satan_stage_tile);
@@ -2114,7 +2083,7 @@ void satan_run_task(void)
     if (t->frame < 16)
         fade = 0;
     else if (t->frame >= 16 && t->frame < 32) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = FOG.g = FOG.b = 0;
         fade = (t->frame - 16) << 7;
     } else if (t->frame < t->step)
         fade = 0x800;
@@ -2149,7 +2118,7 @@ void satan_run_task(void)
         D_800FAFDC = 0;
         satan_flags |= 0x800000C0;
     }
-    D_800F5B70.fade = fade;
+    FOG.fade = fade;
     t->frame++;
 }
 

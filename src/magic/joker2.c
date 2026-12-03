@@ -37,22 +37,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_effect_at_bone(int actor, int effect);
-int battle_pan_of(SVECTOR *v);
-
 extern BattleVec D_80158D00; /* the camera's eye */
 
 extern unsigned char joker2_tim[]; /* the club's texture (a TIM) */

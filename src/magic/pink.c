@@ -63,21 +63,6 @@ typedef struct {
     short used, dist, angle, age;
 } PinkBubble;
 
-void *battle_flash_view(int r, int g, int b);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-int rand(void);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-
 extern unsigned char pink_texture[]; /* the texture */
 extern int pink_drop_frames; /* the drop's frame count, in its sprite file */
 extern short pink_done; /* set when the run ends: the streaks end */

@@ -36,21 +36,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int rand(void);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
-extern struct {
-    short v;
-} D_800F5B74; /* the fog's level */
-
 extern unsigned char flea_tim[]; /* the texture (a TIM) */
 extern unsigned char flea_low_ring_model[]; /* the low ring */
 extern unsigned char flea_ring_model[]; /* the high rings */
@@ -448,8 +433,8 @@ void flea_cloud_task(void)
     else if (t->frame == 45)
         battle_sound(0x20, battle_pan_of(&t->pos), 0x176);
     if (t->frame < 10) {
-        D_800F5B70.r = 0x20;
-        D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = 0x20;
+        D_800F5B71 = D_800F5B72 = 0;
         fade = t->frame * 358;
     } else {
         fade = 0xE00;
@@ -463,7 +448,7 @@ void flea_cloud_task(void)
         battle_queue_target_hit(flea_target_actor);
     if (t->frame >= 70) {
         fade = 0;
-        D_800F5B70.r = 0;
+        D_800F5B70 = 0;
         t->state = -1;
     }
     D_800F5B74.v = fade;

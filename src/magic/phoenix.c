@@ -31,39 +31,17 @@ extern unsigned char D_800F8380; /* 8: the stage isn't drawn */ /* BATTLE.X's: a
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern short D_80162084; /* the projection's distance */
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-long RotTransPers(SVECTOR *v0, long *sxy, long *p, long *flag);
-void ReadGeomOffset(long *ofx, long *ofy);
-long ReadGeomScreen(void);
-void SetGeomOffset(int x, int y);
 void func_80044AC0(DR_ENV *p, DRAWENV *env);  /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);      /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 void AddPrim(void *ot, void *p);
-void CatPrim(void *p0, void *p1);
-void AddPrims(void *ot, void *p0, void *p1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 
 /* libgte's inline macros, one asm statement per register move as the game's code has them (alex.c's; gte_ldv0 is
  * gte.h's). */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \

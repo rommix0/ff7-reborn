@@ -4,8 +4,6 @@
 
 #include "magic.h"
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 /* The scratchpad's matrix and scale. */
 #define SCRATCH_MATRIX ((MATRIX *)0x1F800000)
 #define SCRATCH_SCALE ((VECTOR *)0x1F800020)

@@ -63,17 +63,6 @@ typedef struct {
     short used, dist, angle, age;
 } KafunDot;
 
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v0, long *sxy, long *p, long *flag);
-
 extern unsigned char kafun_texture[];          /* the texture */
 extern int kafun_drop_frames;                      /* the drop's flipbook's frames */
 extern short kafun_from_bone;                    /* the attacker's bone the spray starts from: 0 */

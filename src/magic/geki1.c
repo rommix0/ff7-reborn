@@ -44,18 +44,6 @@ extern unsigned char geki1_packets[2][0xC000]; /* the packets of this frame and 
 extern unsigned int *geki1_packet; /* the next free packet */
 extern SVECTOR geki1_attacker_bone; /* the attacker's bone */
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(Geki1Sprites *set, unsigned int *ot, int shift, void *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 void geki1_begin(int targets, int attacker);
 
 void geki1_start(int targets, int attacker)

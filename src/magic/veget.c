@@ -26,14 +26,6 @@ typedef struct {
     SVECTOR from, to;
 } VegetPath;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_start_sprite(SVECTOR *pos, short x, short y);
-int battle_pan_of(SVECTOR *v);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char veget_tim[]; /* the TIM */
 extern unsigned char veget_model0[], veget_model1[], veget_model2[], veget_model3[], veget_model4[], veget_model5[], veget_model6[],
     veget_model7[]; /* the models */

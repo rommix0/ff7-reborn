@@ -28,17 +28,6 @@ typedef struct {
     short kind, angle, spin;
 } RakusekiRock;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
 extern short D_801031EA; /* the camera's height: the shake moves it */
 
 extern unsigned char rakuseki_texture[]; /* the texture */

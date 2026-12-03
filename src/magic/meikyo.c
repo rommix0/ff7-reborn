@@ -38,20 +38,8 @@ typedef struct {
     short scale;
 } MeikyoRing;
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void SetLineG2(LINE_G2 *p);
 void func_80046848(void *p, int on); /* SetSemiTrans */
 void AddPrim(void *ot, void *p);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
 
 extern unsigned char meikyo_tim[];  /* the texture (a TIM) */
 extern unsigned char meikyo_ring_model[];  /* the inner ring */

@@ -14,23 +14,7 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
 extern short D_801590D4; /* the battle task running */
-
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_ease_start(int to, int n);
-int battle_task60_start(void (*fn)(void));
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
 
 /* A target's task: from the attacker's bone 8, vel a frame toward the target; 70 frames. */
 typedef struct {
@@ -384,6 +368,6 @@ void mizufuki_begin(int targets, int attacker)
     battle_task_start(mizufuki_flip_task);
     battle_queue_tim(mizufuki_texture, 0, 0, 0);
     battle_each_target(targets, attacker, 4, mizufuki_target);
-    D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     battle_ease_start(0xC00, 10);
 }

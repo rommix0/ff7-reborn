@@ -32,12 +32,6 @@ extern TearsSprite tears_drop;               /* a drop */
 extern unsigned char tears_packets[2][0x10000]; /* the packets of this frame and the last */
 extern void *tears_packet;                     /* the next free packet */
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite(TearsSprite *s, unsigned int *ot, int shift, void *p);
-
 void tears_begin(int targets, int attacker);
 
 void tears_start(int targets, int attacker)

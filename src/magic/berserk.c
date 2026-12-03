@@ -31,14 +31,6 @@ typedef struct {
     short dist; /* the burst's */
 } BerserkPart;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BerserkSprites *set, unsigned int *ot, int shift, void *p);
-int battle_pan_of(SVECTOR *v);
-int battle_count_targets(int mask);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char berserk_tim[]; /* the TIM */
 extern unsigned char berserk_burst_book[], berserk_puff_book[]; /* the burst's and the puff's flipbooks */
 extern BattleDraw berserk_flash_draw; /* the flash */

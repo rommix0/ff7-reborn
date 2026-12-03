@@ -33,20 +33,6 @@ typedef struct {
     short target;
 } Hari1000Task;
 
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
 extern unsigned char D_800FA6D4; /* the actor acting */
 
 extern unsigned char hari1000_needle_model[]; /* the needle */

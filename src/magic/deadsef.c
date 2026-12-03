@@ -12,31 +12,13 @@ typedef struct {
     unsigned char r, g, b, cd;
 } CVECTOR;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's fade colour */
 extern unsigned char D_800FAFDC;  /* set while an effect moves the camera */
 extern short D_80162084;
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern short D_801590D4; /* the battle task running (D_801621F0) */
 
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rand(void);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_ease_start(int to, int n);
-int battle_task60_start(void (*fn)(void));
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes ints unmasked */
-
 /* Single GTE moves and commands for the renderer's C; the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mtc2(reg, v) gte_write(reg, (v))
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))
@@ -788,7 +770,6 @@ int deadsef_cut_part(int *model, int n)
 INCLUDE_ASM("asm/magic/deadsef/nonmatchings/deadsef", deadsef_cut_part);
 #endif
 
-
 /* Cuts the enemy's parts into shards and sets each off after a delay by its depth (and a little chance). */
 void deadsef_cut(void)
 {
@@ -806,8 +787,6 @@ void deadsef_cut(void)
     }
     for (i = 0; i < SHARDS; i++) {
         deadsef_shard_times[i].delay = (deadsef_shard_centres[i].vz + 3700 + rand() % 200) * 450 / 3700;
-
-
 
         deadsef_shard_times[i].vel = -(rand() % 5);
         deadsef_shard_fades[i] = 0;
@@ -969,7 +948,6 @@ void deadsef_spark_task(void)
     SVECTOR unused[2]; /* takes 16 bytes of the game's frame */
     int f = t->frame, s;
 
-
     if (f < 2)
         s = t->size * deadsef_ease(f << 11, 0x1FF) >> 12;
     else if ((f -= 2) < 2)
@@ -1048,7 +1026,6 @@ void deadsef_main_task(void)
         }
         /* a quarter of 0-0x2000, written as the game's halving and shift */
         D_801518E4[4].x14 = (unsigned)((rsin((f << 12) * 3 / 200 + 0xC00) + 0x1000) / 2) >> 1;
-
 
     } else if ((f -= 200) < 510) {
         if (!f)

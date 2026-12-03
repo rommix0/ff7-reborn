@@ -12,12 +12,6 @@ typedef struct {
     unsigned short frame, clut;
 } BattleSpriteSet;
 
-/* BATTLE.X's screen fade: its colour and how far it fades. */
-typedef struct {
-    unsigned char r, g, b, pad;
-    short fade;
-} BattleFade;
-
 /* The clock at the targets' middle: the box the notes are aimed into (x and z from -half to half, y from rise up
  * to rise - height) and their size. */
 typedef struct {
@@ -35,17 +29,6 @@ typedef struct {
     short vx, vy, vz, spin;
     short scale, grow, amp, angle;
 } UtagoeNote;
-
-int rand(void);
-int rsin(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int SquareRoot0(int a);
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-
-extern BattleFade D_800F5B70;
 
 extern unsigned char utagoe_tim[]; /* the texture (a TIM) */
 extern BattleSpriteSet utagoe_note; /* a note */
@@ -149,7 +132,7 @@ void utagoe_clock_task(void)
         }
     }
     if (t->frame < 8) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
         fade = t->frame << 7;
     } else if (t->frame >= 52) {
         fade = 0x400 - ((t->frame - 52) << 7);
@@ -168,7 +151,7 @@ void utagoe_clock_task(void)
         fade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = fade;
+    D_800F5B74.v = fade;
     t->frame++;
 }
 #else

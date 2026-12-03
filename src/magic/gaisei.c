@@ -9,7 +9,6 @@
 
 /* libgte's inline GTE steps, each on the registers the compiler picks (as the renderers' code has them). */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_SetRotMatrix_r(r) gte_SetRotMatrix(r)
 #define gte_SetTransMatrix_r(r) gte_SetTransMatrix(r)
 #define gte_ldclmv_r(m) gte_ldclmv(m)
@@ -159,24 +158,6 @@ typedef struct {
 } GaiseiPiece;
 #define PIECE ((GaiseiPiece *)0x1F800300)
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixX(long r, MATRIX *m);
-MATRIX *RotMatrixZ(long r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(long x, long y);
 void func_80044AC0(DR_ENV *p, DRAWENV *env);  /* SetDrawEnv */
 void func_80044978(DR_OFFSET *p, RECT *r);    /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */

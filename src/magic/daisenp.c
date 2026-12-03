@@ -13,20 +13,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's fade colour */
-extern short D_800F5B74; /* and how far it fades */
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rand(void);
-
 /* The wind: where it stands, the dust's spread round it (a square range wide, centred), its sprites' size, and, crossing,
  * how far it weaves (angle stepping by weave) and how far it goes a frame. */
 typedef struct {
@@ -223,7 +209,7 @@ void daisenp_wind_task(void)
         fade = 0;
         t->state = -1;
     }
-    D_800F5B74 = fade;
+    D_800F5B74.v = fade;
     if (daisenp_crossing) {
         daisenp_line.vy = 0;
         daisenp_line.vx += daisenp_step.vx;

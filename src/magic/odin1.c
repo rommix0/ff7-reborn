@@ -217,7 +217,6 @@ typedef union {
 /* The drawers' GTE steps (alex.c's), one asm statement per register move as the game's code has them. */
 #undef gte_ldv0
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv0(r0) (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]))
 #define gte_rtps() gte_cmd(0x180001)
 #define gte_stflg(p) (*(long *)(p) = gte_read_ctrl(31))
@@ -338,19 +337,8 @@ unsigned int gte_read_ctrl(int reg);
     }
 #endif
 
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int rsin(int a);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
 void AddPrim(void *ot, void *p);
-POLY_FT4 *battle_draw_sprite_set(OdinSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-long ReadGeomScreen(void);
 void func_80044A68(void *p, int dfe, int dtd, int tpage, RECT *tw); /* SetDrawMode */
-int SquareRoot0(int a);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
 
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 
@@ -374,21 +362,10 @@ extern short odin1_script_vars[]; /* the camera script's variables, from 1 */
 extern void (*odin1_pool_fns[500])(OdinBit *b); /* the pool's functions */
 extern OdinBit odin1_rain[360];             /* the rain */
 
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-void RotMatrixY(int a, MATRIX *m);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-int rcos(int a);
-void CatPrim(void *p0, void *p1);
-MATRIX *battle_place_scaled(SVECTOR *pos, short scale, int dist);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_ease_start(int to, int n);
-void battle_queue_tim(void *tim, short page, short x, short y);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's fade colour */
-extern short D_800F5B74;                                 /* and how far it fades */
 extern short D_80162084; /* the projection's distance */
 extern unsigned char D_800F8380;
 
@@ -1602,7 +1579,7 @@ void odin1_top_model_task(void)
         t->state = -1;
         return;
     }
-    battle_place_scaled(&t->pos, s, 0);
+    battle_place_scaled(&t->pos, (short)s, 0);
     D_80163C74 = battle_draw_part(&odin1_top_draw, D_801517C0->tail + 5, 0, D_80163C74);
     if (!D_80062D98)
         t->frame++;
@@ -1800,7 +1777,7 @@ void odin1_stage_fade_task(void)
         v = -0x1000 + (0x1000 * v >> 12);
     }
     else {
-        D_800F5B74 = 0;
+        D_800F5B74.v = 0;
         t->state = -1;
         return;
     }
@@ -1808,12 +1785,12 @@ void odin1_stage_fade_task(void)
         D_800F5B70 = 0x10;
         D_800F5B71 = 0x10;
         D_800F5B72 = 0;
-        D_800F5B74 = v;
+        D_800F5B74.v = v;
     } else {
         D_800F5B70 = 0xFF;
         D_800F5B71 = 0xFF;
         D_800F5B72 = 0xFF;
-        D_800F5B74 = -v;
+        D_800F5B74.v = -v;
     }
     if (!D_80062D98)
         t->frame++;

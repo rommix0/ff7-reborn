@@ -38,22 +38,8 @@ typedef struct {
     POLY_FT4 poly[2];
 } TimedmgQuad;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-int battle_pan_of(SVECTOR *v);
-void *battle_draw_sprite_set(TimedmgSprites *set, unsigned int *ot, int shift, void *p);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-long ReadGeomScreen(void);
-void ReadGeomOffset(long *x, long *y);
-int SquareRoot0(int a);
-int rsin(int a);
-int rcos(int a);
 void SetPolyF3(void *p);
 void SetDrawMove(DR_MOVE *p); /* this libgpu's: the header and the command only */
-void CatPrim(void *p0, void *p1);
-void AddPrims(void *ot, void *p0, void *p1);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
 
 extern unsigned char timedmg_tim[]; /* the TIM */
 extern unsigned char timedmg_clock_frames[]; /* the clock's frames */

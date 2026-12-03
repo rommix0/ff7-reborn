@@ -58,17 +58,9 @@ extern BattleActorMatrix D_800FA6E0[];
 
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
 
 extern unsigned char angermax_tim[]; /* the texture (a TIM) */
 extern unsigned char angermax_burst_frames[]; /* the burst's flipbook: +4 its frames */

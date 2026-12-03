@@ -35,20 +35,6 @@ typedef struct {
     unsigned short tpage, clut;
 } FullcareSprite;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(FullcareSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_ease_start(int to, int n);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-
 extern unsigned char fullcare_tim[];       /* the texture */
 extern unsigned short fullcare_palette[16];    /* its palette */
 extern BattleDraw fullcare_ring_draw;            /* a ring */
@@ -312,9 +298,9 @@ void fullcare_target_task(void)
     if (D_80062D98)
         return;
     if (!t->frame) {
-        D_800F5B70.r = 0;
-        D_800F5B70.g = 0;
-        D_800F5B70.b = 0;
+        D_800F5B70 = 0;
+        D_800F5B71 = 0;
+        D_800F5B72 = 0;
         battle_ease_start(0x800, 5);
     }
     if (t->frame == 5) {

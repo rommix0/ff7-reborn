@@ -40,14 +40,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char hanmmer_hammer_model[]; /* the hammer's model */
 extern BattleSprite hanmmer_puff;    /* the dust */
 extern unsigned char hanmmer_packets0[0xC000], hanmmer_packets1[0xC000]; /* the packets of the two frames */

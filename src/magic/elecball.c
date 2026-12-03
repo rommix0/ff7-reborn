@@ -30,15 +30,6 @@ typedef struct {
     short dist;
 } ElecballTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char elecball_texture[]; /* the texture */
 extern BattleSpriteSet elecball_trail; /* the ball's trail */
 extern BattleSprite elecball_flash;    /* the flash on a target */

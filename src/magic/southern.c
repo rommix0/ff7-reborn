@@ -24,19 +24,7 @@ typedef struct {
 } SouthernTask;
 #define TASK(i) ((SouthernTask *)&D_80162978[i])
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-int battle_task60_start(void (*fn)(void));
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-
 extern short D_801590D4; /* the battle task running (D_801621F0) */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fade colour */
 
 extern unsigned char southern_texture[]; /* the texture */
 extern unsigned char southern_ring_model2[], southern_ring_model1[]; /* the ring's two models */

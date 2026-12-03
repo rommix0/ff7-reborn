@@ -16,20 +16,10 @@ typedef struct {
     short attacker;
 } ShinraTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-void battle_ease_start(int to, int n);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixY(long r, MATRIX *m);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
-
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the far colour */
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 extern unsigned char D_800FAFDC; /* set while the effect holds the battle's camera */
 
 extern unsigned char shinra_texture[]; /* the texture */
@@ -191,7 +181,7 @@ void shinra_main_task(void)
         n->pos.vz = t->pos.vz;
         n->pos.vx += n->vel.vx * 3;
         n->pos.vz += n->vel.vz * 3;
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 24;
+        FOG.r = FOG.g = FOG.b = 24;
         battle_ease_start(0x1000, 40);
         VIEW(battle_play_effect_at_actor, void (*)(int, int, int))(0x136, t->attacker, 0);
     }

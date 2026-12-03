@@ -21,22 +21,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
-
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-int battle_pan_of(SVECTOR *v);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-
 /* A target's task: from the attacker's bone 0 to the target; the serpent lands at frame end - 10. */
 typedef struct {
     short state, frame;
@@ -329,7 +313,7 @@ void mod_target_task(void)
             n->size = 0;
             n->angle = i * 128;
         }
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0x10;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0x10;
         battle_ease_start(0x1000, 10);
         snd_request.id = 0x29;
         snd_request.arg[0] = battle_pan_of(&t->to);

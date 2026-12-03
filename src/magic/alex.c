@@ -150,7 +150,6 @@ typedef struct {
 
 /* The renderer's GTE steps, one asm statement per register move as the game's code has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -286,39 +285,14 @@ typedef struct {
     unsigned int rgb[4];
 } AlexG4;
 
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-int SquareRoot0(int a);
-unsigned long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p,
-                            long *flag);
 long RotTransPers4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                    long *p, long *flag);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(long x, long y);
 void func_80044244(unsigned int *ot, int n);    /* ClearOTagR */
 void func_80044AC0(DR_ENV *p, DRAWENV *env);     /* SetDrawEnv */
 void func_80044978(DR_ENV *p, RECT *r);          /* SetDrawArea */
 void func_800449FC(DR_ENV *p, short *ofs);       /* SetDrawOffset */
-void AddPrims(void *ot, void *head, void *tail);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_ease_start(int to, int n);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_wait_flag(void);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_queue_tim(void *tim, short page, short x, short y);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
-extern struct {
-    short v;
-} D_800F5B74;
 extern unsigned char D_800F8380;
 extern void *D_8016209C; /* the stage's section 1 */
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */

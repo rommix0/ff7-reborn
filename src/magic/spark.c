@@ -14,12 +14,6 @@ typedef struct {
     unsigned short frame, clut;
 } BattleSpriteSet;
 
-/* BATTLE.X's screen fade: its colour and how far it fades. */
-typedef struct {
-    unsigned char r, g, b, pad;
-    short fade;
-} BattleFade;
-
 /* The effect's own task: pos the targets' middle, raised; flashes and bolts start up to sx, sy round it. */
 typedef struct {
     short state, frame;
@@ -49,27 +43,8 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int SquareRoot12(int a);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
 long RotAverage3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int battle_pan_of(SVECTOR *v);
 
-extern BattleFade D_800F5B70;
 extern BattleVec D_80158D00; /* the camera's eye */
 
 extern unsigned char spark_tim[]; /* the texture (a TIM) */
@@ -547,7 +522,7 @@ void spark_main_task(void)
         }
     }
     if (t->frame < 8) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
         fade = t->frame * 320;
     } else if (t->frame < 72)
         fade = 0xA00;
@@ -567,7 +542,7 @@ void spark_main_task(void)
         fade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = fade;
+    D_800F5B74.v = fade;
     t->frame++;
 }
 #else

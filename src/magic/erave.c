@@ -76,20 +76,8 @@ typedef struct {
     short pad14, scale;
 } EraveDust;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void *battle_flash_view(unsigned char r, unsigned char g, unsigned char b);
 BattleHitRequest *battle_new_hit_request(int kind);
 void battle_start_bone_sprites(int actor);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
-void RotMatrix(SVECTOR *r, MATRIX *m);
 
 /* battle_scene.c's BattleTaskInit: by hit, x0 the damage shown. */
 typedef struct {

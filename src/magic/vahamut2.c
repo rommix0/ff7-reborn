@@ -20,22 +20,10 @@ extern void *D_8016209C; /* the stage's section 1 */
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern short D_80162084; /* the projection's distance */
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-void ReadGeomOffset(long *ofx, long *ofy);
-void SetGeomOffset(int x, int y);
 void AddPrim(void *ot, void *p);
 void func_80044AC0(DR_ENV *p, DRAWENV *env);  /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);      /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
 
 /* The camera script's task. */
 typedef struct {
@@ -165,7 +153,6 @@ typedef struct {
 /* The drawers' GTE steps (alex.c's), one asm statement per register move as the game's code has them; the moves
  * clobber memory, as the game reloads its scratch pointers after each. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -285,10 +272,6 @@ extern Vahamut2Cam vahamut2_camera_eye, vahamut2_camera_target; /* the camera's 
 extern Vahamut2Cam *vahamut2_camera_point, *vahamut2_camera_other; /* the point a script step moves, and the other */
 extern MATRIX vahamut2_camera; /* the camera and the summon's place */
 extern short vahamut2_script_vars[]; /* the camera script's variables: script value -1 is [1] */
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-extern short D_800F5B74; /* the stage's fog */
 extern int vahamut2_summon_model; /* the summon's model: its vertices' size, */
 extern SVECTOR vahamut2_summon_verts[]; /* then its vertices and polygons */
 extern unsigned char vahamut2_spark_sprites[]; /* the sparks' sprite file: [4] its frame count */
@@ -465,20 +448,9 @@ typedef struct {
 extern unsigned char D_800F8380; /* 8: the stage isn't drawn */
 extern unsigned char D_80154779;
 
-void SetFarColor(int r, int g, int b);
-void DpqColor(V2Color *v0, long p, V2Color *v1);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
-void battle_square_matrix(MATRIX *m);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_ease_start(int to, int n);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_wait_flag(void);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 void func_8001C3C4(int a);
 void func_80044244(unsigned int *ot, int n); /* ClearOTagR */
-void AddPrims(void *ot, void *head, void *tail);
 void vahamut2_swap_shadows(void);
 void vahamut2_lift(int target, int arg);
 int vahamut2_lean(int x);
@@ -555,16 +527,12 @@ extern unsigned char vahamut2_textures[]; /* the textures */
 extern short vahamut2_script0[], vahamut2_script1[]; /* the two camera scripts */
 
 V2Tri *vahamut2_ray_triangle(void);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-long RotTransPers(SVECTOR *v0, long *sxy, long *p, long *flag);
-long ReadGeomScreen(void);
 extern int vahamut2_shadows_hidden; /* the targets' shadows are hidden */
 extern unsigned char vahamut2_target_flags[10]; /* the targets' flags25 as they were */
 extern int vahamut2_targets; /* the targets */
 
 void vahamut2_lift_task(void);
 void vahamut2_shard_task(void);
-
 
 void *vahamut2_start(int targets, int attacker)
 {
@@ -592,7 +560,6 @@ MATRIX *vahamut2_sprite_matrix(SVECTOR *pos, short scale, int push)
     SetTransMatrix(&vahamut2_sprite_m);
     return &vahamut2_sprite_m;
 }
-
 
 #ifdef NON_MATCHING
 /* Registers: the game keeps p in a3 and the vertex pointers in s1, s0, a2; the quads' 0x2C000000 is not hoisted there, and the quads' colour store is scheduled later (alex_draw_part's code, closer here). */
@@ -979,7 +946,6 @@ int vahamut2_script_value(short **pc)
         v = vahamut2_script_vars[-v];
     return v;
 }
-
 
 /* Eases x (0-0x1000) along a curve: its high byte how many times through a quarter sine (negative: from the other
  * end), its low byte how much of that to take over x itself. */
@@ -1379,7 +1345,7 @@ void vahamut2_rise_task(void)
     if (f < 465) {
         if (f < 45) {
             a = (f << 12) / 45;
-            vahamut2_rise_draw.shade = D_800F5B74 + (-D_800F5B74 * a >> 12);
+            vahamut2_rise_draw.shade = D_800F5B74.v + (-D_800F5B74.v * a >> 12);
             if (!D_80062D98)
                 vahamut2_rise_place.t[1] -= 111;
         } else if ((f -= 45) < 100) {
@@ -1398,7 +1364,7 @@ void vahamut2_rise_task(void)
         CompMatrix(&vahamut2_camera, &vahamut2_rise_place, &vahamut2_rise_pad->m);
         SetRotMatrix(&vahamut2_rise_pad->m);
         SetTransMatrix(&vahamut2_rise_pad->m);
-        SetFarColor(D_800F5B70.r, D_800F5B70.g, D_800F5B70.b);
+        SetFarColor(D_800F5B70, D_800F5B71, D_800F5B72);
         D_80163C74 = battle_draw_part(&vahamut2_rise_draw, D_801517C0->ot, 12, D_80163C74);
     } else if ((f -= 465) < 75) {
         if (!f)
@@ -2619,7 +2585,7 @@ void vahamut2_timeline_task(void)
     f = t->frame;
     if (f < 5) {
         if (!f)
-            D_800F5B74 = 0;
+            D_800F5B74.v = 0;
         if (f == 4)
             vahamut2_render_texture();
     } else if ((f -= 5) < 10) {
@@ -2631,9 +2597,9 @@ void vahamut2_timeline_task(void)
             vahamut2_shake(50, 0, 20, 0);
         }
         if (f == 5) {
-            D_800F5B70.r = 0;
-            D_800F5B70.g = 0;
-            D_800F5B70.b = 0;
+            D_800F5B70 = 0;
+            D_800F5B71 = 0;
+            D_800F5B72 = 0;
             battle_ease_start(0x800, 25);
         }
         if (!f)
@@ -2677,7 +2643,7 @@ void vahamut2_timeline_task(void)
         if (f == 80)
             battle_fade_in(10);
         if (f == 90) {
-            D_800F5B74 = 0;
+            D_800F5B74.v = 0;
             D_800F8380 |= 7;
         }
         if (f == 98) {

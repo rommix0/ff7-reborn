@@ -27,11 +27,6 @@ typedef struct {
     short target, attacker;
 } JinraiTask;
 
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-
 extern unsigned char jinrai_texture[]; /* the texture (a TIM) */
 extern int jinrai_sparkle_frames; /* the sparkle's frames */
 extern BattleSections jinrai_sections; /* what the entry returns */

@@ -64,18 +64,10 @@ typedef struct {
 } TornadoCone;
 #define CONE ((TornadoCone *)0x1F800000)
 
-int rand(void);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
 void AddPrim(void *ot, void *p);
-void battle_ease_start(int to, int n);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
 
-extern unsigned char D_800F5B70[3]; /* the stage's far colour */
 extern unsigned char tornado_tim[];  /* the texture (a TIM) */
 extern unsigned char tornado_cone1_model[], tornado_cone2_model[]; /* the twister's two cones */
 extern int tornado_ribbon_frames;              /* frames the ribbons have run */
@@ -361,9 +353,9 @@ void tornado_main_task(void)
         battle_queue_target_hit(t->target);
     if (!t->frame) {
         battle_ease_start(0x400, 4);
-        D_800F5B70[0] = 0;
-        D_800F5B70[1] = 0;
-        D_800F5B70[2] = 0;
+        D_800F5B70 = 0;
+        D_800F5B71 = 0;
+        D_800F5B72 = 0;
     }
     n = t->frame - 4;
     if (n >= 0) {

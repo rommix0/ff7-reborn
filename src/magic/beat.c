@@ -48,16 +48,6 @@ typedef struct {
     short dist;
 } BeatPart;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void *battle_draw_sprite_set(BeatSprites *set, unsigned int *ot, int shift, void *p);
-int battle_pan_of(SVECTOR *v);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char beat_tim[]; /* the TIM */
 extern unsigned char beat_spark_book[]; /* the spark's flipbook */
 extern unsigned char beat_puff_book[], beat_puff_book2[]; /* the puffs' */

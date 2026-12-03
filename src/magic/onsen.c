@@ -31,14 +31,6 @@ typedef struct {
     short state, frame;
 } OnsenFlip;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes shorts unmasked */
-int rsin(int a);
-int rcos(int a);
-
 extern void *D_80163C74;
 extern unsigned char onsen_texture[];              /* the texture */
 extern BattleSpriteSet onsen_drop_sprite;              /* the drop's sprite */

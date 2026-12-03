@@ -86,14 +86,6 @@ typedef struct {
     short size2; /* the spinning model's */
 } SealdTask;
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-int rand(void);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-
 extern volatile int D_800F8368; /* which frame's buffers */
 
 extern unsigned char seald_tim[]; /* the texture (a TIM) */

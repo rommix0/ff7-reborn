@@ -49,27 +49,12 @@ extern unsigned char D_800FAFDC;
 extern unsigned char D_80163B3C;
 extern void *D_8016209C; /* the stage's section 1 */
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rcos(int a);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(int x, int y);
 void func_80044AC0(DR_ENV *dr, DRAWENV *env);     /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);          /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs);     /* SetDrawOffset */
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 
 /* Single GTE moves and commands for the drawer's C; the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mtc2(reg, v) gte_write(reg, (v))
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))
@@ -102,7 +87,6 @@ unsigned int gte_read_ctrl(int reg);
 #define gte_dpcs() __asm__ volatile("nop\nnop\n.word 0x4A780010")
 #define gte_dpct() __asm__ volatile("nop\nnop\n.word 0x4AF8002A")
 #endif
-
 
 /* The scratchpad as the camera script uses it. */
 typedef struct {
@@ -404,7 +388,6 @@ unsigned int *sting_draw_stage(BattleDraw *d, unsigned int *ot, int depth, unsig
 INCLUDE_ASM("asm/magic/sting/nonmatchings/sting", sting_draw_stage);
 #endif
 
-
 /* sting_draw_stage with each texture turned upside down: draws the reflection. */
 #ifdef NON_MATCHING
 /* Hand-written by splat's reading (libgte's inline macros, as sting_draw_stage): this C does the same work. */
@@ -628,7 +611,6 @@ unsigned int *sting_draw_stage_flipped(BattleDraw *d, unsigned int *ot, int dept
 INCLUDE_ASM("asm/magic/sting/nonmatchings/sting", sting_draw_stage_flipped);
 #endif
 
-
 /* A battle_draw_part for an actor's part that may be under the ground: its vertices are placed by m and any below the
  * ground raised to it, then drawn under cam; gouraud lists only. */
 #ifdef NON_MATCHING
@@ -800,7 +782,6 @@ void sting_draw_texture(MATRIX *m, RECT *r)
     AddPrim(&D_801517C0->tail[5], &sting_draw_offset);
 }
 
-
 void sting_morph_delta(int *part, SVECTOR *key, SVECTOR *out)
 {
     int n = *part / 8;
@@ -827,7 +808,6 @@ void sting_morph(int *part, SVECTOR *key, SVECTOR *delta, int t)
         v->vz = key->vz + (delta->vz * t >> 12);
     }
 }
-
 
 /* The camera script's next value: negative, one of its variables. */
 int sting_script_value(short **pc)
@@ -1107,7 +1087,6 @@ void sting_camera_start(short *script, MATRIX *m, int actor)
     t->m = m;
     t->actor = actor;
 }
-
 
 /* A matrix at pos under the camera, scaled, pushed push units away from the eye; set as the GTE's. */
 MATRIX *sting_sprite_matrix(SVECTOR *pos, short scale, int push)

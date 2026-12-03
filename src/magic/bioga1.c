@@ -38,14 +38,6 @@ typedef struct {
     short size;
 } Bioga1Blob;
 
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void *battle_draw_sprite_set(Bioga1Sprites *set, unsigned int *ot, int shift, void *p);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char D_801517BC; /* set on an action's later runs */
 extern unsigned char bioga1_tim[]; /* the TIM; once loaded, the packets of every other frame */
 extern unsigned short bioga1_palette[16]; /* its palette */

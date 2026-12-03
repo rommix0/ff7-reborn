@@ -17,11 +17,6 @@ typedef struct {
     SVECTOR pos;
 } SmokeTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-long ReadGeomScreen(void);
-int rand(void);
-
 extern unsigned char smkball_texture[]; /* the texture */
 extern unsigned char D_801B6354[]; /* [0] the flipbook's frame count */
 extern MATRIX smkball_screen_matrix; /* the screen's plane: no turn, moved to the puff */

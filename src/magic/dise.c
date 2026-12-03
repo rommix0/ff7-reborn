@@ -34,21 +34,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-int rand(void);
-int SquareRoot0(int a);
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-
 extern int D_80163774; /* the dice to throw: a nibble each, 15 none */
 
 extern unsigned char dise_tim[]; /* the texture (a TIM) */
@@ -75,7 +60,6 @@ void dise_flip_task(void)
     if (D_80162080 < 2)
         *dise_flip = -1;
 }
-
 
 unsigned char *dise_start(int targets, int attacker)
 {

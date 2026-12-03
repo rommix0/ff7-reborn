@@ -13,7 +13,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-
 /* A task: the shards (state holds how many frames late it started), the models, the snow (moving by d a frame);
  * scale grows by grow, grow eases by 149/256. */
 typedef struct {
@@ -32,22 +31,6 @@ typedef struct {
     long flag;
 } FreezeScratch;
 #define SCRATCH ((FreezeScratch *)0x1F800000)
-
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-void RotMatrixYXZ(SVECTOR *r, MATRIX *m);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void ReadGeomOffset(long *x, long *y);
-long ReadGeomScreen(void);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-int battle_pan_of(SVECTOR *v);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
 
 extern unsigned char freeze_tim[]; /* the texture (a TIM) */
 extern unsigned char freeze_flake_frames[]; /* the snow's frame count, in its sprite file */

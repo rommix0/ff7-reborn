@@ -35,22 +35,6 @@ typedef struct {
     short x1, y1;
 } DynamiteLine;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int rand(void);
-int ratan2(int y, int x);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-void RotMatrixY(int a, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-void SetLineG2(void *p);
-
 extern unsigned char dynamite_tim[]; /* the texture (a TIM) */
 extern unsigned char dynamite_result[]; /* what the entry hands back */
 extern SVECTOR dynamite_fuse_tip; /* the fuse's tip on the stick */

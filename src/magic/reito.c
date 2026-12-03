@@ -32,21 +32,8 @@ typedef struct {
     short target;
 } ReitoTask;
 
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-
 /* Single GTE moves and commands for the renderers' C; the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mtc2(reg, v) gte_write(reg, (v))
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))
@@ -77,8 +64,6 @@ unsigned int gte_read_ctrl(int reg);
 #define gte_avsz4() __asm__ volatile("nop\nnop\n.word 0x4B68002E")
 #define gte_dpct() __asm__ volatile("nop\nnop\n.word 0x4AF8002A")
 #endif
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
 
 extern unsigned char reito_texture[]; /* the texture */
 extern int reito_block_model; /* the block's model: its size, then the model; the pieces' list at its offset */

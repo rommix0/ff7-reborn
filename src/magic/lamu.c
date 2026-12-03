@@ -92,31 +92,10 @@ typedef struct {
 
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
 void AddPrim(void *ot, void *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-void battle_square_matrix(MATRIX *m);
-void battle_ease_start(int to, int n);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
 
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and target */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's far colour */
 extern unsigned char D_800F8380; /* flag 8 is set while the effect runs */
 
 extern unsigned char lamu_tim[]; /* the texture (a TIM) */

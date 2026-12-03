@@ -23,20 +23,13 @@ typedef struct {
     short x1, y1;
 } GaishuLine;
 
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void SetLineG2(GaishuLine *p);
 void func_80046848(void *p, int on); /* SetSemiTrans */
 void AddPrim(void *ot, void *p);
-int rand(void);
 
 extern unsigned char gaishu_tim[];        /* the texture (a TIM) */
 extern unsigned char gaishu_result[];        /* what the entry returns: a file of 16 sections */
@@ -207,9 +200,9 @@ void gaishu_main_task(void)
         c->pos.vx = gaishu_middle.vx;
         c->pos.vy = gaishu_middle.vy;
         c->pos.vz = gaishu_middle.vz;
-        D_800F5B70.g = 0;
-        D_800F5B70.r = 0;
-        D_800F5B70.b = 0x40;
+        FOG.g = 0;
+        FOG.r = 0;
+        FOG.b = 0x40;
         battle_ease_start(0x1000, 10);
     }
     if (t->frame >= 20 && t->frame < 80) {

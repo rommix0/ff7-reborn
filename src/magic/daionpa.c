@@ -12,24 +12,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(int x, int y);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
-
 /* The wave's task: the attacker's mouth and the targets' middle. */
 typedef struct {
     short state, frame;

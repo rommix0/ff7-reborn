@@ -33,15 +33,6 @@ typedef struct {
 
 extern BattleVec D_80158D00; /* the camera's eye */
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int battle_pan_of(SVECTOR *v);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-
 extern unsigned char renbaku_texture[]; /* the texture */
 extern BattleSpriteSet renbaku_puff; /* the puff */
 extern unsigned char renbaku_packets0[0xC000], renbaku_packets1[0xC000]; /* the packets of this frame and the last */

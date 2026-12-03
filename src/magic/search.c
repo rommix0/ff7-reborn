@@ -32,23 +32,6 @@ typedef struct {
     short dist; /* a beam's: from the attacker to the target */
 } SearchTask;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int rsin(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-
 extern unsigned char search_tim[];     /* the texture */
 extern unsigned char search_wide_model[], search_narrow_model[]; /* the beams: wide, narrow */
 extern BattleFlipbook search_spark_book;      /* the sparks */
@@ -226,7 +209,7 @@ void search_start(int targets, int attacker)
     battle_task_start(search_flip_task);
     battle_queue_tim(search_tim, 0, 0, 0);
     battle_each_target(targets, attacker, 4, search_target);
-    D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     battle_ease_start(0x400, 10);
     VIEW(battle_play_effect_at_actor, void (*)(int, int, int))(0x62, attacker, 0x40);
 }

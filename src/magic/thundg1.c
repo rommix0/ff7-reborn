@@ -38,14 +38,6 @@ typedef struct {
     short scale;
 } Thundg1Rock;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void *battle_draw_sprite_set(Thundg1Sprites *set, unsigned int *ot, int shift, void *p);
-void battle_ease_start(int to, int n);
-void battle_start_sprite(SVECTOR *pos, short x, short y);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern unsigned char thundg1_tim[]; /* the TIM */
 extern unsigned char thundg1_bolt_flipbook[]; /* the bolt's flipbook */
 extern int thundg1_smoke_frames; /* how many frames the smoke's flipbook has */

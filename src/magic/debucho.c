@@ -78,19 +78,8 @@ extern short debucho_script_vars[]; /* the script's variables, from [1] */
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern unsigned char D_800F8380; /* flag 8 is set while the effect runs */
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rcos(int a);
 void AddPrim(void *ot, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
 
 void debucho_camera_task(void);
 void debucho_wave_task(void);

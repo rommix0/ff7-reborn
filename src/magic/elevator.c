@@ -32,10 +32,8 @@ typedef struct {
     SVECTOR spin;
 } ElevatorShard;
 
-
 /* libgte's DMPSX macros as this file has them: each operand copied to $12-$14 first, one statement per register. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -85,15 +83,7 @@ unsigned int gte_read_ctrl(int reg);
     }
 #endif
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_pan_of(SVECTOR *v);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
 void battle_weapon_rocks(int x4, int actor, MATRIX *bone, int y, int start, int count);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rcos(int a);
 
 extern SVECTOR elevator_ring_middle;        /* the ring's middle (x, z) */
 extern SVECTOR elevator_shard_tri, D_801B10FC, D_801B1104; /* a shard's triangle */

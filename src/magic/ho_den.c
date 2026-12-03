@@ -25,19 +25,6 @@ typedef struct {
     short target;
 } HoDenTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-int SquareRoot0(int a);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
-
 extern unsigned char ho_den_texture[]; /* the texture */
 extern unsigned char ho_den_ball_model0[], ho_den_ball_model1[], ho_den_ball_model2[]; /* the ball's models */
 extern int ho_den_spark_frames; /* the sparks' frames */

@@ -34,19 +34,7 @@ typedef struct {
     short target;
 } TsuraraMain;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int battle_task60_start(void (*fn)(void));
-void battle_ease_start(int to, int n);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan);
-
 extern short D_801590D4; /* the battle task running (D_801621F0) */
-extern unsigned char D_800F5B70[3]; /* the stage's far colour */
 extern unsigned char tsurara_tim[];  /* the texture (a TIM) */
 extern int tsurara_shard_frames;              /* the shard's frames (its flipbook's count) */
 extern BattleSpriteSet tsurara_chip_sprites;  /* a chip */
@@ -267,7 +255,7 @@ void tsurara_begin(int targets, int attacker)
     battle_queue_tim(tsurara_tim, 0, 0, 0);
     battle_each_target(targets, attacker, 4, tsurara_target);
     battle_play_effect_at_actor(0x16E, attacker, 0x40);
-    D_800F5B70[0] = D_800F5B70[1] = 0;
-    D_800F5B70[2] = 0x40;
+    D_800F5B70 = D_800F5B71 = 0;
+    D_800F5B72 = 0x40;
     battle_ease_start(0x1000, 10);
 }

@@ -5,6 +5,7 @@
  * flames thrown up round it, at 59-62 splashes burst on the target, a ring grows at 60, and on 63 the target is hit
  * (its effect 0x95). The colour eases back at 80. GCC 2.6.3, ASPSX 2.21, -G0. */
 
+#define FAR_COLOUR_ARRAY
 #include "magic.h"
 
 /* The sprite sets battle_draw_sprite_set draws (battle_scene.c's), the colour as bytes. */
@@ -35,21 +36,7 @@ typedef struct {
     short target;
 } TriangleMain;
 
-int rand(void);
-int rsin(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int battle_task60_start(void (*fn)(void));
-void battle_ease_start(int to, int n);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan);
-
 extern short D_801590D4; /* the battle task running (D_801621F0) */
-extern unsigned char D_800F5B70[3]; /* the stage's far colour */
 extern unsigned char triangle_tim[];  /* the texture (a TIM) */
 extern BattleSpriteSet triangle_splash_sprites;  /* a splash */
 extern unsigned char *triangle_splash_books[5]; /* its flipbooks */

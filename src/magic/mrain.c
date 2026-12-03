@@ -154,32 +154,13 @@ typedef struct {
 #define LAYOUT ((MrainLayout *)0x1F800000)
 #define DRAW ((BattleDraw *)0x1F800000)
 
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot12(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-void SetTile1(void *p);
 void AddPrim(void *ot, void *p);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-int battle_pan_of(SVECTOR *v);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 BattleHitRequest *battle_new_hit_request(int kind);
 
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
-extern struct {
-    short v;
-} D_800F5B74; /* and how far it fogs */
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 extern unsigned char D_801517F0[]; /* by hit: the actor, 0xFF none */
 
 extern unsigned char mrain_tim[]; /* the texture (a TIM) */
@@ -880,9 +861,9 @@ void mrain_main_task(void)
         }
     }
     if (t->frame < 16) {
-        D_800F5B70.r = 0x54;
-        D_800F5B70.g = 0x1C;
-        D_800F5B70.b = 4;
+        FOG.r = 0x54;
+        FOG.g = 0x1C;
+        FOG.b = 4;
         fade = t->frame * 144;
     } else if (t->frame >= 67)
         fade = 0x900 - (t->frame - 67) * 288;

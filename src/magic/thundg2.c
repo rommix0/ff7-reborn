@@ -37,16 +37,6 @@ typedef struct {
     short scale;
 } Thundg2Rock;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void *battle_draw_sprite_set(Thundg2Sprites *set, unsigned int *ot, int shift, void *p);
-void battle_ease_start(int to, int n);
-void battle_start_sprite(SVECTOR *pos, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-long ReadGeomScreen(void);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern unsigned char D_800FA6D4; /* the attacker */
 extern unsigned char D_801517BC; /* set on an action's later runs */
 extern unsigned char thundg2_tim[]; /* the TIM; once loaded, the packets of every other frame */

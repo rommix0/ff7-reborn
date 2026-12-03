@@ -32,16 +32,6 @@ typedef struct {
     short target;
 } SeedTask;
 
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
 extern unsigned char D_800FA6D4; /* the actor acting */
 
 extern unsigned char seed_tim0[], seed_tim1[], seed_tim2[]; /* the textures */

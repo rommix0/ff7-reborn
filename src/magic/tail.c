@@ -32,7 +32,6 @@ typedef struct {
     short target, attacker;
 } TailTask;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern short D_801590D4; /* the battle task running (D_801621F0) */
 extern unsigned char tail_texture[];    /* the texture */
 extern int tail_sweep_frames;                /* the sweep's flipbook's frames */
@@ -53,22 +52,6 @@ extern unsigned char tail_packets[2][0xC000]; /* the packets of this frame and t
 extern unsigned int *tail_packet;      /* the next free packet */
 extern SVECTOR tail_attacker_bone;            /* the attacker's bone */
 extern short tail_targets;              /* the targets not yet swept */
-
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-void battle_ease_start(int to, int n);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(TailSprites *set, unsigned int *ot, int shift, void *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 
 void tail_begin(int targets, int attacker);
 

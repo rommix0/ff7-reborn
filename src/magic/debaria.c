@@ -148,14 +148,6 @@ extern int *debaria_flip; /* the flipping task's record */
 extern int debaria_crystals; /* the crystals started */
 extern DebariaShard debaria_shards[][64];
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-int battle_pan_of(SVECTOR *v);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-
 int *debaria_make_shards(DebariaJob *job, unsigned char *verts, int *tris);
 int *debaria_draw_shards(DebariaJob *job, unsigned char *verts, int *tris, int frame);
 void debaria_rot_matrix(SVECTOR *r, MATRIX *m, VECTOR *s);

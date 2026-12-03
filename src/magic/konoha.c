@@ -16,15 +16,6 @@ typedef struct {
 } KonohaTask;
 #define TASK(i) ((KonohaTask *)&D_80162978[i])
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-
 extern unsigned char konoha_tim[]; /* the TIM */
 extern short konoha_brightness; /* the leaves' brightness, 0-8 */
 extern VECTOR konoha_leaf_scale; /* a leaf's scale */

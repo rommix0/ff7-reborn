@@ -36,18 +36,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-int rand(void);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-
 extern unsigned char D_800FAFDC; /* set while the effect runs */
 
 /* A target thrown up: spun about x and z, its height y rising by vy (vy falling by accel); top its highest bone's

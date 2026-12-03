@@ -36,22 +36,7 @@ extern short D_80162084;                 /* the projection's distance */
 extern unsigned char D_800F8380;         /* 8: the stage isn't drawn */
 extern unsigned char D_800FA6D4;
 
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void OuterProduct0(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
 void *battle_draw_shards(BattleShards *s, unsigned int *ot, int shift, void *packet);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
 
 /* The camera script's task. */

@@ -104,22 +104,6 @@ typedef struct {
     short set;    /* the scythe's set of shards */
 } DethperTask;
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-int battle_pan_of(SVECTOR *v);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-
 extern volatile int D_800F8368; /* which frame's buffers */
 extern BattleVec D_80158D00; /* the camera's eye */
 

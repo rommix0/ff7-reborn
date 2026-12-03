@@ -16,19 +16,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char wpke_weapon0[], wpke_weapon1[], wpke_weapon2[], wpke_weapon3[], wpke_weapon4[], wpke_weapon5[],
     wpke_weapon6[], wpke_weapon7[], wpke_weapon8[], wpke_weapon9[], wpke_weapon10[], wpke_weapon11[], wpke_weapon12[]; /* the weapons */
 extern VECTOR wpke_ahead; /* ahead: 0, 0, -1 */

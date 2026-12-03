@@ -121,33 +121,16 @@ extern DeathEdge death_edges[]; /* the edges between two steps */
 extern SVECTOR death_curve_points[9]; /* a curve's points */
 
 /* The scene's far colour and how far it fades (the game reloads them after storing: one struct). */
-extern struct {
+typedef struct {
     unsigned char r, g, b, pad;
     short fade;
-} D_800F5B70;
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 extern short D_801517B4; /* the targets that can die, a bit each */
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
 void func_80044A68(void *p, int dfe, int dtd, int tpage, RECT *tw); /* SetDrawMode */
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-int battle_pan_of(SVECTOR *v);
 BattleHitRequest *battle_new_hit_request(int kind);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
 
 void death_axis_matrix(int angle, MATRIX *m, VECTOR *axis);
 void death_begin(int targets, int attacker);
@@ -898,7 +881,7 @@ void death_scythe_task(void)
         death_next_mote = n;
     }
     if (t->frame < 10) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = FOG.g = FOG.b = 0;
         fade = t->frame * 204;
     } else if (t->frame >= 95) {
         fade = 0x800 - (t->frame - 95) * 256;
@@ -910,7 +893,7 @@ void death_scythe_task(void)
         fade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = fade;
+    FOG.fade = fade;
     t->frame++;
 }
 

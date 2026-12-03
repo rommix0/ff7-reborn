@@ -49,36 +49,15 @@ typedef struct {
 #define POS(a) (&D_801518E4[a].node.pos)
 #define ROT(a) (&D_801518E4[a].node.rot)
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's far colour */
-extern short D_800F5B74; /* battle_scene.c's eased value */
 extern unsigned char D_800F8380;
 extern unsigned char D_800FAFDC;
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 extern unsigned char D_800FA6E0[10][64]; /* by actor: what battle_trail follows */
 extern void *D_80163C74;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
 long RotTransPers4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                    long *p, long *flag);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(int x, int y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(Bushin2Sprites *set, unsigned int *ot, int shift, void *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes shorts unmasked */
-void battle_trail(int bone, int length, unsigned int rgb, int fade, int frames);
 BattleHitRequest *battle_new_hit_request(int kind);
-int battle_pan_of(SVECTOR *v);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
 
 extern unsigned char bushin2_tim[]; /* the TIM, then the second packet buffer */
 extern unsigned char bushin2_handed_back[]; /* what the entry hands BATTLE.X */
@@ -931,7 +910,7 @@ void bushin2_director_task(void)
         bushin2_blow++;
     }
     if (t->frame == 0x109) {
-        D_800F5B74 = 0;
+        D_800F5B74.v = 0;
         D_800F8380 &= ~7;
     }
     if (++t->frame == 0x118) {

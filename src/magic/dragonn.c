@@ -18,11 +18,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-unsigned int *battle_draw_sprite_set(void *set, unsigned int *ot, int shift, unsigned int *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char dragonn_tim[]; /* the texture (a TIM) */
 extern unsigned char dragonn_ring_model[]; /* the ring */
 extern unsigned char dragonn_glow_sprites[]; /* the glow's sprite set */

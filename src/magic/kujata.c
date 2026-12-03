@@ -24,32 +24,16 @@ typedef struct {
     unsigned int code[2];
 } DR_AREA;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
 extern void *D_8016209C; /* the stage's section 1 */
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern short D_80162084; /* the projection's distance */
 
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-void ReadGeomOffset(long *ofx, long *ofy);
-void SetGeomOffset(int x, int y);
 void AddPrim(void *ot, void *p);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
 void func_80044AC0(DR_ENV *p, DRAWENV *env);  /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);      /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
 
 /* The camera script's task. */
 typedef struct {
@@ -177,7 +161,6 @@ typedef struct {
 
 /* The renderer's GTE steps, one asm statement per register move as the game's code has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -362,7 +345,6 @@ void kujata_pillar_flash_task(void);
 void kujata_water_swell(int y);
 void kujata_water_grid(void);
 void kujata_shake_task(void);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
 
 /* A ring, a wave or the flash: a place and a turn. */
 typedef struct {
@@ -401,8 +383,6 @@ typedef struct {
     MATRIX turn;
 } KujataTurnPad2;
 
-void OuterProduct0(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-
 extern int kujata_summon_faces; /* the faces' offset in the summon's model */
 extern unsigned char kujata_summon_model[]; /* the summon's model */
 extern KujataNormalPad *kujata_normal_pad;
@@ -440,8 +420,6 @@ typedef struct {
     SVECTOR n;
     VECTOR v;
 } KujataAimPad;
-
-void RotMatrixY(long r, MATRIX *m);
 
 extern unsigned char *kujata_drop_frames[16]; /* a drop's frames */
 extern KujataDropPad *kujata_drop_pad;
@@ -491,15 +469,8 @@ typedef struct {
 } KujataPointPad;
 
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_ease_start(int to, int n);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_wait_flag(void);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 
 extern unsigned char D_800F8380; /* 8: the stage isn't drawn */
-extern short D_800F5B74; /* the stage's fog */
 extern short D_80153BBE[];
 extern short kujata_script0[], kujata_script1[]; /* the two camera scripts */
 extern KujataGrid *kujata_water;
@@ -927,7 +898,6 @@ POLY_FT3 *kujata_draw_morph(BattleDraw *d, unsigned int *ot, int depth, POLY_FT3
 INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_draw_morph);
 #endif
 
-
 #ifdef NON_MATCHING
 /* Registers: the same code, but the game spills and allocates its values differently (two more instructions here). */
 /* Draws d's model under m, each triangle turned about its middle by w and moved by its offset (offs, scaled): the
@@ -1030,7 +1000,6 @@ POLY_FT3 *kujata_draw_flung(BattleDraw *d, unsigned int *ot, int depth, POLY_FT3
 INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_draw_flung);
 #endif
 
-
 #ifdef NON_MATCHING
 /* Registers: the same code, but the game keeps scale in s6 (later the triangle pointer), this C spills it (frame 0x98 vs 0xA0). */
 /* Draws d's model (flat textured triangles) under m, each triangle turned about its middle by w and moved by its
@@ -1120,7 +1089,6 @@ POLY_FT3 *kujata_draw_shards(BattleDraw *d, unsigned int *ot, int depth, POLY_FT
 INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_draw_shards);
 #endif
 
-
 /* Draws a sprite at the middle of each triangle of d's model, moved by its offset (offs, two a triangle) and scaled,
  * under m: the model breaking up into sparks. */
 POLY_FT4 *kujata_draw_tri_sprites(BattleDraw *d, unsigned int *ot, int depth, POLY_FT4 *p, SVECTOR *offs, short scale, MATRIX *m,
@@ -1165,7 +1133,6 @@ POLY_FT4 *kujata_draw_tri_sprites(BattleDraw *d, unsigned int *ot, int depth, PO
     }
     return p;
 }
-
 
 #ifdef NON_MATCHING
 /* Registers: the game keeps p in a3 and the vertex pointers in s1, s0, a2; the quads' 0x2C000000 is not hoisted there, and the quads' colour store is scheduled later (alex_draw_part's code, closer here). */
@@ -1394,7 +1361,6 @@ unsigned int *kujata_draw_part(BattleDraw *d, unsigned int *ot, int depth, unsig
 INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_draw_part);
 #endif
 
-
 /* Draws the stage again, under m and turned, into the rectangle r of the frame not shown, over a dark disc. */
 void kujata_draw_reflection(MATRIX *m, RECT *r)
 {
@@ -1466,9 +1432,9 @@ void kujata_fog_task(void)
     }
     SetFarColor(t->to.r, t->to.g, t->to.b);
     DpqColor(&t->from, t->t, &c);
-    D_800F5B70.r = c.r;
-    D_800F5B70.g = c.g;
-    D_800F5B70.b = c.b;
+    D_800F5B70 = c.r;
+    D_800F5B71 = c.g;
+    D_800F5B72 = c.b;
 }
 
 void kujata_fog_fade(CVECTOR *to, int frames)
@@ -1476,9 +1442,9 @@ void kujata_fog_fade(CVECTOR *to, int frames)
     KujataFade *t = (KujataFade *)&D_80162978[battle_task_start(kujata_fog_task)];
     int dt = 0x1000 / frames;
 
-    t->from.r = D_800F5B70.r;
-    t->from.g = D_800F5B70.g;
-    t->from.b = D_800F5B70.b;
+    t->from.r = D_800F5B70;
+    t->from.g = D_800F5B71;
+    t->from.b = D_800F5B72;
     t->to = *to;
     t->t = 0;
     t->dt = dt;
@@ -1821,7 +1787,6 @@ void kujata_puffs_task(void)
     }
     t->frame++;
 }
-
 
 /* The summon's face normals, 2000 long, into the textures' old room; then it ends. */
 #ifdef NON_MATCHING
@@ -2171,7 +2136,6 @@ void kujata_drop_add(SVECTOR *pos)
 INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_drop_add);
 #endif
 
-
 /* Draws the live drops, each playing its 16 frames rising; ends when none is left. */
 #ifdef NON_MATCHING
 /* Scheduling: the game loads 0x2E808080 first thing, this C after the drop pointer (statement orders tried). */
@@ -2367,7 +2331,6 @@ void kujata_pillar_flash_task(void)
 INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_pillar_flash_task);
 #endif
 
-
 /* For 20 frames, a flash a frame round the pillar, tilted out. */
 void kujata_pillar_flashes_task(void)
 {
@@ -2547,8 +2510,8 @@ void kujata_water_task(void)
                 return;
             }
         }
-        SetFarColor(D_800F5B70.r, D_800F5B70.g, D_800F5B70.b);
-        DpqColor(&kujata_water_color, D_800F5B74, &col.c);
+        SetFarColor(D_800F5B70, D_800F5B71, D_800F5B72);
+        DpqColor(&kujata_water_color, D_800F5B74.v, &col.c);
         col.rgbc = (col.rgbc & 0xFFFFFF) | 0x2C000000;
         SetRotMatrix(&kujata_camera_m);
         SetTransMatrix(&kujata_camera_m);
@@ -2689,8 +2652,8 @@ void kujata_timeline_task(void)
     f = t->frame;
     if (f < 5) {
         if (!f) {
-            D_800F5B70.g = D_800F5B70.r = 0x40;
-            D_800F5B70.b = 0;
+            D_800F5B71 = D_800F5B70 = 0x40;
+            D_800F5B72 = 0;
             battle_ease_start(0xA00, 5);
             battle_task_start(kujata_fade_task);
         }

@@ -33,12 +33,6 @@ extern ThreatSprites threat_trail;            /* the trail */
 extern unsigned char threat_packets[2][0x10000]; /* the packets of this frame and the last */
 extern void *threat_packet;                    /* the next free packet */
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(ThreatSprites *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_effect_at_bone(int actor, int effect);
-int battle_pan_of(SVECTOR *v);
-
 void threat_begin(int targets, int attacker);
 
 void threat_start(int targets, int attacker)

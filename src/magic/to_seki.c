@@ -29,16 +29,8 @@ typedef struct {
     short target, attacker;
 } ToSekiTarget;
 
-MATRIX *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int rsin(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-
 /* Single GTE moves and commands for the renderers' C; the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mtc2(reg, v) gte_write(reg, (v))
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))

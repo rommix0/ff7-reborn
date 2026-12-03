@@ -26,28 +26,6 @@ typedef struct {
     short book; /* a spark's flipbook, 0 then 1 */
 } ScopeTask;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-
-int rand(void);
-int rsin(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-
 extern unsigned char scope_texture[];       /* the texture */
 extern unsigned char scope_beam_wide[], scope_beam_narrow[]; /* the beams: wide, narrow */
 extern int scope_spark_book0[], scope_spark_book1[];   /* the sparks' two flipbooks: the frame count at +4 */
@@ -296,7 +274,7 @@ void scope_start(int targets, int attacker)
     d.vy = t->to.vy - t->pos.vy;
     d.vz = t->to.vz - t->pos.vz;
     battle_look_matrix(&d, &scope_look);
-    D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     battle_ease_start(0x400, 10);
     VIEW(battle_play_effect_at_actor, void (*)(int, int, int))(0x62, attacker, 0x40);
 }

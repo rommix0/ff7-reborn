@@ -18,7 +18,6 @@
  * the NATIVE forms run them on the PC's GTE. */
 #undef gte_ldv0
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv0(v) (gte_write(0, ((unsigned int *)(v))[0]), gte_write(1, ((unsigned int *)(v))[1]))
 #define gte_ldv3(a, b, c)                                                                                              \
     (gte_ldv0(a), gte_write(2, ((unsigned int *)(b))[0]), gte_write(3, ((unsigned int *)(b))[1]),                      \
@@ -262,32 +261,11 @@ typedef struct {
 
 void tifa_load(void);
 void tifa_begin(int targets, int attacker, int limit);
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void VectorNormalSS(SVECTOR *v0, SVECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
 long RotAverage3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(long x, long y);
 void func_80044AC0(DR_ENV *p, DRAWENV *env); /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r); /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_start_sprite(SVECTOR *pos, short x, short y);
 void battle_start_bone_sprites(int actor);
-int battle_pan_of(SVECTOR *v);
 
 void tifa_axis_matrix(int angle, MATRIX *m, VECTOR *axis);
 void tifa_ribbon_step1(TifaScratch *s, int n, int last);
@@ -298,11 +276,6 @@ void tifa_fist_ribbons_task(void);
 
 extern unsigned int *D_8016209C; /* BATTLE.X's: the model drawn into the picture */
 /* BATTLE.X's fade (D_800F5B70): the stage's far colour and how far. */
-typedef struct {
-    unsigned char r, g, b, pad;
-    short fade;
-} TifaFade;
-extern TifaFade D_800F5B70;
 extern unsigned char tifa_burst_model[], tifa_ring_model[]; /* the burst's and the ring's models */
 extern unsigned char tifa_sections[]; /* what the entry hands BATTLE.X */
 extern BattleSpriteSet tifa_puff_sprites, tifa_puff2_sprites, tifa_puff3_sprites; /* the puffs' flipbooks */
@@ -421,11 +394,7 @@ typedef struct {
 } BattleWeapon;
 extern BattleWeapon D_800FA6D8[10];
 
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-void battle_wait_flag(void);
 
 void tifa_flip_task(void);
 int tifa_turn_between(VECTOR *a, VECTOR *b, VECTOR *axis);
@@ -974,7 +943,7 @@ void tifa_draw_picture(RECT *pic, RECT *area)
     MORPH->flags = 1;
     MORPH->packet = tifa_packet;
     MORPH->ot = &D_801517C0->tail[5];
-    SetFarColor(D_800F5B70.r, D_800F5B70.g, D_800F5B70.b);
+    SetFarColor(D_800F5B70, D_800F5B71, D_800F5B72);
     tifa_packet = tifa_draw_model(MORPH, 0x100);
     SetGeomOffset(ox, oy);
     AddPrim(&D_801517C0->tail[5], tifa_draw_mode1);
@@ -1767,7 +1736,6 @@ void tifa_leg_ribbons_task(void)
     }
     t->frame++;
 }
-
 
 /* Two registers: the game copies rand() to v1 before % 4096, and keeps the x18 value in a0 so its store lands after the trail address. */
 #ifdef NON_MATCHING
@@ -3440,7 +3408,7 @@ void tifa_final_heaven_task(void)
             tifa_next_trail = 0;
     }
     if (t->frame < 16) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
         fade = t->frame << 7;
     } else if (t->frame < 117)
         fade = 0x800;
@@ -3452,7 +3420,7 @@ void tifa_final_heaven_task(void)
         t->state = -1;
         D_800FAFDC = 0;
     }
-    D_800F5B70.fade = fade;
+    D_800F5B74.v = fade;
     t->frame++;
 }
 #else

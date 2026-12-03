@@ -37,12 +37,6 @@ typedef struct {
 } AlmightyScratch;
 #define SCRATCH ((AlmightyScratch *)0x1F800000)
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_pan_of(SVECTOR *v);
-int battle_count_targets(int mask);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-
 extern BattleSprite almighty_sprite;
 extern unsigned char almighty_spark_u[]; /* the spark's frames' u */
 extern SVECTOR almighty_turn;         /* the next spark's turn */

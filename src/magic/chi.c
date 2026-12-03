@@ -11,19 +11,9 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's far colour */
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_trail(int bone, int length, unsigned int rgb, int fade, int frames);
 BattleHitRequest *battle_new_hit_request(int kind);
-int battle_pan_of(SVECTOR *v);
-void battle_ease_start(int to, int n);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 
 typedef struct {
     short state, frame;

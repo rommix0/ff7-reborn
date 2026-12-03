@@ -20,9 +20,6 @@ extern int refrec_fade_hold; /* how far the shells' fade is held back (0) */
 extern unsigned char refrec_packets[2][0x10000]; /* the packets of this frame and the last */
 extern void *refrec_packet; /* the next free packet */
 
-int rsin(int a);
-int rcos(int a);
-
 void refrec_begin(int targets, int arg);
 
 void refrec_start(int targets, int arg)

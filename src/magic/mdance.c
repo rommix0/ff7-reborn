@@ -45,13 +45,7 @@ typedef struct {
 } MdanceHitRequest;
 
 typedef struct BattleSprite BattleSprite;
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_count_targets(int mask);
-int battle_pan_of(SVECTOR *v);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 MdanceHitRequest *battle_new_hit_request(int kind);
-int rand(void);
 
 extern unsigned char mdance_sections[]; /* the models' sections, handed back to BATTLE.X */
 extern unsigned char mdance_sparkle_u[]; /* the flipbook's u per frame */
@@ -124,7 +118,6 @@ void mdance_spawner_task(void)
         t->state = -1;
     }
 }
-
 
 void mdance_spawner(int target, int arg)
 {

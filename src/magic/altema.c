@@ -60,15 +60,7 @@ typedef struct {
 #define LINES ((AltemaLines *)0x1F800000)
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char D_800F8380; /* 7: the scene fades */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72;
-extern struct {
-    short v;
-} D_800F5B74; /* the scene's fade */
 
 extern unsigned char altema_tim[]; /* the texture (a TIM) */
 extern unsigned char altema_ring_model[]; /* the ring */

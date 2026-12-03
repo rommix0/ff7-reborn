@@ -83,14 +83,6 @@ typedef struct {
     short angle, spin;
 } IyashiTarget;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, void *p);
-int battle_pan_of(SVECTOR *v);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
 void AddPrim(void *ot, void *p);

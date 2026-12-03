@@ -18,17 +18,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-
 /* The scratchpad's matrix. */
 #define SCRATCH_MATRIX ((MATRIX *)0x1F800000)
 

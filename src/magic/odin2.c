@@ -159,43 +159,17 @@ typedef struct {
     unsigned char grey, pad13;
 } Odin2FT4;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(Odin2Sprites *set, unsigned int *ot, int shift, void *p);
-void battle_ease_start(int to, int n);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int battle_count_targets(int mask);
-void battle_actor_ready(unsigned char actor);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
 BattleHitRequest *battle_new_hit_request(int kind);
 void battle_queue_store_image(RECT *rect, void *p);
-void battle_queue_load_image(RECT *rect, void *p);
 void func_80044244(unsigned int *ot, int n);      /* ClearOTagR */
 void func_80044978(DR_AREA *p, RECT *r);          /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs);     /* SetDrawOffset */
 void func_80044AC0(DR_ENV *p, DRAWENV *env);      /* SetDrawEnv */
 void SetDrawMove(DR_MOVE *p); /* this libgpu's: the header and the command only */
-void ReadGeomOffset(long *ofx, long *ofy);
-void SetGeomOffset(long x, long y);
 void AddPrim(void *ot, void *p);
-void AddPrims(void *ot, void *head, void *tail);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-int rand(void);
-int rsin(int a);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
-extern short D_800F5B74; /* and how far it fades */
 extern unsigned char D_800F8380; /* 0xF: the stage isn't drawn */
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern short D_801517B4; /* the actors still standing, a bit each */
@@ -264,7 +238,6 @@ extern short odin2_corners[2][4][2]; /* and their corners */
 
 /* The renderers' GTE steps, as alex.c has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -1682,7 +1655,7 @@ void odin2_flash_task(void)
         D_800F5B70 = 0x80;
         D_800F5B71 = 0x80;
         D_800F5B72 = 0x80;
-        D_800F5B74 = 0x1000;
+        D_800F5B74.v = 0x1000;
         SetDrawMove(&odin2_strip_move);
         odin2_strip_move.dx = 0x140;
         odin2_strip_move.dy = 0x1F8;
@@ -1693,7 +1666,7 @@ void odin2_flash_task(void)
         AddPrim(&D_801517C0->tail[5], &odin2_strip_move);
     } else if (t->frame == 6) {
         D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
-        D_800F5B74 = 0x800;
+        D_800F5B74.v = 0x800;
         SetDrawMove(&odin2_strip_move);
         odin2_strip_move.dx = 0x140;
         odin2_strip_move.dy = 0x1F8;
@@ -1792,7 +1765,7 @@ void odin2_timeline_task(void)
             D_800F5B70 = 0;
             D_800F5B71 = 0;
             D_800F5B72 = 0;
-            D_800F5B74 = 0x800;
+            D_800F5B74.v = 0x800;
             s = (Odin2Task *)&tasks[battle_task_start(odin2_cutter_task)];
             s->state = 0;
             odin2_toggle_targets();
@@ -1802,7 +1775,7 @@ void odin2_timeline_task(void)
     } else if ((f -= 15) < 0) {
     } else if (f < odin2_cut_frames) {
         if (f == odin2_cut_frames - 1)
-            D_800F5B74 = 0;
+            D_800F5B74.v = 0;
     } else if ((f -= odin2_cut_frames) < 15) {
         if (!f)
             battle_sound(0x22, 0x40, 0x24A, 0x24B, 0x24C);

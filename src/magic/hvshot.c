@@ -39,16 +39,6 @@ typedef struct {
     SVECTOR rot, spin;
 } HvshotTumble;
 
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-int battle_pan_of(SVECTOR *v);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-
 extern unsigned char hvshot_sections[]; /* the models' sections, handed back to BATTLE.X */
 extern unsigned char hvshot_texture[]; /* the texture */
 extern MATRIX hvshot_flash_matrix; /* the flash's */

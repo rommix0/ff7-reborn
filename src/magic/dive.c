@@ -32,17 +32,7 @@ typedef struct {
     short state, frame;
 } DiveFlip;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 
 extern unsigned char dive_tim[]; /* the texture (a TIM) */

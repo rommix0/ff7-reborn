@@ -41,18 +41,6 @@ typedef struct {
     short size, rz;
 } SguardTask;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void battle_ease_start(int to, int n);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
-
 extern unsigned char s_guard_tim[]; /* the texture (a TIM) */
 extern BattleSections s_guard_model; /* the model file */
 extern BattleSpriteSet s_guard_spark_set; /* a spark */

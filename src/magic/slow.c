@@ -13,16 +13,6 @@ typedef struct {
     short vx, vy, vz;
 } SlowTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-
 extern unsigned char slow_texture[]; /* the texture */
 extern int slow_model[]; /* the model as drawn, morphed in place */
 extern SVECTOR slow_model_verts[]; /* its vertices */

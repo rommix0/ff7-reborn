@@ -21,16 +21,6 @@ typedef struct {
     unsigned int tpage_clut;
 } BattleSprite;
 
-int rsin(int a);
-int rcos(int a);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-
 /* Every task of the file: a target's (target, attacker), the ball (pos, its speed v), its trail, the glow, a ring (v
  * its turn) and the sphere (pos, pulled toward the camera by dist, the target's size). */
 typedef struct {

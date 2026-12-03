@@ -30,15 +30,6 @@ typedef struct {
     short actor;
 } DejonTask;
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-void battle_actor_ready(unsigned char actor);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int rsin(int a);
-
 extern short D_801517B4; /* the actors still standing, a bit each */
 
 extern unsigned char dejon_tim[]; /* the texture (a TIM) */

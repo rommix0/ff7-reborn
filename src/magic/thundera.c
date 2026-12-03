@@ -48,12 +48,6 @@ extern MATRIX thundera_spark_matrix;                    /* a spark's */
 extern unsigned char thundera_packets[2][0x10000]; /* the packets of this frame and the last */
 extern void *thundera_packet;                     /* the next free packet */
 
-int rand(void);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(ThunderaSprites *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-
 void thundera_begin(int targets, int attacker);
 
 void thundera_start(int targets, int attacker)

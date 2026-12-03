@@ -105,29 +105,12 @@ typedef struct {
 } IfleetHandPad;
 #define SCRATCH ((MATRIX *)0x1F800000)
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
 BattleHitRequest *battle_new_hit_request(int kind);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-void battle_ease_start(int to, int n);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
 MATRIX *ScaleMatrixL(MATRIX *m, VECTOR *v);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
 void SetTile(TILE *p);
 void SetDrawMove(DR_MOVE *p); /* this libgpu's: the header and the command only */
 void AddPrim(void *ot, void *p);
-int rsin(int a);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's fade colour */
 extern unsigned char D_800F8380;                         /* 8: the stage isn't drawn */
 extern short D_80162084;                                 /* the projection's distance */
 extern BattleVec D_80158D00, D_801031E8;                 /* the camera's eye and the point it looks at */
@@ -207,7 +190,6 @@ BattleSections *ifleet_start(int targets, int attacker)
     return &ifleet_model;
 }
 
-
 /* The script's next word: below zero, one of the variables. */
 int ifleet_script_word(short **pc)
 {
@@ -217,7 +199,6 @@ int ifleet_script_word(short **pc)
         v = ifleet_script_vars[-v];
     return v;
 }
-
 
 #ifdef NON_MATCHING
 /* Two registers: the game folds from x in a0 where the other way starts, this C from its copy x0 (as antlion_ease). */
@@ -453,7 +434,6 @@ place:
     }
 }
 
-
 void ifleet_camera_start(short *pc, MATRIX *space, int actor)
 {
     IfleetCamera *t = (IfleetCamera *)&D_80162978[battle_task_start(ifleet_camera_task)];
@@ -462,7 +442,6 @@ void ifleet_camera_start(short *pc, MATRIX *space, int actor)
     t->space = space;
     t->actor = actor;
 }
-
 
 /* A matrix at pos under the camera, scaled, pushed push units away from the eye; set as the GTE's. */
 MATRIX *ifleet_sprite_matrix(SVECTOR *pos, short scale, int push)
@@ -484,7 +463,6 @@ MATRIX *ifleet_sprite_matrix(SVECTOR *pos, short scale, int push)
     SetTransMatrix(&ifleet_sprite_m);
     return &ifleet_sprite_m;
 }
-
 
 void ifleet_drop_task(void)
 {
@@ -518,7 +496,6 @@ void ifleet_drop_task(void)
     }
     t->state = -1;
 }
-
 
 #ifdef NON_MATCHING
 /* The game's frame has no 8-byte slot and keeps the frame in v1; this C spills a slot in the morph loops. */
@@ -605,7 +582,6 @@ void ifleet_wave_task(void)
         t->frame++;
 }
 
-
 /* The ring, twice at two sizes, turning: sinks over 30 frames, then widens and fades over 50. */
 void ifleet_ring_task(void)
 {
@@ -657,7 +633,6 @@ void ifleet_ring_task(void)
         t->frame++;
 }
 
-
 /* A puff: grows from 0x300 to its size over 10 frames, fading in over the last 5. */
 void ifleet_puff_task(void)
 {
@@ -686,7 +661,6 @@ void ifleet_puff_task(void)
     if (!D_80062D98)
         t->frame++;
 }
-
 
 /* The column: 20 frames rising and growing, a puff every other frame at its foot, 15 spray drops a frame off it. */
 void ifleet_column_task(void)
@@ -743,7 +717,6 @@ void ifleet_column_task(void)
     t->frame++;
 }
 
-
 /* A splash: 9 frames of its flipbook, stood up at pos. */
 void ifleet_splash_task(void)
 {
@@ -765,7 +738,6 @@ void ifleet_splash_task(void)
         t->state = -1;
 }
 
-
 /* 3 splashes a frame for 6 frames, about the scene. */
 void ifleet_splashes_task(void)
 {
@@ -785,7 +757,6 @@ void ifleet_splashes_task(void)
     if (++t->frame >= 6)
         t->state = -1;
 }
-
 
 #ifdef NON_MATCHING
 /* Register allocation: the game keeps 0x10C, 0x41 and the strips' offset in s3, s2, s5; this C in others (3 instructions short). */
@@ -969,7 +940,6 @@ void ifleet_summon_task(void)
     t->frame++;
 }
 
-
 /* The sweeping water, flickering for 15 frames as it goes back and down, then forward 3; it turns and lengthens. */
 void ifleet_sweep_task(void)
 {
@@ -1008,7 +978,6 @@ void ifleet_sweep_task(void)
     ifleet_sweep_turn.vz += 16 + t->frame * 48 / 18;
     ifleet_sweep_scale.vz = t->frame * 1792 / 15 + 0x100;
 }
-
 
 #ifdef NON_MATCHING
 /* The game stores the shade in both branches; GCC here merges the two stores (cross-jumping) and reorders the blocks. */
@@ -1069,7 +1038,6 @@ void ifleet_droplet_task(void)
     t->vel.vy = t->vel.vy * 15 >> 4;
     t->vel.vz = (t->vel.vz * 15 >> 4) + 5;
 }
-
 
 /* The timeline. */
 void ifleet_timeline_task(void)
@@ -1166,7 +1134,6 @@ void ifleet_timeline_task(void)
     }
     t->frame++;
 }
-
 
 void ifleet_begin(int targets, int attacker)
 {

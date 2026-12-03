@@ -143,22 +143,8 @@ extern int garyu_flags; /* 0x40 hits done, 0x80 all done, 0x20000000 the last ca
 extern GaryuSegment garyu_segments[16]; /* the dragon's rings, head first */
 extern POLY_FT4 garyu_quads[15][16][2]; /* between two rings, 16 quads, two sets */
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void *battle_draw_sprite_set(GaryuSprites *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int battle_pan_of(SVECTOR *v);
 
 void garyu_body_init(void);
 void garyu_body_draw(int angle, int shade);

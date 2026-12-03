@@ -32,15 +32,6 @@ typedef struct {
     short state, frame;
 } KinzanFlip;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes shorts unmasked */
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int rsin(int a);
-int rcos(int a);
-
 extern void *D_80163C74; /* BATTLE.X's packet pointer for the flash */
 
 extern unsigned char kinzan_texture[];          /* the texture */

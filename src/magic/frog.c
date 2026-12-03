@@ -36,26 +36,10 @@ typedef struct {
     short which;
 } FrogTask;
 
-int rsin(int a);
-int rand(void);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-void RotMatrixYXZ(SVECTOR *r, MATRIX *m);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
 BattleHitRequest *battle_new_hit_request(int kind);
 
 /* Single GTE moves and commands for the renderers' C; the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mtc2(reg, v) gte_write(reg, (v))
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))
@@ -87,7 +71,6 @@ unsigned int gte_read_ctrl(int reg);
 #define gte_dpct() __asm__ volatile("nop\nnop\n.word 0x4AF8002A")
 #endif
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
 extern short D_800F836C;  /* actors with a hit flag bit, a bit each */
 extern short D_801517B4;
 

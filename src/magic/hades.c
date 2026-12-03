@@ -21,7 +21,6 @@
  * the NATIVE forms run them on the PC's GTE. */
 #undef gte_ldv0
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv0(v) (gte_write(0, ((unsigned int *)(v))[0]), gte_write(1, ((unsigned int *)(v))[1]))
 #define gte_ldv3(a, b, c)                                                                                              \
     (gte_ldv0(a), gte_write(2, ((unsigned int *)(b))[0]), gte_write(3, ((unsigned int *)(b))[1]),                      \
@@ -441,12 +440,10 @@ typedef struct {
     short x10, pad12;
 } HadesHitRequest;
 
-extern struct {
+typedef struct {
     unsigned char r, g, b, pad;
-} D_800F5B70, hades_fog_color; /* the stage's fog colour, and the one this effect gives it */
-extern struct {
-    short v;
-} D_800F5B74; /* and how far it fogs */
+} HadesFog;
+extern HadesFog hades_fog_color; /* the fog colour this effect gives the stage, copied whole */
 extern short D_800D3544, D_800D3546; /* the renderer's two counters */
 extern SVECTOR D_80158D00, D_801031E8; /* the battle camera's eye and target */
 extern short D_80162084; /* the projection's distance */
@@ -511,28 +508,7 @@ extern unsigned short hades_ember_palettes[16][16]; /* the embers' palette, turn
 extern short hades_script_vars[]; /* the camera script's variables */
 
 int abs(int x);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-int SquareRoot12(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v0, long *sxy, long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_load_image(RECT *rect, void *p);
 BattleHitRequest *battle_new_hit_request(int kind);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 
 void hades_axis_matrix(int angle, MATRIX *m, VECTOR *axis);
 int hades_ease(int x, int k);
@@ -1808,7 +1784,7 @@ void hades_fog_in_task(void)
         return;
     t = (HadesClock *)&D_80162978[D_8015169C];
     if (!t->frame)
-        D_800F5B70 = hades_fog_color;
+        *(HadesFog *)&D_800F5B70 = hades_fog_color;
     D_800D3546 = D_800F5B74.v = t->frame * 384;
     if (t->frame >= 7)
         t->state = -1;
@@ -1827,7 +1803,7 @@ void hades_fog_out_task(void)
     t = (HadesClock *)&D_80162978[D_8015169C];
     D_800F5B74.v = 0xC00 - t->frame * 384;
     if (t->frame >= 7) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
         t->state = -1;
     }
     t->frame++;
@@ -2372,7 +2348,6 @@ void hades_pillars_task(void)
 #else
 INCLUDE_ASM("asm/magic/hades/nonmatchings/hades", hades_pillars_task);
 #endif
-
 
 /* A flame of the second burst: as hades_flame_task, placed off the glow's matrix, only fading in. */
 void hades_burst_flame_task(void)

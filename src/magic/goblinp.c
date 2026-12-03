@@ -60,16 +60,6 @@ typedef struct {
 } GoblinpScratch;
 #define SCRATCH ((GoblinpScratch *)0x1F800000)
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-int rand(void);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-
 extern unsigned char goblinp_texture[]; /* the texture */
 extern BattleSpriteSet goblinp_flash; /* a flash */
 extern BattleSpriteSet goblinp_spark; /* the spark */

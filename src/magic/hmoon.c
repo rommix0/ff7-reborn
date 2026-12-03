@@ -32,21 +32,8 @@ typedef struct {
 } HmoonWork;
 #define WORK ((HmoonWork *)0x1F800000)
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 
 extern BattleVec D_80158D00; /* the camera's eye */
 /* BATTLE.X's screen fade: its colour and how far it fades. */
@@ -54,7 +41,7 @@ typedef struct {
     unsigned char r, g, b, pad;
     short fade;
 } BattleFade;
-extern BattleFade D_800F5B70;
+#define FOG (*(BattleFade *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 extern unsigned char hmoon_tim[]; /* the texture (a TIM) */
 extern unsigned char hmoon_sections[]; /* the models' sections, handed back to BATTLE.X */
@@ -348,8 +335,8 @@ void hmoon_clock_task(void)
         }
     }
     if (t->frame < 8) {
-        D_800F5B70.r = 0x40;
-        D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = 0x40;
+        FOG.g = FOG.b = 0;
         fade = t->frame << 8;
     } else if (t->frame >= 62)
         fade = 0x800 - ((t->frame - 62) << 8);
@@ -364,11 +351,11 @@ void hmoon_clock_task(void)
     }
     if (t->frame >= 70) {
         fade = 0;
-        D_800F5B70.r = 0;
+        FOG.r = 0;
         t->state = -1;
         battle_sound(0x28, battle_pan_of(&t->pos), 0);
     }
-    D_800F5B70.fade = fade;
+    FOG.fade = fade;
     t->frame++;
 }
 

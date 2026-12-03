@@ -28,44 +28,16 @@ typedef struct {
     unsigned int code[2];
 } DR_AREA;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's far colour */
-extern short D_800F5B74;
 extern unsigned char D_800FAFDC;
 extern unsigned char D_800F8380; /* 8: the stage isn't drawn */
 extern void *D_8016209C; /* the stage's section 1 */
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-long ReadGeomScreen(void);
-void ReadGeomOffset(long *ofx, long *ofy);
-void SetGeomOffset(int x, int y);
 void AddPrim(void *ot, void *p);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
 void func_80044AC0(DR_ENV *p, DRAWENV *env);  /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);      /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 BattleHitRequest *battle_new_hit_request(int kind);
-int battle_pan_of(SVECTOR *v);
-void battle_ease_start(int to, int n);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-void battle_square_matrix(MATRIX *m);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_start_sprite(SVECTOR *pos, short x, short y);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-int battle_count_targets(int mask);
 
 /* A task of the file: a flash, a spark, a flame, a line (from pos to v), the beam, the timelines. */
 typedef struct {
@@ -200,7 +172,6 @@ void catastro_begin(int targets, int attacker);
 /* libgte's DMPSX forms: arguments through $12-$14 */
 #undef gte_ldv0
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(a, b, c)                                                                                              \
     (gte_write(0, ((unsigned int *)(a))[0]), gte_write(1, ((unsigned int *)(a))[1]),                                   \
      gte_write(2, ((unsigned int *)(b))[0]), gte_write(3, ((unsigned int *)(b))[1]),                                   \
@@ -817,7 +788,7 @@ void catastro_take_picture(SVECTOR *eye, RECT *area)
     SetRotMatrix(&catastro_stage_view);
     SetTransMatrix(&catastro_stage_view);
     catastro_stage.model = D_8016209C;
-    catastro_stage.shade = D_800F5B74;
+    catastro_stage.shade = D_800F5B74.v;
     SetFarColor(D_800F5B70, D_800F5B71, D_800F5B72);
     D_80163C74 = catastro_draw_stage(&catastro_stage, &D_801517C0->tail[5], 0, D_80163C74);
     SetGeomOffset(ofx, ofy);
@@ -1326,7 +1297,7 @@ void catastro_fade_task(void)
     if (!t->frame)
         battle_fade_in(4);
     if (t->frame == 4)
-        D_800F5B74 = 0;
+        D_800F5B74.v = 0;
     if (t->frame == 5) {
         battle_fade_out(5);
         t->state = -1;

@@ -12,20 +12,11 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
 long RotTransPers4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                    long *p, long *flag);
 
@@ -356,8 +347,8 @@ void awa_target_task(void)
         n->drop.pos.vy = t->to.vy;
         n->drop.pos.vz = t->to.vz;
         n->drop.phase = n->drop.x18 = 0;
-        D_800F5B70.r = D_800F5B70.g = 0;
-        D_800F5B70.b = 0x20;
+        FOG.r = FOG.g = 0;
+        FOG.b = 0x20;
         battle_ease_start(0x1000, 10);
     }
     if (t->frame >= 21 && t->frame <= 39) {

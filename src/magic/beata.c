@@ -7,7 +7,6 @@
 
 /* Single GTE moves and commands (battle_scene.c's). */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))
 #define gte_rtps() gte_cmd(0x180001)
@@ -85,11 +84,6 @@ typedef struct {
 #define WORK ((BeataWork *)0x1F800000)
 #define DRAW ((BattleDraw *)0x1F800000)
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
 int abs(int x);
 
 extern unsigned char beata_tim[]; /* the TIM */
@@ -102,10 +96,6 @@ extern int *beata_flip; /* the flip task's record */
 extern BeataMote beata_motes[120];
 extern int beata_targets; /* the targets */
 extern SVECTOR beata_middle; /* their middle */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72;
-extern struct {
-    short v;
-} D_800F5B74;
 
 void beata_init_motes(void);
 void beata_begin(int targets);

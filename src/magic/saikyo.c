@@ -30,23 +30,7 @@ typedef struct {
     short kind; /* its sprites, model or frame */
 } SaikyoBit;
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-int rsin(int a);
-int rcos(int a);
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-int battle_task60_start(void (*fn)(void));
-
 extern short D_801590D4; /* the battle task running */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
 extern BattleVec D_801031E8; /* the point the camera looks at */
 
 extern unsigned char saikyo_tim[]; /* the texture (a TIM) */

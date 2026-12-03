@@ -43,20 +43,6 @@ extern void *kaen_cloud_models[8]; /* the cloud's models, a frame each */
 extern unsigned char kaen_packets[2][0xC000]; /* the packets of this frame and the last */
 extern unsigned int *kaen_packet; /* the next free packet */
 
-int rand(void);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(KaenSprites *set, unsigned int *ot, int shift, void *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-
 void kaen_begin(int targets, int attacker);
 
 void kaen_start(int targets, int attacker)

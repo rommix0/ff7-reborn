@@ -23,27 +23,6 @@ typedef struct {
     unsigned short clut;
 } WepSprites;
 
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-int ratan2(int y, int x);
-int SquareRoot12(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-extern struct {
-    short v;
-} D_800F5B74; /* the scene's fade */
-
 /* A glow model swelling by step (and step by its own share each frame), or a star bursting where a bolt lands after
  * delay frames. */
 typedef struct {
@@ -642,7 +621,7 @@ void wep3_main_task(void)
     if (t->frame == 20)
         battle_sound(0x29, battle_pan_of(&wep3_attacker_pos), 0x217);
     if (t->frame < 20) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
         fade = 0;
     } else if (t->frame >= 20 && t->frame < 60) {
         fade = (t->frame - 20) * 51;

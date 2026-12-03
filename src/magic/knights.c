@@ -116,7 +116,6 @@ typedef struct {
 /* The drawers' GTE steps (alex.c's), one asm statement per register move as the game's code has them; the moves
  * clobber memory, as the game reloads its scratch pointers after each. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -224,19 +223,8 @@ extern void *D_8016209C; /* the stage's section 1 */
 extern short D_80162084;
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
-int rsin(int a);
-int rcos(int a);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(int x, int y);
 void func_80044AC0(DR_ENV *dr, DRAWENV *env);     /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);          /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs);     /* SetDrawOffset */
@@ -405,27 +393,13 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
 void AddPrim(void *ot, void *p);
 int battle_anim_step(BattleNode *bone, int pos, short count, unsigned char *anim);
 void battle_matrix_position(MATRIX *src, SVECTOR *out);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
 void battle_look_at(MATRIX *m, SVECTOR *eye, SVECTOR *at, VECTOR *up);
-void battle_wait_flag(void);
 BattleHitRequest *battle_new_hit_request(int kind);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
 
 extern unsigned char D_801517F0[]; /* by hit: the actor */
-
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 
 extern int knights_next_body; /* the next body */
 extern int knights_next_hit; /* the next hit */
@@ -564,7 +538,6 @@ extern struct {
 extern int knights_streak_owed; /* streaks owed, in 256ths */
 extern KnightsScale *knights_burst_ring_scratch;
 
-long ReadGeomScreen(void);
 void SetGeomScreen(long h);
 void *battle_draw_shards(BattleShards *s, unsigned int *ot, int shift, void *packet);
 
@@ -642,10 +615,6 @@ typedef struct {
 } KnightsSounds;
 
 extern unsigned char D_800F8380;
-extern short D_800F5B74; /* battle_scene.c's eased value */
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
 extern unsigned char knights_hoop_model0[], knights_hoop_model1[]; /* the ring's models */
 extern int knights_shard_tris_at; /* where the triangles start in the model below */
 extern unsigned char knights_shard_model[]; /* the model the targets break into */
@@ -682,17 +651,9 @@ extern MATRIX *knights_shard_matrices;
 extern unsigned int *knights_shard_colours;
 extern unsigned int *knights_shard_ots;
 
-void AddPrims(void *ot, void *head, void *tail); /* a reversed table: its head is its last entry */
 void func_80044A68(void *p, int dfe, int dtd, int tpage, RECT *tw); /* SetDrawMode */
 void func_80044244(unsigned int *ot, int n); /* ClearOTagR */
 void func_8001C3C4(SVECTOR *a, SVECTOR *b); /* an empty stub in the exe */
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-int OuterProduct0(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-int battle_task60_start(void (*fn)(void));
 void battle_proc_party_hide(void);
 
 unsigned int *knights_draw_part(BattleDraw *d, unsigned int *ot, int depth, unsigned int *p);
@@ -4665,7 +4626,7 @@ void knights_main_task(void)
             battle_task_start(knights_floor_task);
     } else if ((f -= 30) < 30) {
         if (!f) {
-            D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+            D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
             battle_ease_start(0x1000, 30);
         }
         if (f == 29) {
@@ -4840,7 +4801,7 @@ void knights_main_task(void)
     } else if ((f -= 5) < 5) {
     } else if ((f -= 5) < 10) {
         if (!f) {
-            D_800F5B74 = 0;
+            D_800F5B74.v = 0;
             D_800F8380 &= ~7;
             for (i = 4; i < 10; i++) {
                 if (!(knights_hit_mask >> i & 1))

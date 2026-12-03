@@ -30,7 +30,6 @@ typedef struct {
     short spin, kind;
 } TBreathTask;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern short D_801590D4; /* the battle task running (D_801621F0) */
 extern BattleVec D_801031E8; /* the point the camera looks at */
 extern unsigned char tbreath_texture[];  /* the texture */
@@ -63,23 +62,6 @@ extern VECTOR tbreath_ring_scale;           /* a ring's */
 extern VECTOR tbreath_disc_scale;           /* the disc's */
 extern void *tbreath_packet;            /* the next free packet */
 extern short tbreath_targets;            /* the targets */
-
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-void battle_ease_start(int to, int n);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(TBreathSprites *set, unsigned int *ot, int shift, void *p);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 
 void tbreath_begin(int targets, int attacker);
 

@@ -47,19 +47,6 @@ extern BattleDraw jibasiri_dome_draw; /* the dome */
 extern short jibasiri_light; /* the light's level */
 extern VECTOR jibasiri_dome_scale; /* the dome's scale */
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(JibasiriSprites *set, unsigned int *ot, int shift, void *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes a short unmasked */
-
 void jibasiri_begin(int targets, int attacker);
 
 void jibasiri_start(int targets, int attacker)

@@ -25,22 +25,11 @@ typedef struct {
     int frames;
 } BattleFlipbook;
 
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-void battle_ease_start(int to, int n);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
 /* The battle's far colour (battle_scene.c reaches it as three bytes). */
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70;
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 /* Every task here: the beam's (pos the attacker's bone, to the target's) and the pieces it starts at either end;
  * a spark drifts by vel while kind is 0. */
@@ -464,9 +453,9 @@ void blaster_beam_main_task(void)
         s->pos.vx = t->to.vx;
         s->pos.vy = t->to.vy;
         s->pos.vz = t->to.vz;
-        D_800F5B70.g = 0;
-        D_800F5B70.b = 0;
-        D_800F5B70.r = 0x20;
+        FOG.g = 0;
+        FOG.b = 0;
+        FOG.r = 0x20;
         battle_ease_start(0x1000, 10);
     }
     if (t->frame >= 0x33 && t->frame < 0x42) {

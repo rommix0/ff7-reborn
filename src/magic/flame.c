@@ -52,15 +52,6 @@ typedef struct {
     long flag;
 } FlameSwingHands;
 
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int rsin(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-
 extern unsigned char flame_tim[]; /* the texture (a TIM) */
 extern BattleSpriteSet flame_sprites; /* the flame */
 extern SVECTOR *flame_point; /* the scratchpad: a flame's point */

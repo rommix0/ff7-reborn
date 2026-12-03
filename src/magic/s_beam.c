@@ -38,20 +38,7 @@ typedef struct {
     short dist; /* how far a column is pulled toward the camera; a spark's spin about y */
 } SbeamTask;
 
-int rsin(int a);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void ReadGeomOffset(long *x, long *y);
-long ReadGeomScreen(void);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
 void AddPrim(void *ot, void *p);
-int battle_count_targets(int mask);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-void battle_square_matrix(MATRIX *m);
 
 extern unsigned char s_beam_tim[]; /* the texture (a TIM) */
 extern unsigned char s_beam_bracket_model[]; /* a bracket */

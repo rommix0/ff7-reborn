@@ -37,20 +37,6 @@ typedef struct {
     short target;
 } DokufukiMain;
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-void RotMatrixY(int a, MATRIX *m);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
 extern unsigned char dokufuki_tim[]; /* the texture (a TIM) */
 extern int dokufuki_drop_frames; /* the drop's frame count */
 extern short dokufuki_bone; /* the attacker's bone the spit comes from */
@@ -204,7 +190,6 @@ void dokufuki_spit_task(void)
     if (++t->frame == 60)
         t->state = -1;
 }
-
 
 void dokufuki_target(int target, int attacker)
 {

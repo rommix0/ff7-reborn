@@ -40,23 +40,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot12(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char toybox_tim[]; /* the texture (a TIM) */
 extern unsigned char toybox_swung_model[]; /* the swung model */
 extern unsigned char toybox_drop1_model[], toybox_drop2_model[], toybox_drop3_model[]; /* the dropped models */

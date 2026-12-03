@@ -28,17 +28,12 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-
 /* BATTLE.X's screen fade: its colour and how far it fades. */
 typedef struct {
     unsigned char r, g, b, pad;
     short fade;
 } BattleFade;
-extern BattleFade D_800F5B70;
+#define FOG (*(BattleFade *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 extern unsigned char lv5deth_tim[];       /* the texture (a TIM) */
 extern unsigned char lv5deth_model[];       /* the model */
@@ -128,7 +123,7 @@ void lv5deth_fade_task(void)
     int fade;
 
     if (t->frame < 8) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = FOG.g = FOG.b = 0;
         fade = t->frame * 320;
     } else if (lv5deth_running <= 0) {
         if (!t->end)
@@ -141,7 +136,7 @@ void lv5deth_fade_task(void)
         fade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = fade;
+    FOG.fade = fade;
     if (!D_80062D98)
         t->frame++;
 }

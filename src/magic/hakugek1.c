@@ -27,18 +27,6 @@ typedef struct {
     short attacker;
 } HakugekTask;
 
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
 extern unsigned char hakugek1_texture[]; /* the texture */
 extern unsigned char hakugek1_shell_model0[], hakugek1_shell_model2[], hakugek1_shell_model1[], hakugek1_shell_model3[]; /* the shell's models */
 extern int D_801D296C; /* the glow's frames (its flipbook hakugek1_glow_book +4) */

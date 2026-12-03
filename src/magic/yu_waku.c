@@ -26,18 +26,6 @@ typedef struct {
     short target;
 } YuWakuTask;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
-
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_ease_start(int to, int n);
-
 extern unsigned char yu_waku_texture[]; /* the texture */
 extern unsigned char yu_waku_shell_model[]; /* the swirl's shell */
 extern int yu_waku_burst_frames; /* a burst sprite's frame count */

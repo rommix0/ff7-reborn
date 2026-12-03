@@ -28,27 +28,11 @@ typedef struct {
     short target;
 } RocketTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-int battle_task60_start(void (*fn)(void));
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-
 extern short D_801590D4;    /* the battle task running */
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the far colour */
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 extern BattleVec D_801031E8; /* the camera's target */
 
 extern unsigned char rocket_texture[];  /* the texture */
@@ -458,9 +442,9 @@ void rocket_target_task(void)
             n->kind = rand() % 7;
         }
         battle_ease_start(0x1000, 10);
-        D_800F5B70.r = 0x20;
-        D_800F5B70.g = 0;
-        D_800F5B70.b = 0;
+        FOG.r = 0x20;
+        FOG.g = 0;
+        FOG.b = 0;
         battle_play_effect_at_actor(0x176, t->target, 0x40);
     }
     if (++t->frame == 60) {

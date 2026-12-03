@@ -17,10 +17,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char stop_tim[]; /* the cards' texture (a TIM) */
 extern unsigned char stop_side_card_model[]; /* the side cards */
 extern unsigned char stop_card_model[]; /* the card at the target */

@@ -38,12 +38,7 @@ extern unsigned char D_800F8380;
 #define setRGB0(p, r, g, b) ((p)->r0 = (r), (p)->g0 = (g), (p)->b0 = (b))
 
 void MoveImage(RECT *r, int x, int y);
-int SquareRoot0(int a);
-int rsin(int a);
-void CatPrim(void *p0, void *p1);
-void AddPrims(void *ot, void *head, void *tail);
 void SetPolyF4(void *p);
-long ReadGeomScreen(void);
 long RotTransPers4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                    long *p, long *flag);
 

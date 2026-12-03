@@ -31,13 +31,6 @@ typedef struct {
     short speed, size, spin;
 } WWindPuff;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(WWindSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_count_targets(int mask);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int rand(void);
-
 extern unsigned char w_wind_tim[]; /* the TIM */
 extern SVECTOR w_wind_turn; /* the next ring's turn */
 extern int w_wind_puffs; /* past the file: the puffs in a ring */

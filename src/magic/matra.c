@@ -152,22 +152,6 @@ typedef struct {
 } MatraBurst;
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot0(int a);
-int SquareRoot12(int a);
-int ratan2(int y, int x);
-int RotTransPers(SVECTOR *v0, long *sxy, long *p, long *flag);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char matra_tim[];  /* the texture (a TIM) */
 extern unsigned char matra_head_model[];  /* the missile's head */
 extern VECTOR matra_ahead;           /* ahead: 0, 0, -1 */

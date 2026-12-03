@@ -41,16 +41,6 @@ typedef struct {
     short state, frame;
 } KienFlip;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-int ratan2(int y, int x);
-
 extern unsigned char kien_texture[];          /* the texture */
 extern int kien_puff_frames;                      /* the puff flipbook's frame count */
 extern MATRIX kien_place_matrix;                   /* the puff's placing */

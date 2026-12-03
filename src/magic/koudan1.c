@@ -24,19 +24,6 @@ typedef struct {
 } Koudan1Task;
 #define TASK(i) ((Koudan1Task *)&D_80162978[i])
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-void battle_ease_start(int to, int n);
-int rsin(int a);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-
 extern unsigned char koudan1_tim[]; /* the TIM */
 /* the shell's sprites, head to tail; 1 has a glow and a core over it */
 extern unsigned char koudan1_shell_sprite0[], koudan1_shell_glow[], koudan1_shell_core[], koudan1_shell_sprite1[], koudan1_shell_sprite2[], koudan1_shell_sprite3[], koudan1_shell_sprite4[],
@@ -261,6 +248,6 @@ void koudan1_begin(int targets, int attacker)
     battle_each_target(targets, attacker, 4, koudan1_target);
     battle_play_effect_at_actor(0x188, attacker, 0x40);
     koudan1_running = 0;
-    D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     battle_ease_start(0xC00, 10);
 }

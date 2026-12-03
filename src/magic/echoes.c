@@ -26,13 +26,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-int rand(void);
-int rsin(int a);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char echoes_tim[]; /* the texture (a TIM) */
 extern unsigned char echoes_sparkle_frames[]; /* the sparkle's frame count */
 extern BattleSpriteSet echoes_sparkle_sprites; /* the sparkle */

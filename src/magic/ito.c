@@ -64,17 +64,7 @@ typedef struct {
     short target;
 } ItoBeam;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-void battle_effect_at_bone(int actor, int effect);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
 void AddPrim(void *ot, void *p);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
 
 extern unsigned char D_800FA6D4; /* the attacker */
 

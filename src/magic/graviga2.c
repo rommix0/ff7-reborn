@@ -55,10 +55,8 @@ typedef struct {
     unsigned int rgb[4];
 } Graviga2G4;
 
-
 /* The renderer's GTE steps, one asm statement per register move as the game's code has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -169,21 +167,6 @@ unsigned int gte_read_ctrl(int reg);
 #endif
 
 extern unsigned char D_801517BC; /* set while the effect's texture is still in VRAM */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
-
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
 
 extern unsigned char graviga2_texture[];  /* the texture (a TIM); once loaded, one of the packet buffers */
 extern unsigned char graviga2_hole_sprites[];  /* the hole's flipbook: its frame count at +4 */

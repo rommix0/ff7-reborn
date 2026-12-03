@@ -21,20 +21,6 @@ typedef struct {
     SVECTOR vel;
 } HiwindTask;
 
-void SetRotMatrix(MATRIX *m);
-void SetTransMatrix(MATRIX *m);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes shorts unmasked */
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_square_matrix(MATRIX *m);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
 
 extern void *D_80163C74; /* BATTLE.X's packet pointer */

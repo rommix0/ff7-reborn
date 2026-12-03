@@ -16,10 +16,6 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char sailess_tim[]; /* the texture (a TIM) */
 extern unsigned char sailess_flash_model[]; /* the flash */
 extern unsigned char sailess_packets0[0xC000], sailess_packets1[0xC000]; /* the packets of this frame and the last */

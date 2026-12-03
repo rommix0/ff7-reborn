@@ -40,23 +40,7 @@ typedef struct {
 
 const MATRIX fubuki_identity = {{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}, {0, 0, 0}};
 
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-int battle_task60_start(void (*fn)(void));
-
 extern short D_801590D4; /* the battle task running (D_801621F0) */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
 extern unsigned char D_800F8380; /* 7: the scene fades */
 
 extern unsigned char fubuki_tim[]; /* the texture (a TIM) */

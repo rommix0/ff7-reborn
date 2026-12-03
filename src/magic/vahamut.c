@@ -28,30 +28,9 @@ typedef struct {
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern short D_80162084; /* the projection's distance */
 
-int rsin(int a);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-MATRIX *RotMatrixX(long r, MATRIX *m);
-MATRIX *RotMatrixY(long r, MATRIX *m);
-MATRIX *RotMatrixZ(long r, MATRIX *m);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
 void AddPrim(void *ot, void *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_ease_start(int to, int n);
-void battle_wait_flag(void);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
 extern unsigned char D_800F8380; /* 8: the stage isn't drawn, 7: nor its parts */
 
 /* The camera script's task. */
@@ -1065,7 +1044,7 @@ void vahamut_timeline_task(void)
     f = t->frame;
     if (f < 10) {
         if (!f) {
-            D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+            D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
             battle_ease_start(0x1000, 5);
         }
         if (f == 9)
@@ -1096,9 +1075,9 @@ void vahamut_timeline_task(void)
         if (!f) {
             D_800F8380 &= ~7;
             battle_ease_start(0x800, 55);
-            D_800F5B70.r = 0;
-            D_800F5B70.g = 0;
-            D_800F5B70.b = 0;
+            D_800F5B70 = 0;
+            D_800F5B71 = 0;
+            D_800F5B72 = 0;
         }
     } else if ((f -= 55) < 35) {
     } else if ((f -= 35) < 40) {

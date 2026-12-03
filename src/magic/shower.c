@@ -31,20 +31,6 @@ typedef struct {
     short target;
 } ShowerTask;
 
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixY(long r, MATRIX *m);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(ShowerSprites *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-
 extern unsigned char shower_texture[]; /* the texture */
 extern ShowerFlipbook shower_bubble_book; /* the bubble's flipbook */
 extern ShowerSprites shower_splash; /* a splash */

@@ -13,20 +13,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
-
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
 
@@ -329,6 +315,6 @@ void bacume_begin(int targets, int attacker)
     for (i = 0; i < 200; i++)
         bacume_streaks[i].used = 0;
     VIEW(battle_play_effect_at_actor, void (*)(int, int, int))(0x61, attacker, 0x40);
-    D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     battle_ease_start(0xC00, 8);
 }

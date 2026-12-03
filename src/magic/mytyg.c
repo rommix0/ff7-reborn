@@ -45,12 +45,6 @@ typedef struct {
     short scale, grow;
 } MytygModel;
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char mytyg_tim[]; /* the texture (a TIM) */
 extern unsigned char mytyg_sweep_model[]; /* the sweep's model */
 extern unsigned char mytyg_spin_model[]; /* the spinning model */

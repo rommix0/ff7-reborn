@@ -5,10 +5,6 @@
 
 #include "magic.h"
 
-VECTOR *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-
 /* A target's task: starts the panels at the target's bone 0, pushed back along its facing by its size. */
 typedef struct {
     short state, frame;

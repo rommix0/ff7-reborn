@@ -26,18 +26,7 @@ typedef struct {
 
 extern BattleVec D_80158D00; /* the camera's eye */
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_pan_of(SVECTOR *v);
 void func_80044A68(void *p, int dfe, int dtd, int tpage, RECT *tw); /* SetDrawMode */
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
 
 extern unsigned char korosi_tim[]; /* the TIM */
 extern VECTOR korosi_ahead; /* ahead: the fan's own facing */

@@ -32,13 +32,6 @@ typedef struct {
     short spin; /* added to rot.vx each frame */
 } EsnaSpark;
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(EsnaSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_pan_of(SVECTOR *v);
-int battle_count_targets(int mask);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-
 extern unsigned char esna_tim[]; /* the texture (a TIM) */
 extern EsnaSprite esna_sprite;      /* the spark */
 extern SVECTOR esna_turn;         /* the next spark's turn */

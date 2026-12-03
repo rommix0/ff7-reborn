@@ -21,13 +21,6 @@ typedef struct {
     int frames;
 } BattleFlipbook;
 
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-
 /* A target's task: pos the attacker's hit bone, at the target's; 110 frames. */
 typedef struct {
     short state, frame;

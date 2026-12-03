@@ -26,22 +26,6 @@ typedef struct {
     short target;
 } NapalmTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_task60_start(void (*fn)(void));
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-void RotMatrixY(int a, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-
 extern short D_801590D4; /* the battle task running */
 extern BattleVec D_801031E8; /* the camera's target */
 

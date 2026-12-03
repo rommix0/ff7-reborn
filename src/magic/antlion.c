@@ -38,29 +38,14 @@ extern short D_80162084;
 extern unsigned char D_800FAFDC;
 extern void *D_8016209C; /* the stage's section 1 */
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rcos(int a);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(int x, int y);
 void func_80044AC0(DR_ENV *dr, DRAWENV *env);     /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);          /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs);     /* SetDrawOffset */
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
 
 /* Single GTE moves and commands for the drawer's C; the NATIVE forms run them on the PC's GTE. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_mtc2(reg, v) gte_write(reg, (v))
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))

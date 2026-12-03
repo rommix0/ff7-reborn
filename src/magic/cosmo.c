@@ -13,23 +13,7 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-int battle_task60_start(void (*fn)(void));
-int battle_pan_of(SVECTOR *v);
-
 extern short D_801590D4; /* the battle task running (D_801621F0) */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the fog's colour */
 extern BattleVec D_801031E8; /* the camera's target */
 extern unsigned char D_800FAFDC; /* set while the effect holds the battle's camera */
 

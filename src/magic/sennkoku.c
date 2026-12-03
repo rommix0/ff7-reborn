@@ -33,10 +33,7 @@ typedef struct {
 
 #define SCRATCH ((SennkokuScratch *)0x1F800000)
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
 BattleHitRequest *battle_new_hit_request(int kind);
-long RotTransPers(SVECTOR *v0, long *sxy, long *p, long *flag);
 
 extern short D_800D3544, D_800D3546; /* given the targets and the actors the roulette runs over */
 

@@ -3,6 +3,7 @@
  * above, while the scene fades yellow; both fade out from frame 44 and the targets are hit on frame 49. Sound 0xA0.
  * GCC 2.6.3, ASPSX 2.21, -G0. */
 
+#define FAR_COLOUR_ARRAY
 #include "magic.h"
 
 /* A turning model: its place, each turn and its step, and its scale (grown by its step for 18 frames). */
@@ -15,20 +16,12 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char trainn_tim[]; /* the TIM */
 extern unsigned char trainn_model[]; /* the model */
 extern unsigned char trainn_packets1[], trainn_packets2[]; /* the packets of the two frames */
 extern void *trainn_packet; /* the next free packet */
 extern int *trainn_flip; /* the flip task's record */
 extern int trainn_targets; /* the targets */
-extern unsigned char D_800F5B70[3]; /* the scene's fade colour */
-extern struct {
-    short v;
-} D_800F5B74;
 
 void trainn_begin(int targets);
 

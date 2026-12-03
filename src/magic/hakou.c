@@ -65,7 +65,6 @@ typedef struct {
 
 /* The GTE steps of the streak, one asm statement per register move as the game's code has them (alex.c's). */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -115,18 +114,6 @@ unsigned int gte_read_ctrl(int reg);
     }
 #endif
 
-int rsin(int a);
-int rcos(int a);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-void SetLineG2(LINE_G2 *p);
-void battle_square_matrix(MATRIX *m);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-MATRIX *battle_place_scaled(SVECTOR *pos, short scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_task60_start(void (*fn)(void));
-int battle_pan_of(SVECTOR *v);
 void func_8001C3C4(void);
 
 extern short D_801590D4; /* the battle task running */
@@ -393,7 +380,7 @@ void hakou_ring_task(void)
         t->state = -1;
         return;
     }
-    battle_place_scaled(&t->pos, scale, 0);
+    battle_place_scaled(&t->pos, (short)scale, 0);
     hakou_packet = battle_draw_sprite_set(&hakou_ring_sprites, D_801517C0->ot, 12, hakou_packet);
     if (D_80062D98)
         return;

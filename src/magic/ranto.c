@@ -27,14 +27,7 @@ typedef struct {
 
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
-int rsin(int a);
-int rcos(int a);
 
 extern unsigned char ranto_texture[]; /* the texture */
 extern int ranto_spark_frames; /* the spark's frames */

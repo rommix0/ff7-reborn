@@ -94,21 +94,7 @@ typedef struct {
     SVECTOR *vp[4];
 } TitanFlungPad;
 
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-void OuterProduct0(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
 void LoadAverageShort12(SVECTOR *v0, SVECTOR *v1, long p0, long p1, SVECTOR *v2);
-void ReadGeomOffset(long *ofx, long *ofy);
-void SetGeomOffset(int x, int y);
 void SetPolyFT4(void *p);
 void AddPrim(void *ot, void *p);
 void func_80044AC0(DR_ENV *p, DRAWENV *env);  /* SetDrawEnv */
@@ -116,19 +102,10 @@ void func_80044978(DR_AREA *p, RECT *r);      /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
 void func_8001C3C4(int targets, int standing, int lifted); /* an empty stub in the exe */
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_queue_load_image(RECT *rect, void *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_square_matrix(MATRIX *m);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
 BattleHitRequest *battle_new_hit_request(int kind);
 
 /* The renderer's GTE steps, one asm statement per register move as the game's code has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -449,7 +426,6 @@ unsigned int *titan_draw_stage(BattleDraw *d, unsigned int *ot, int depth, unsig
 INCLUDE_ASM("asm/magic/titan/nonmatchings/titan", titan_draw_stage);
 #endif
 
-
 #ifdef NON_MATCHING
 /* Registers: the game keeps the packet in s3 and the polygon cursor in s4, this C the other way round, and schedules
  * two loads and the order-table add differently (397 instructions each; a handful of forms tried). */
@@ -531,7 +507,6 @@ unsigned int *titan_draw_body_flung(BattleDraw *d, unsigned int *ot, int depth, 
 #else
 INCLUDE_ASM("asm/magic/titan/nonmatchings/titan", titan_draw_body_flung);
 #endif
-
 
 #ifdef NON_MATCHING
 /* Compiled C with libgte's inline macros, 752 instructions: this C (761) does the same work; registers and spills
@@ -676,7 +651,6 @@ int titan_script_value(short **pc)
         v = titan_script_vars[-v];
     return v;
 }
-
 
 /* Eases x (0-0x1000) along a curve: its high byte how many times through a quarter sine (negative: from the other
  * end), its low byte how much of that to take over x itself. */

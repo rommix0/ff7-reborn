@@ -38,17 +38,6 @@ extern SVECTOR wlaser_beam_rot; /* the beam's turn */
 extern unsigned char wlaser_packets[2][0xC000]; /* the packets of this frame and the last */
 extern unsigned int *wlaser_packet; /* the next free packet */
 
-int rand(void);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-int SquareRoot0(int a);
-int battle_task60_start(void (*fn)(void));
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(WlaserSprites *set, unsigned int *ot, int shift, void *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
 void wlaser_begin(int targets, int attacker);
 
 void wlaser_start(int targets, int attacker)

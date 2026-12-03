@@ -23,26 +23,10 @@ typedef struct {
 } OsenTask;
 #define TASK(i) ((OsenTask *)&D_80162978[i])
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-int battle_task60_start(void (*fn)(void));
 extern short D_801590D4; /* the battle task running */
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
 unsigned short GetTPage(int tp, int abr, int x, int y);
-unsigned short GetClut(int x, int y);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
 long RotTransPers4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                    long *p, long *flag);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(long x, long y);
 
 extern unsigned char osen_texture[]; /* the texture */
 extern int osen_splash_frames; /* the splash's frame count, in its sprite file */

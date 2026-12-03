@@ -20,24 +20,8 @@ typedef struct {
 #define ResetSpadStack() __asm__ volatile("addiu $sp, $sp, 4\nlw $sp, 0($sp)" : : : "memory")
 #endif
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the fog's colour */
-extern struct {
-    short v;
-} D_800F5B74; /* the fog's level */
-
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int battle_pan_of(SVECTOR *v);
-int rsin(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
 long RotAverageNclip3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *otz,
                       long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
 
 /* The scratchpad's work while a model is drawn. */
 typedef struct {
@@ -402,7 +386,7 @@ void beast_main_task(void)
     }
     level = 0;
     if (t->frame < 8)
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     else if (t->frame < 16)
         level = (t->frame - 8) * 384;
     else if (t->frame < 66)

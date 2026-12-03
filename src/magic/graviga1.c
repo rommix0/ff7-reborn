@@ -65,22 +65,8 @@ typedef struct {
 #define STREAK_SCRATCH ((Graviga1StreakScratch *)0x1F800000)
 #define NORMAL_SCRATCH ((Graviga1NormalScratch *)0x1F800000)
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(Graviga1Sprites *set, unsigned int *ot, int shift, void *p);
-void *battle_draw_sprite(Graviga1Sprite *s, unsigned int *ot, int shift, void *p);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
-int battle_pan_of(SVECTOR *v);
-void battle_ease_start(int to, int n);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
 void AddPrim(void *ot, void *p);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern unsigned char graviga1_tim[]; /* the TIM */
 extern Graviga1Sprites graviga1_trail_sprites; /* the ball's trail */
 extern Graviga1Sprite graviga1_sphere_sprite; /* the sphere */

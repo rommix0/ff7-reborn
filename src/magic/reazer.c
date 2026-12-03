@@ -118,23 +118,8 @@ typedef struct {
     short count;
 } ReazerTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_pan_of(SVECTOR *v);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot0(int a);
-int SquareRoot12(int a);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-void DpqColor(CVECTOR *v0, int p, CVECTOR *v1);
 
 extern unsigned short D_800D3544, D_800D3546; /* the renderer's two counters */
 extern void (*D_80161EF0[100])(void); /* the effect tasks' functions */

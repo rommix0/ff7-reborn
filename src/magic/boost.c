@@ -12,14 +12,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 /* A target's task: 100 frames, the burst at 0x3A, the flash and the hit at 0x44. */
 typedef struct {
     short state, frame;

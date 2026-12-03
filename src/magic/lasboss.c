@@ -51,22 +51,6 @@ typedef struct {
     short pad2A;
 } LasbossCamPoint;
 
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes shorts */
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
 extern short D_80162084; /* the projection's distance */
 extern unsigned char D_800FAFDC; /* set while the effect holds the battle's camera */

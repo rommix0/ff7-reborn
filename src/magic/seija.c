@@ -29,24 +29,9 @@ typedef struct {
     short attacker;
 } SeijaTask;
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's far colour */
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 
-int rsin(int a);
-int rcos(int a);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(SeijaSprites *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_trail(int bone, int length, unsigned int rgb, int fade, int frames);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-int battle_pan_of(SVECTOR *v);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-void battle_ease_start(int to, int n);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 
 extern unsigned char seija_texture[]; /* the texture */
 extern unsigned char seija_ring_model1[], seija_ring_model0[]; /* the ring's two models */

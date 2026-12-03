@@ -56,18 +56,10 @@ typedef struct {
 
 #define FUNNEL ((WhirlFunnelJob *)0x1F800000)
 
-int rand(void);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
 void AddPrim(void *ot, void *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(WhirlSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_ease_start(int to, int n);
-int battle_pan_of(SVECTOR *v);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern unsigned char whirl_tim[]; /* the texture (a TIM) */
 extern unsigned char whirl_funnel_model0[], whirl_funnel_model1[]; /* the funnel's two models */
 extern int whirl_streak_frames; /* frames the streaks have run */

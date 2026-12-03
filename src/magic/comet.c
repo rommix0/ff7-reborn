@@ -34,25 +34,9 @@ typedef struct {
 
 #define SCRATCH ((CometScratch *)0x1F800000)
 
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-void SetTile1(void *p);
 void AddPrim(void *ot, void *p);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-unsigned int *battle_draw_sprite_set(void *set, unsigned int *ot, int shift, unsigned int *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_ease_start(int to, int n);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
 
 extern unsigned char D_801517BC; /* set while the effect's texture is still in VRAM */
-extern unsigned char D_800F5B70[3]; /* the screen's fade colour */
 
 extern unsigned char comet_tim[]; /* the texture (a TIM); once loaded, one of the packet buffers */
 extern unsigned char comet_flash_model[], comet_flash2_model[]; /* the flash */
@@ -304,7 +288,7 @@ void comet_target_task(void)
     frame = t->frame;
     if (!frame) {
         battle_ease_start(0x800, 4);
-        D_800F5B70[0] = D_800F5B70[1] = D_800F5B70[2] = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     }
     frame -= 4; /* from here on counted from the comet */
     if (!frame) {

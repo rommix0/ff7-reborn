@@ -20,18 +20,6 @@ typedef struct {
     short kind; /* a flipbook frame or model */
 } ReikiTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-void battle_ease_start(int to, int n);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int rsin(int a);
-int rcos(int a);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
 extern BattleVec D_801031E8; /* the camera's target */
 
 extern unsigned char reiki_texture[]; /* the texture */

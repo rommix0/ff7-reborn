@@ -36,18 +36,6 @@ typedef struct {
     short pad1A;
 } JakiMote;
 
-int rand(void);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_square_matrix(MATRIX *m);
-int battle_count_targets(int mask);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-
 extern int jaki_next_matrix; /* the next of the turned sparks' matrices */
 extern unsigned char jaki_texture[]; /* the texture (a TIM) */
 extern BattleSections jaki_sections; /* what the entry returns */

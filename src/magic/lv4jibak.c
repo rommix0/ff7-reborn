@@ -8,7 +8,6 @@
 
 /* The GTE steps as the game's code has them, the registers named by the operands (brizag2.c's). */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_SetRotMatrix_r(r) gte_SetRotMatrix(r)
 #define gte_SetTransMatrix_r(r) gte_SetTransMatrix(r)
 #define gte_ldv0_r(v) gte_ldv0(v)
@@ -123,22 +122,7 @@ typedef struct {
     short target;
 } Lv4Task;
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
 void func_80044A68(void *p, int dfe, int dtd, int tpage, RECT *tw); /* SetDrawMode */
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-int battle_pan_of(SVECTOR *v);
-int battle_pan_of_targets(int mask);
 
 extern unsigned char lv4jibak_texture[]; /* the texture */
 extern VECTOR lv4jibak_ahead;           /* ahead: 0, 0, -1 */

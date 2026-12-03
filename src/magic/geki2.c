@@ -25,25 +25,7 @@ typedef struct {
 } Geki2Task;
 #define TASK(i) ((Geki2Task *)&D_80162978[i])
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-int battle_task60_start(void (*fn)(void));
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-
 extern short D_801590D4; /* the battle task running */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
 extern BattleVec D_801031E8; /* the camera's target */
 extern void *D_80163C74;
 

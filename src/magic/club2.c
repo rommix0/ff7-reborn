@@ -3,6 +3,7 @@
  * camera, streaks, sparks, rocks flying out and landing in dust, and the screen fades to white and back. GCC 2.6.3,
  * ASPSX 2.21, -G0, divides checked (--expand-div). */
 
+#define FAR_COLOUR_ARRAY
 #include "magic.h"
 
 /* What the club's tasks share: +4 the club's place, then how it moves. */
@@ -44,29 +45,7 @@ typedef struct {
 
 #define DRAW ((BattleDraw *)0x1F800000)
 
-int OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int SquareRoot12(int a);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_effect_at_bone(int actor, int effect);
-int battle_pan_of(SVECTOR *v);
-unsigned int *battle_draw_sprite_set(void *set, unsigned int *ot, int shift, unsigned int *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-
 extern BattleVec D_80158D00; /* the camera's eye */
-extern unsigned char D_800F5B70[3]; /* the screen's fade colour */
-extern struct {
-    short v;
-} D_800F5B74; /* the screen's fade */
 
 extern unsigned char club2_tim[]; /* the texture (a TIM) */
 extern unsigned char club2_club_model[]; /* the club */

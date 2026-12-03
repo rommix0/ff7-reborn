@@ -23,12 +23,6 @@ typedef struct {
     short dist; /* -the target's size */
 } KyogiriPart;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-void *battle_draw_sprite_set(KyogiriSprites *set, unsigned int *ot, int shift, void *p);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char kyogiri_table[]; /* a table handed back to BATTLE.X */
 extern unsigned char kyogiri_tim[]; /* the TIM */
 extern unsigned char kyogiri_slash0[], kyogiri_slash1[], kyogiri_slash2[]; /* the three slashes */

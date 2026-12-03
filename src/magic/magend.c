@@ -20,12 +20,6 @@ typedef struct {
     short target, attacker;
 } MagendTask;
 
-int rand(void);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 extern unsigned char magend_tim[];  /* the texture (a TIM) */
 extern short magend_hit;            /* set at the hit: every drop ends */
 extern BattleSpriteSet magend_drop_sprites;  /* a drop */

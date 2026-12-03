@@ -104,7 +104,6 @@ typedef struct {
 
 /* The renderer's GTE steps, one asm statement per register move as the game's code has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -223,32 +222,10 @@ typedef struct {
     SVECTOR spin;
 } SivaPiece;
 
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-void OuterProduct0(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
 void SetPolyF4(void *p);
-void SetLineG2(void *p);
 void AddPrim(void *ot, void *p);
-int rsin(int a);
-int rand(void);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_matrix_relative(MATRIX *a, MATRIX *b, MATRIX *out);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_square_matrix(MATRIX *m);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_ease_start(int to, int n);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the screen's fade colour */
 extern unsigned char D_800F8380;                         /* 8: the stage isn't drawn */
 extern short D_80162084;                                 /* the projection's distance */
 extern BattleVec D_80158D00, D_801031E8;                 /* the camera's eye and the point it looks at */
@@ -624,7 +601,6 @@ place:
             *(SVECTOR *)&D_801031E8 = siva_look.pos;
     }
 }
-
 
 void siva_camera_start(short *pc, MATRIX *space, int actor)
 {

@@ -12,22 +12,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_ease_start(int to, int n);
-
 /* A target's task: from the attacker's bone 8 to the target's bone 0, 50 frames. */
 typedef struct {
     short state, frame;
@@ -245,7 +229,7 @@ void koudan2_main_task(void)
     if (D_80062D98)
         return;
     if (!t->frame) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
         battle_ease_start(0x1000, 10);
     }
     if (t->frame < 9 && !(t->frame % 3)) {

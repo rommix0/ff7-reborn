@@ -32,11 +32,8 @@ typedef struct {
     short angle, radius, step;
 } AeroSpiral;
 
-int rsin(int a);
-int rcos(int a);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
 
 extern short aeroga_brightness; /* the streaks' brightness */
 extern short aeroga_done; /* set once the targets' tasks end: the spirals end */

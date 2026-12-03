@@ -85,27 +85,14 @@ typedef struct {
 #define SPIN ((SdustSpin *)0x1F800000)
 #define DRAW ((BattleDraw *)0x1F800000)
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-VECTOR *ApplyMatrixLV(MATRIX *m, VECTOR *v0, VECTOR *v1);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of(SVECTOR *v);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 BattleHitRequest *battle_new_hit_request(int kind);
 
 extern volatile int D_800F8368; /* which frame's buffers */
 extern unsigned char D_800F8380; /* 7: the scene fades */
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-extern struct {
-    short v;
-} D_800F5B74; /* the scene's fade */
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 extern unsigned char D_801517F0[]; /* by hit: the actor */
 extern unsigned short D_800D3546; /* the renderer's count of primitives drawn */
 
@@ -827,7 +814,7 @@ void sdust_main_task(void)
         p->grow = (k * size >> 12) / 6;
     }
     if (t->frame < 8) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = FOG.g = FOG.b = 0;
         fade = t->frame << 9;
     } else if (t->frame >= 72) {
         D_800F8380 &= 0xF8;
@@ -850,7 +837,7 @@ void sdust_main_task(void)
     }
     if (t->frame >= 80) {
         fade = 0;
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = FOG.g = FOG.b = 0;
         t->state = -1;
         battle_sound(0x28, battle_pan_of(&t->pos), 0);
     }

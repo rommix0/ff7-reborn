@@ -40,19 +40,11 @@ typedef struct {
 } LunaticGlow;
 
 /* The scene's far colour and how far it fades. */
-extern struct {
+typedef struct {
     unsigned char r, g, b, pad;
     short fade;
-} D_800F5B70;
-
-int rsin(int a);
-int rcos(int a);
-int rand(void);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-int battle_pan_of_targets(int mask);
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 #define DRAW ((BattleDraw *)0x1F800000) /* the rings' draw, on the scratchpad */
 
@@ -304,9 +296,9 @@ void lunatic_main_task(void)
         battle_sound(0x20, battle_pan_of_targets(lunatic_targets), 0x182);
     }
     if (t->frame < 8) {
-        D_800F5B70.r = 0x48;
-        D_800F5B70.g = 0x40;
-        D_800F5B70.b = 0;
+        FOG.r = 0x48;
+        FOG.g = 0x40;
+        FOG.b = 0;
         fade = t->frame << 8;
     } else if (t->frame >= 32)
         fade = 0x800 - (t->frame - 32) * 256;
@@ -320,11 +312,11 @@ void lunatic_main_task(void)
     }
     if (t->frame >= 40) {
         fade = 0;
-        D_800F5B70.r = D_800F5B70.g = 0;
+        FOG.r = FOG.g = 0;
         t->state = -1;
         battle_sound(0x20, battle_pan_of_targets(lunatic_targets), 0);
     }
-    D_800F5B70.fade = fade;
+    FOG.fade = fade;
     t->frame++;
 }
 

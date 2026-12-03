@@ -27,29 +27,7 @@ typedef struct {
     short attacker;
 } DiaTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, short scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void *battle_flash_view(unsigned char a, unsigned char b, unsigned char c);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-int battle_task60_start(void (*fn)(void));
-int battle_pan_of(SVECTOR *v);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void VectorNormalSS(SVECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-
 extern short D_801590D4; /* the battle task running */
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
 
 extern unsigned char dia_tim[]; /* the texture */
 extern unsigned char dia_burst_model0[], dia_burst_model1[], dia_burst_model2[]; /* the burst's models */
@@ -192,7 +170,7 @@ void dia_glow_task(void)
 {
     DiaTask *t = (DiaTask *)&D_80162978[D_8015169C];
 
-    battle_place_scaled(&t->pos, rsin(t->frame * 12) * 6, -1000);
+    battle_place_scaled(&t->pos, (short)(rsin(t->frame * 12) * 6), -1000);
     SetFarColor(0, 0, 0);
     dia_glow_draw.shade = 0x1000 - (rsin(t->frame * 25) * 0x1000 >> 12);
     dia_packet = battle_draw_part(&dia_glow_draw, D_801517C0->ot, 12, dia_packet);

@@ -12,14 +12,9 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-int rsin(int a);
-int rcos(int a);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
 void AddPrim(void *ot, void *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
 
 /* A ribbon: the last 21 points of its spiral, a ring. */
 typedef struct {

@@ -13,10 +13,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-
 /* A target's spawner: from frame 2 to 27 it puts 4 sprites a frame in the box around pos (vx and vz pos +- range -
  * offset, vy [0, high) up from the floor), at size scale x 0.5-1.5. */
 typedef struct {

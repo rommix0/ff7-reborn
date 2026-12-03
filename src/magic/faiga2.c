@@ -136,19 +136,10 @@ typedef struct {
     short size, base, grow;
 } Faiga2Run;
 
-extern struct {
+typedef struct {
     unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-extern struct {
-    short v;
-} D_800F5B74; /* and how far it fogs */
-
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
+} FarColour;
+#define FOG (*(FarColour *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 extern unsigned char faiga2_tim[]; /* the texture (a TIM) */
 extern unsigned int faiga2_burst_model[];  /* the burst's model */
@@ -457,9 +448,9 @@ void faiga2_run_task(void)
         f->grow = s / 2900;
     }
     if (t->frame < 8) {
-        D_800F5B70.r = 0x20;
-        D_800F5B70.b = 0;
-        D_800F5B70.g = 0;
+        FOG.r = 0x20;
+        FOG.b = 0;
+        FOG.g = 0;
         fog = t->frame * 448;
     } else if (t->frame >= 58) {
         fog = 0xE00 - (t->frame - 58) * 597;
@@ -474,7 +465,7 @@ void faiga2_run_task(void)
     }
     if (t->frame >= 66) {
         fog = 0;
-        D_800F5B70.r = 0;
+        FOG.r = 0;
         t->state = -1;
     }
     D_800F5B74.v = fog;

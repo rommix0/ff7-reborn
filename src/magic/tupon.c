@@ -47,10 +47,8 @@ typedef struct {
     short pad2A;
 } TuponCamPoint;
 
-
 /* The renderer's GTE steps, one asm statement per register move as the game's code has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -186,22 +184,10 @@ typedef struct {
     unsigned int rgb[4];
 } TuponG4;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-int SquareRoot0(int a);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(long x, long y);
 void AddPrim(void *ot, void *p);
 void func_80044AC0(DR_ENV *p, DRAWENV *env); /* SetDrawEnv */
 void func_80044978(DR_AREA *p, RECT *r);     /* SetDrawArea */
 void func_800449FC(DR_OFFSET *p, short *ofs); /* SetDrawOffset */
-int rsin(int a);
-int rcos(int a);
-int rand(void);
 
 extern unsigned char D_800F8380; /* 8: the stage isn't drawn */
 extern short D_801517B4;
@@ -828,9 +814,6 @@ typedef struct {
     MATRIX m;
 } TuponRingPad;
 
-void *battle_draw_sprite_set(TuponSprites *set, unsigned int *ot, int shift, void *p);
-
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the stage's far colour */
 extern TuponFade *tupon_fade; /* the fade running, or none */
 extern TILE tupon_fade_tiles[2]; /* the fade's tiles, one a frame */
 extern int tupon_fade_which; /* which */
@@ -1229,8 +1212,6 @@ typedef struct {
 
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *RotMatrixY(long r, MATRIX *m);
 
 extern BattleNode D_80153CF8; /* a node of BATTLE.X's, hung on the camera */
 extern int tupon_tornado_buf; /* the tornado's packets of this frame */
@@ -1646,15 +1627,10 @@ typedef struct {
     unsigned short uv3, pad26;
 } TuponDot;
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
 int battle_anim_step(BattleNode *bone, int pos, short count, unsigned char *anim);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
 long RotTransPers4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                    long *p, long *flag);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
 void func_80044244(unsigned int *ot, int n); /* ClearOTagR */
-void AddPrims(void *ot, void *head, void *tail);
 
 extern unsigned char tupon_dust_book[]; /* the dust's flipbook: [0] its frames */
 extern unsigned char tupon_summon_anim[]; /* the summon's animation */
@@ -2016,10 +1992,7 @@ void tupon_blink_task(void)
 }
 
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_ease_start(int to, int n);
-void battle_wait_flag(void);
 
-extern short D_800F5B74; /* the stage's fog */
 extern SVECTOR tupon_flash_from, tupon_flash_to; /* the flash's two places */
 
 /* The timeline: the stage's colours cycling, the rocks and rings, the summon rising out of the flash; the sparks, the
@@ -2119,7 +2092,7 @@ void tupon_timeline_task(void)
             for (i = 0; i < 10; i++)
                 if (tupon_targets >> i & 1)
                     D_801518E4[i].node.pos.vy = tupon_heights[i];
-            D_800F5B74 = 0;
+            D_800F5B74.v = 0;
             D_800F8380 &= ~4;
         }
     } else {

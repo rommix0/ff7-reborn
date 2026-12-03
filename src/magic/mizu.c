@@ -13,18 +13,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-
 /* A target's task: the jet from the attacker's bone 8 to the target's bone 0, 20 frames. */
 typedef struct {
     short state, frame;

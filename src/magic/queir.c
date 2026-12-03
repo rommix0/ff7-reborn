@@ -153,14 +153,8 @@ typedef struct {
     short x1A; /* 1 for the several targets' rings, never read */
 } QueirTask;
 
-int rand(void);
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-MATRIX *battle_place_under_camera(SVECTOR *pos, int dist, MATRIX *m);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
 
 extern unsigned char queir_texture[]; /* the texture */
 extern unsigned char queir_ring_model[]; /* a ring's model */

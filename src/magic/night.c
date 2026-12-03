@@ -137,29 +137,12 @@ typedef struct {
 } NightTask;
 #define TASK(i) ((NightTask *)&D_80162978[i])
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_pan_of(SVECTOR *v);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-int rand(void);
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot12(int a);
-void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-
 /* BATTLE.X's screen fade: its colour and how far it fades. */
 typedef struct {
     unsigned char r, g, b, pad;
     short fade;
 } BattleFade;
-extern BattleFade D_800F5B70;
+#define FOG (*(BattleFade *)&D_800F5B70) /* the far colour as one record: the game addresses it from one base */
 
 extern unsigned char night_texture[]; /* the texture */
 extern unsigned char night_streak_model[]; /* a streak */
@@ -486,7 +469,6 @@ unsigned int *night_draw_model_faded(NightModel *m, int dp)
     ResetSpadStack();
     return m->packet;
 }
-
 
 /* Adds point p (in the trail's points) as the trail's newest: the oldest dropped once it holds cap. */
 void night_trail_add(NightTrail *tr, SVECTOR *p);
@@ -863,7 +845,7 @@ void night_main_task(void)
     else if (t->frame == 85)
         battle_sound(0x29, battle_pan_of(&t->pos), 0);
     if (t->frame < 6) {
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        FOG.r = FOG.g = FOG.b = 0;
         fade = t->frame * 341;
     } else if (t->frame >= 77)
         fade = 0x800 - (t->frame - 77) * 256;
@@ -875,7 +857,7 @@ void night_main_task(void)
         fade = 0;
         t->state = -1;
     }
-    D_800F5B70.fade = fade;
+    FOG.fade = fade;
     t->frame++;
 }
 

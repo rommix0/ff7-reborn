@@ -89,7 +89,6 @@ typedef struct {
 
 /* libgte's inline macros as this file has them: each operand used as the base register itself. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define nt_ldv0(v) (gte_write(0, ((unsigned int *)(v))[0]), gte_write(1, ((unsigned int *)(v))[1]))
 #define nt_ldv3(a, b, c) (nt_ldv0(a), gte_write(2, ((unsigned int *)(b))[0]), gte_write(3, ((unsigned int *)(b))[1]),   \
                           gte_write(4, ((unsigned int *)(c))[0]), gte_write(5, ((unsigned int *)(c))[1]))
@@ -125,13 +124,6 @@ unsigned int gte_read_ctrl(int reg);
 #define nt_stsxy3(a, b, c)                                                                                             \
     __asm__ volatile("swc2 $12, 0(%0)\nswc2 $13, 0(%1)\nswc2 $14, 0(%2)" : : "r"(a), "r"(b), "r"(c) : "memory")
 #endif
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-int rand(void);
-long ReadGeomScreen(void);
-void ReadGeomOffset(long *x, long *y);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-void RotMatrix(SVECTOR *r, MATRIX *m);
 
 extern unsigned char D_800F8380;      /* 7: the scene's other drawing held */
 extern unsigned short D_800D3544, D_800D3546; /* counts of the sparks alive and drawn */

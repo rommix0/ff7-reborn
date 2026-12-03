@@ -23,25 +23,6 @@ typedef struct {
     short scale;  /* a flame's height; the others' size */
 } QuasarTask;
 
-void RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-int SquareRoot0(int a);
-int rsin(int a);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_ease_start(int to, int n);
-extern struct {
-    short v;
-} D_800F5B74; /* the scene's fade */
-
 extern unsigned char quasar_texture[]; /* the texture (a TIM) */
 extern unsigned char quasar_ring_model[]; /* the core's ring */
 extern unsigned char quasar_flicker_model[]; /* the core's flicker */

@@ -55,17 +55,8 @@ typedef struct {
     short target;
 } Laser2Target;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the game passes ints */
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
-int rand(void);
 
 extern unsigned char D_800FA6D4; /* the attacker */
 

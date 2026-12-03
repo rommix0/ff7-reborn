@@ -27,10 +27,6 @@ typedef struct {
 #define SPRITE ((CarelSprite *)0x1F800000)
 
 typedef struct BattleSprite BattleSprite;
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
-int battle_count_targets(int mask);
-int rand(void);
 
 extern unsigned char carel_sparkle_u[]; /* the flipbook's u per frame */
 extern unsigned short carel_palettes[]; /* palettes the many-coloured spawner picks from, 5 with the 2 bytes after */

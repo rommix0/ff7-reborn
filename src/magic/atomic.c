@@ -10,26 +10,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70; /* the stage's fog colour */
-
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-int rsin(int a);
-int rcos(int a);
-int SquareRoot0(int a);
-
-void battle_queue_tim(void *tim, short page, short x, short y);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-void battle_look_matrix(SVECTOR *dir, MATRIX *m);
-void battle_ease_start(int to, int n);
-
 /* The effect's own: from the attacker's hit bone (from) to the target's (to). */
 typedef struct {
     short state, frame;
@@ -385,7 +365,7 @@ void atomic_main_task(void)
         n->pos.vx = 0;
         n->pos.vy = 0;
         n->pos.vz = 0;
-        D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
         battle_ease_start(0x1000, 20);
     }
     if (t->frame == 20) {

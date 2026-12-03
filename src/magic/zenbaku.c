@@ -29,12 +29,6 @@ typedef struct {
     short head;
 } ZenbakuTask;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-int battle_pan_of(SVECTOR *v);
-
 extern unsigned char zenbaku_texture[]; /* the texture */
 extern BattleSpriteSet zenbaku_big_puff; /* the big puff */
 extern BattleSpriteSet zenbaku_small_puff; /* the small puff */

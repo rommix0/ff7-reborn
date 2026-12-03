@@ -5,7 +5,6 @@
 
 extern unsigned char D_800F8374; /* the frames of a colour fade */
 
-int battle_task60_start(void (*fn)(void));
 void battle_lift_task(void);
 void battle_play_effect(unsigned short id);
 

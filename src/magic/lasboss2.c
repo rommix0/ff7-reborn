@@ -34,29 +34,12 @@ typedef struct {
     short pad0C[4];
 } LasbossStreak;
 
-/* The scene's far colour. */
-extern struct {
-    unsigned char r, g, b;
-} D_800F5B70;
-
 extern unsigned char D_800F8380; /* 7: the scene fades */
 extern unsigned char D_800FAFDC; /* set while the effect holds the battle's camera */
 extern void *D_80163C74;
 
-int rand(void);
-int rsin(int a);
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-void ReadGeomOffset(long *x, long *y);
-void SetGeomOffset(int x, int y);
-void SetTile1(void *p);
 void func_80046848(void *p, int on); /* SetSemiTrans */
-void battle_queue_tim(void *tim, short page, short x, short y);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-void battle_ease_start(int to, int n);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes shorts unmasked */
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_wait_flag(void);
 
 extern unsigned char lasboss2_texture[];     /* the texture */
 extern BattleSpriteSet lasboss2_sprite;     /* the two sprites at the start */
@@ -520,7 +503,7 @@ void lasboss2_begin(int targets, int attacker)
     t = (LasbossTask *)&D_80162978[battle_task_start(lasboss2_main_task)];
     battle_bone_position(attacker, D_801518E4[attacker].bone[9], &t->pos);
     battle_targets_middle(targets, &t->mid);
-    D_800F5B70.r = D_800F5B70.g = D_800F5B70.b = 0;
+    D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
     battle_ease_start(0x1000, 16);
     for (i = 0; i < 10; i++)
         D_801518E4[i].flags3E |= 2;

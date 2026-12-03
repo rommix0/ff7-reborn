@@ -139,7 +139,6 @@ typedef struct {
 
 /* The renderer's GTE steps, one asm statement per register move as the game's code has them. */
 #ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
 #define gte_ldv3(r0, r1, r2)                                                                                           \
     (gte_write(0, ((unsigned int *)(r0))[0]), gte_write(1, ((unsigned int *)(r0))[1]),                                 \
      gte_write(2, ((unsigned int *)(r1))[0]), gte_write(3, ((unsigned int *)(r1))[1]),                                 \
@@ -275,21 +274,7 @@ typedef struct {
     unsigned int rgb[4];
 } VahaG4;
 
-int rsin(int a);
-int rcos(int a);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-int VectorNormal(VECTOR *v0, VECTOR *v1);
-MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
-int VectorNormalS(VECTOR *v0, SVECTOR *v1);
-VECTOR *ApplyRotMatrix(SVECTOR *v0, VECTOR *v1);
-SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1);
-MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2);
 MATRIX *ScaleMatrixL(MATRIX *m, VECTOR *v);
-MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-void DpqColor(CVECTOR *v0, long p, CVECTOR *v1);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
 void AddPrim(void *ot, void *p);
 long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0, long *sxy1, long *sxy2, long *sxy3,
                  long *p, long *flag);
@@ -368,12 +353,6 @@ typedef struct {
     short pad14[4];
     short size, spin;
 } VahaFlash;
-
-long RotTransPers(SVECTOR *v, long *sxy, long *p, long *flag);
-long RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, long *sxy0, long *sxy1, long *sxy2, long *p, long *flag);
-void ReadGeomOffset(long *x, long *y);
-long ReadGeomScreen(void);
-int rand(void);
 
 extern BattleDraw D_801FCDBC;
 extern MATRIX D_801FCDCC;
@@ -475,24 +454,14 @@ extern MATRIX D_801FD03C, D_801FD05C;
 extern long *D_801FD07C; /* in the scratchpad: [10] RotTrans's flag */
 extern VahaTurn *D_801FD080;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
 void vahamut0_script_task(void);
 void vahamut0_flight_task(void);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_wait_flag(void);
-void battle_queue_load_image(RECT *rect, void *p);
-void battle_fade_in(int n);
-void battle_fade_out(int n);
-void battle_ease_start(int to, int n);
-void battle_add_draw_mode(void *ot, unsigned short tpage);
 void vahamut0_shards_task(void);
 void vahamut0_morph_task(void);
 void vahamut0_glare_task(void);
 void vahamut0_column_task(void);
 
-extern unsigned char D_800F5B70, D_800F5B71, D_800F5B72; /* the far colour */
-extern short D_800F5B74;
 extern unsigned char vahamut0_saved_flags[10]; /* the actors' flags25 as they were */
 
 /* The summon's flight's work (D_801FD090 points at it, in the scratchpad). */
@@ -2377,7 +2346,7 @@ void vahamut0_script_task(void)
     } else if ((f -= 70) < 10) {
         if (!f) {
             D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
-            D_800F5B74 = 0;
+            D_800F5B74.v = 0;
             D_800F8380 &= 0xF8;
             battle_ease_start(0x1000, 10);
             for (i = 4; i < 10; i++)
@@ -2410,7 +2379,7 @@ void vahamut0_script_task(void)
             battle_sound(0x22, 0x40, 0x2AE, 0x2AF, 0x2B0);
     } else {
         battle_fade_out(15);
-        D_800F5B74 = 0;
+        D_800F5B74.v = 0;
         D_800F8380 &= 0xF8;
         for (i = 0; i < 10; i++)
             if (vahamut0_targets >> i & 1)

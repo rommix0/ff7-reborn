@@ -43,19 +43,6 @@ typedef struct {
     short state, frame;
 } Kama2Flip;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_start_actor_flipbook(int actor, int kind, int scale);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixY(long r, MATRIX *m);
-int SquareRoot0(int a);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
-
 extern unsigned char D_800FA6D4; /* the attacker */
 
 extern unsigned char kama2_texture[];          /* the texture */

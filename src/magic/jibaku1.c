@@ -20,12 +20,6 @@ typedef struct {
     short target;
 } Jibaku1Task;
 
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-int rand(void);
-
 extern unsigned char jibaku1_texture[]; /* the texture (a TIM) */
 extern int jibaku1_burst_frames; /* the burst's frames */
 extern BattleSpriteSet jibaku1_burst; /* the burst */

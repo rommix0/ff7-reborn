@@ -38,12 +38,6 @@ extern short tan_orb_scales[6];         /* an orb's scale by its size */
 extern unsigned char tan_packets[2][0xC000]; /* the packets of this frame and the last */
 extern void *tan_packet;            /* the next free packet */
 
-int rand(void);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-void *battle_draw_sprite_set(TanSprites *set, unsigned int *ot, int shift, void *p);
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-
 /* Swaps the packet buffers each frame; ends when it's the last task running. */
 void tan_flip_task(void)
 {

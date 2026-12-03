@@ -25,21 +25,6 @@ typedef struct {
 } KonaTask;
 #define TASK(i) ((KonaTask *)&D_80162978[i])
 
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes shorts unmasked */
-void battle_queue_tim(void *tim, short page, short x, short y);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-void battle_play_effect_at_actor(int id, int actor, int pan); /* the file's own prototype: no narrowing */
-int rsin(int a);
-int rcos(int a);
-int ratan2(int y, int x);
-int SquareRoot0(int a);
-MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1);
-VECTOR *RotTrans(SVECTOR *v0, VECTOR *v1, long *flag);
-SVECTOR *RotTransSV(SVECTOR *v0, SVECTOR *v1, long *flag);
-MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
-MATRIX *RotMatrixY(long r, MATRIX *m);
-
 extern unsigned char kona_tim[]; /* the TIM */
 extern int kona_streak_life; /* a streak's life, in steps of 2 frames */
 extern int kona_spark_frames; /* the streak's sprite's frames */

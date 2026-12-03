@@ -21,16 +21,7 @@ typedef struct {
     short dz;
 } TsolModel;
 
-MATRIX *RotMatrix(SVECTOR *r, MATRIX *m);
-SVECTOR *battle_targets_middle(int mask, SVECTOR *mid);
-POLY_FT4 *battle_draw_sprite(BattleSprite *s, unsigned int *ot, int shift, POLY_FT4 *p);
 BattleHitRequest *battle_new_hit_request(int kind);
-void battle_effect_at_bone(int actor, int effect);
-int battle_pan_of(SVECTOR *v);
-int rand(void);
-int ratan2(int y, int x);
-int rsin(int a);
-int rcos(int a);
 
 typedef struct {
     int count;

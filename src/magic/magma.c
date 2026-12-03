@@ -33,14 +33,6 @@ typedef struct {
     short state, frame;
 } MagmaFlip;
 
-void battle_queue_tim(void *tim, short page, short x, short y);
-void battle_play_effect_at_actor(unsigned short id, short actor, unsigned char pan);
-MATRIX *battle_place_scaled(SVECTOR *pos, int scale, int dist);
-POLY_FT4 *battle_draw_sprite_set(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p);
-int rsin(int a);
-int rcos(int a);
-void *battle_flash_view(int r, int g, int b); /* battle_scene.c says unsigned char: this file passes a short unmasked */
-
 extern unsigned char magma_texture[];         /* the texture */
 extern BattleSpriteSet magma_drop_sprite;         /* the drop's sprite */
 extern short magma_flash;                   /* the flash's level */
