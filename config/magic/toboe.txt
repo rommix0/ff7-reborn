@@ -1,1 +1,17 @@
 // MAGIC/TOBOE.BIN
+toboe_start = 0x801B0000; // type:func
+toboe_flip_task = 0x801B0020; // type:func
+toboe_spark_task = 0x801B008C; // type:func
+toboe_ring_task = 0x801B0194; // type:func
+toboe_target_ring_task = 0x801B030C; // type:func
+toboe_target_task = 0x801B0484; // type:func
+toboe_target = 0x801B0760; // type:func
+toboe_begin = 0x801B0820; // type:func
+toboe_texture = 0x801B089C;
+toboe_spark = 0x801B1564;
+toboe_ring_draw = 0x801B1570;
+toboe_ring_tilt = 0x801B1580;
+toboe_target_ring_draw = 0x801B1588;
+toboe_target_ring_rot = 0x801B1598;
+toboe_packets = 0x801B15B0;
+toboe_packet = 0x801C95B0;

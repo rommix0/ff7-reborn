@@ -1,1 +1,16 @@
 // MAGIC/WLASER.BIN
+wlaser_start = 0x801B0000; // type:func
+wlaser_flip_task = 0x801B0020; // type:func
+wlaser_dust_task = 0x801B008C; // type:func
+wlaser_beam_task = 0x801B0180; // type:func
+wlaser_target_task = 0x801B0364; // type:func
+wlaser_target = 0x801B07A8; // type:func
+wlaser_begin = 0x801B083C; // type:func
+wlaser_tim = 0x801B08B8;
+wlaser_beam_book = 0x801C8938;
+wlaser_dust = 0x801C8E3C;
+wlaser_dust_books = 0x801C8E48;
+wlaser_beam = 0x801C8E54;
+wlaser_beam_rot = 0x801C8E60;
+wlaser_packets = 0x801C8E68;
+wlaser_packet = 0x801E0E68;

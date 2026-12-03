@@ -1,1 +1,14 @@
 // MAGIC/TRAINN.BIN
+trainn_flip_task = 0x801B0000; // type:func
+trainn_start = 0x801B0054; // type:func
+trainn_lower_task = 0x801B0074; // type:func
+trainn_upper_task = 0x801B0354; // type:func
+trainn_setup_task = 0x801B054C; // type:func
+trainn_begin = 0x801B0658; // type:func
+trainn_tim = 0x801B06F0;
+trainn_model = 0x801C0810;
+trainn_packets1 = 0x801C1134;
+trainn_packets2 = 0x801CD134;
+trainn_packet = 0x801D9134;
+trainn_flip = 0x801D9138;
+trainn_targets = 0x801D913C;

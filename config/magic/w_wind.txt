@@ -1,1 +1,11 @@
 // MAGIC/W_WIND.BIN
+w_wind_puff_task = 0x801B0010; // type:func
+w_wind_whirl_task = 0x801B0208; // type:func
+w_wind_flip_task = 0x801B0460; // type:func
+w_wind_start = 0x801B04C0; // type:func
+w_wind_tim = 0x801B061C;
+w_wind_turn = 0x801B483C;
+w_wind_puffs = 0x801B484C;
+w_wind_targets = 0x801B4850;
+w_wind_packets = 0x801B4854;
+w_wind_packet = 0x801D4854;

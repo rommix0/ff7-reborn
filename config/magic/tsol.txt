@@ -1,1 +1,22 @@
 // MAGIC/TSOL.BIN
+tsol_flip_task = 0x801B0000; // type:func
+tsol_start = 0x801B0054; // type:func
+tsol_flash_task = 0x801B007C; // type:func
+tsol_model_task = 0x801B02AC; // type:func
+tsol_setup_task = 0x801B04EC; // type:func
+tsol_begin = 0x801B06EC; // type:func
+tsol_model = 0x801B0760;
+tsol_flash_sprite = 0x801B5B4C;
+tsol_flash_state = 0x801B5B5C;
+tsol_flash_x = 0x801B5B74;
+tsol_flash_matrix = 0x801B5B8C;
+tsol_packets1 = 0x801B5BAC;
+tsol_packets2 = 0x801C1BAC;
+tsol_packet = 0x801CDBAC;
+tsol_flip = 0x801CDBB0;
+tsol_targets = 0x801CDBB4;
+tsol_attacker = 0x801CDBB8;
+tsol_middle = 0x801CDBBC;
+tsol_from = 0x801CDBC4;
+tsol_place = 0x801CDBCC;
+tsol_place_view = 0x801CDBEC;

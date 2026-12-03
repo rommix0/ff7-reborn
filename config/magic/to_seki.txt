@@ -1,1 +1,23 @@
 // MAGIC/TO_SEKI.BIN
+to_seki_start = 0x801B0000; // type:func
+to_seki_draw_pieces = 0x801B0020; // type:func
+to_seki_draw_part = 0x801B0A48; // type:func
+to_seki_pieces_init = 0x801B1158; // type:func
+to_seki_pieces_step = 0x801B1214; // type:func
+to_seki_flip_task = 0x801B12E0; // type:func
+to_seki_puff_task = 0x801B1340; // type:func
+to_seki_stone_task = 0x801B1498; // type:func
+to_seki_target_task = 0x801B173C; // type:func
+to_seki_target = 0x801B198C; // type:func
+to_seki_begin = 0x801B1A58; // type:func
+to_seki_texture = 0x801B1ADC;
+to_seki_puff_frames = 0x801B9CF4;
+to_seki_puff = 0x801B9DB8;
+to_seki_stone_draw = 0x801B9DC4;
+to_seki_stone_scale = 0x801B9DD4;
+to_seki_stone_spin = 0x801B9DE4;
+to_seki_pieces_tumble = 0x801B9DEC;
+to_seki_pieces = 0x801B9DF4;
+to_seki_piece_steps = 0x801B9E94;
+to_seki_packets = 0x801B9F34;
+to_seki_packet = 0x801C1F34;

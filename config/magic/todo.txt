@@ -1,1 +1,15 @@
 // MAGIC/TODO.BIN
+todo_flip_task = 0x801B0000; // type:func
+todo_start = 0x801B0054; // type:func
+todo_sprites_task = 0x801B0074; // type:func
+todo_rain_task = 0x801B0190; // type:func
+todo_target = 0x801B03F4; // type:func
+todo_begin = 0x801B04E8; // type:func
+todo_texture = 0x801B058C;
+todo_sprite_set = 0x801B6988;
+todo_packets0 = 0x801B6994;
+todo_packets1 = 0x801C2994;
+todo_packet = 0x801CE994;
+todo_flip = 0x801CE998;
+todo_ring_next = 0x801CE99C;
+todo_ring = 0x801CE9A0;

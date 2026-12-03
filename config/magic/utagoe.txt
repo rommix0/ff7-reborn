@@ -1,1 +1,16 @@
 // MAGIC/UTAGOE.BIN
+utagoe_flip_task = 0x801B0000; // type:func
+utagoe_start = 0x801B0054; // type:func
+utagoe_note_task = 0x801B0074; // type:func
+utagoe_clock_task = 0x801B0218; // type:func
+utagoe_begin_task = 0x801B05EC; // type:func
+utagoe_setup = 0x801B06EC; // type:func
+utagoe_tim = 0x801B0794;
+utagoe_note = 0x801B4830;
+utagoe_packets0 = 0x801B483C;
+utagoe_packets1 = 0x801C083C;
+utagoe_packet = 0x801CC83C;
+utagoe_flip = 0x801CC840;
+utagoe_targets = 0x801CC844;
+utagoe_attacker = 0x801CC848;
+utagoe_origin = 0x801CC84C;

@@ -1,1 +1,21 @@
 // MAGIC/YAMI.BIN
+yami_start = 0x801B0000; // type:func
+yami_flip_task = 0x801B0020; // type:func
+yami_flash_task = 0x801B008C; // type:func
+yami_burst_task = 0x801B0144; // type:func
+yami_shape_task = 0x801B0264; // type:func
+yami_target_task = 0x801B0878; // type:func
+yami_target = 0x801B0C9C; // type:func
+yami_begin = 0x801B0D5C; // type:func
+yami_texture = 0x801B0DD8;
+yami_shape_sprite_frames = 0x801D5A24;
+yami_burst_frames = 0x801D5B0C;
+yami_flash_frames = 0x801D5C94;
+yami_sprites = 0x801D5D58;
+yami_shape_scale = 0x801D5D70;
+yami_shape_draw = 0x801D5D80;
+yami_shape_sprite = 0x801D5D90;
+yami_beam_sprite = 0x801D5D9C;
+yami_shape_models = 0x801D5DA8;
+yami_packets = 0x801D5DD4;
+yami_packet = 0x801EDDD4;

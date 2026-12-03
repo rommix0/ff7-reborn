@@ -1,1 +1,24 @@
 // MAGIC/TSURARA.BIN
+tsurara_start = 0x801B0000; // type:func
+tsurara_flip_task = 0x801B0020; // type:func
+tsurara_place = 0x801B00B0; // type:func
+tsurara_chip_task = 0x801B01A8; // type:func
+tsurara_shard_task = 0x801B0304; // type:func
+tsurara_icicle_task = 0x801B03F0; // type:func
+tsurara_ring_task = 0x801B058C; // type:func
+tsurara_main_task = 0x801B06D0; // type:func
+tsurara_target = 0x801B0B78; // type:func
+tsurara_begin = 0x801B0C38; // type:func
+tsurara_tim = 0x801B0CDC;
+tsurara_shard_frames = 0x801D18C4;
+tsurara_chip_sprites = 0x801D1A88;
+tsurara_chip_books = 0x801D1A94;
+tsurara_shard_sprites = 0x801D1A9C;
+tsurara_icicle_scale = 0x801D1AAC;
+tsurara_icicle_draw = 0x801D1ABC;
+tsurara_icicle_models = 0x801D1ACC;
+tsurara_ring_matrix = 0x801D1ADC;
+tsurara_ring_draw = 0x801D1AFC;
+tsurara_place_matrix = 0x801D1B0C;
+tsurara_packets = 0x801D1B4C;
+tsurara_packet = 0x801E9B4C;

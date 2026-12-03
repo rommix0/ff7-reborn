@@ -1,1 +1,18 @@
 // MAGIC/ZENBAKU.BIN
+zenbaku_flip_task = 0x801B0000; // type:func
+zenbaku_start = 0x801B0054; // type:func
+zenbaku_big_puff_task = 0x801B0074; // type:func
+zenbaku_small_puff_task = 0x801B018C; // type:func
+zenbaku_blast_task = 0x801B02A4; // type:func
+zenbaku_begin_task = 0x801B07A4; // type:func
+zenbaku_begin = 0x801B0860; // type:func
+zenbaku_texture = 0x801B08E4;
+zenbaku_big_puff = 0x801C10F8;
+zenbaku_small_puff = 0x801C1104;
+zenbaku_packets0 = 0x801C1110;
+zenbaku_packets1 = 0x801CD110;
+zenbaku_packet = 0x801D9110;
+zenbaku_flip = 0x801D9114;
+zenbaku_targets = 0x801D9118;
+zenbaku_next_puff = 0x801D911C;
+zenbaku_puffs = 0x801D9120;
