@@ -64,32 +64,28 @@ int spade1_angle_axis(VECTOR *a, VECTOR *b, VECTOR *axis)
 /* The rotation by angle about a unit axis. */
 void spade1_axis_matrix(int angle, MATRIX *m, VECTOR *axis);
 
-#ifdef NON_MATCHING
-/* Two temporaries swap: the game keeps x in t4 and 0x1000 in t5 (a dozen forms tried). */
+/* 0x1000 sits in a variable of its own: as a constant GCC gives it the register x gets in the game. */
 void spade1_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
 {
     int s = rsin(angle);
     int c = rcos(angle);
-    int x = axis->vx, y = axis->vy, z = axis->vz;
-    int xx = x * x >> 12, yy = y * y >> 12, zz = z * z >> 12;
-    int xy, xz, yz;
-
-    m->m[0][0] = xx + ((0x1000 - xx) * c >> 12);
-    xy = (x * y >> 12) * (0x1000 - c) >> 12;
-    m->m[0][1] = xy - (z * s >> 12);
-    xz = (x * z >> 12) * (0x1000 - c) >> 12;
-    m->m[0][2] = xz + (y * s >> 12);
-    m->m[1][0] = xy + (z * s >> 12);
-    m->m[1][1] = yy + ((0x1000 - yy) * c >> 12);
-    yz = (y * z >> 12) * (0x1000 - c) >> 12;
-    m->m[1][2] = yz - (x * s >> 12);
-    m->m[2][0] = xz - (y * s >> 12);
-    m->m[2][1] = yz + (x * s >> 12);
-    m->m[2][2] = zz + ((0x1000 - zz) * c >> 12);
+    int x = axis->vx;
+    int y = axis->vy;
+    int z = axis->vz;
+    int one = 0x1000;
+    int xx = x * x >> 12;
+    int yy = y * y >> 12;
+    int zz = z * z >> 12;
+    m->m[0][0] = xx + ((one - xx) * c >> 12);
+    m->m[0][1] = ((x * y >> 12) * (one - c) >> 12) - (z * s >> 12);
+    m->m[0][2] = ((x * z >> 12) * (one - c) >> 12) + (y * s >> 12);
+    m->m[1][0] = ((x * y >> 12) * (one - c) >> 12) + (z * s >> 12);
+    m->m[1][1] = yy + ((one - yy) * c >> 12);
+    m->m[1][2] = ((y * z >> 12) * (one - c) >> 12) - (x * s >> 12);
+    m->m[2][0] = ((x * z >> 12) * (one - c) >> 12) - (y * s >> 12);
+    m->m[2][1] = ((y * z >> 12) * (one - c) >> 12) + (x * s >> 12);
+    m->m[2][2] = zz + ((one - zz) * c >> 12);
 }
-#else
-INCLUDE_ASM("asm/magic/spade1/nonmatchings/spade1", spade1_axis_matrix);
-#endif
 
 /* Moves p onto the plane through o with the unit normal n. */
 void spade1_onto_plane(SVECTOR *p, SVECTOR *o, VECTOR *n)
@@ -371,24 +367,22 @@ void spade1_hit_task(void)
 /* Runs once: starts the timeline and the hit at the first target, and finds the attacker's hand. */
 void spade1_begin_task(void);
 
-#ifdef NON_MATCHING
-/* Scheduling: the game loads the tasks' base before shifting the slot (a handful of forms tried). */
+/* The tasks' base taken into a local first: the game loads it before shifting the slot. */
 void spade1_begin_task(void)
 {
     SVECTOR at;
+    BattleTask *tasks;
     SpadeTask *t;
 
     D_80162978[D_8015169C].t.state = -1;
     battle_bone_position(spade1_target, D_801518E4[spade1_target].bone[0], &at);
-    t = (SpadeTask *)&D_80162978[battle_task_start(spade1_timeline_task)];
+    tasks = D_80162978;
+    t = (SpadeTask *)&tasks[battle_task_start(spade1_timeline_task)];
     t->pos = at;
     spade1_find_hand();
     t = (SpadeTask *)&D_80162978[battle_task_start(spade1_hit_task)];
     t->pos = at;
 }
-#else
-INCLUDE_ASM("asm/magic/spade1/nonmatchings/spade1", spade1_begin_task);
-#endif
 
 void spade1_setup(int targets, int attacker)
 {

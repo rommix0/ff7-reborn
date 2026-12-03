@@ -553,8 +553,7 @@ int hades_turn_between(VECTOR *a, VECTOR *b, VECTOR *axis)
 }
 
 /* The matrix turning by angle round axis. */
-#ifdef NON_MATCHING
-/* Register allocation only: x and the constant 0x1000 swap t4 and t5, as in every file that has it. */
+/* 0x1000 sits in a variable of its own: as a constant GCC gives it the register x gets in the game. */
 void hades_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
 {
     int s = rsin(angle);
@@ -562,22 +561,20 @@ void hades_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
     int x = axis->vx;
     int y = axis->vy;
     int z = axis->vz;
+    int one = 0x1000;
     int xx = x * x >> 12;
     int yy = y * y >> 12;
     int zz = z * z >> 12;
-    m->m[0][0] = xx + ((0x1000 - xx) * c >> 12);
-    m->m[0][1] = ((x * y >> 12) * (0x1000 - c) >> 12) - (z * s >> 12);
-    m->m[0][2] = ((x * z >> 12) * (0x1000 - c) >> 12) + (y * s >> 12);
-    m->m[1][0] = ((x * y >> 12) * (0x1000 - c) >> 12) + (z * s >> 12);
-    m->m[1][1] = yy + ((0x1000 - yy) * c >> 12);
-    m->m[1][2] = ((y * z >> 12) * (0x1000 - c) >> 12) - (x * s >> 12);
-    m->m[2][0] = ((x * z >> 12) * (0x1000 - c) >> 12) - (y * s >> 12);
-    m->m[2][1] = ((y * z >> 12) * (0x1000 - c) >> 12) + (x * s >> 12);
-    m->m[2][2] = zz + ((0x1000 - zz) * c >> 12);
+    m->m[0][0] = xx + ((one - xx) * c >> 12);
+    m->m[0][1] = ((x * y >> 12) * (one - c) >> 12) - (z * s >> 12);
+    m->m[0][2] = ((x * z >> 12) * (one - c) >> 12) + (y * s >> 12);
+    m->m[1][0] = ((x * y >> 12) * (one - c) >> 12) + (z * s >> 12);
+    m->m[1][1] = yy + ((one - yy) * c >> 12);
+    m->m[1][2] = ((y * z >> 12) * (one - c) >> 12) - (x * s >> 12);
+    m->m[2][0] = ((x * z >> 12) * (one - c) >> 12) - (y * s >> 12);
+    m->m[2][1] = ((y * z >> 12) * (one - c) >> 12) + (x * s >> 12);
+    m->m[2][2] = zz + ((one - zz) * c >> 12);
 }
-#else
-INCLUDE_ASM("asm/magic/hades/nonmatchings/hades", hades_axis_matrix);
-#endif
 
 /* Moves p onto the plane through o with normal n. */
 void hades_onto_plane(SVECTOR *p, SVECTOR *o, VECTOR *n)
@@ -987,9 +984,8 @@ int hades_script_value(short **pc)
 
 /* Eases x (0-0x1000): each 0x100 of k folds it through a quarter sine (k negative: from the other end), the low byte
  * blends the last fold with x. */
-#ifdef NON_MATCHING
-/* Two registers: the game keeps the running x in a0 where the folds start from the other end, this C its copy (as
- * in every file that has it). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int hades_ease(int x, int k)
 {
     int x0 = x, n, i;
@@ -1008,222 +1004,219 @@ int hades_ease(int x, int k)
     } else
         return x;
     n = (k & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/hades/nonmatchings/hades", hades_ease);
-#endif
 
-#ifdef NON_MATCHING
-/* Written, not yet tried against the game's: 1053 instructions and two switches, catastro's camera task over this
- * file's data. */
+/* Kujata's camera task, but op 3 projects the other point by this point's frames, not its own (as the game). */
 /* Runs the camera script: each step (a word: the op, 0x40 for the eye) sets up a move of one point, read until both
  * points have frames to go; then moves them a frame and sets the battle camera from them. */
 void hades_camera_task(void)
 {
     HadesCamTask *t = (HadesCamTask *)&D_80162978[D_8015169C];
     SVECTOR *d = (SVECTOR *)0x1F800000;
-    SVECTOR *o = (SVECTOR *)0x1F800008;
-    VECTOR *w = (VECTOR *)0x1F800010;
-    HadesCam *c, *other;
+    SVECTOR *p = (SVECTOR *)0x1F800008;
+    VECTOR *v = (VECTOR *)0x1F800010;
+    long unused[64]; /* the game's frame has these 256 bytes, which nothing touches */
     long flag;
-    int op, i, k;
+    unsigned short op;
+    int i, s;
 
-    if (!D_80062D98) {
-        if (!t->frame) {
-            hades_camera_eye.actor = hades_camera_target.actor = -1;
-            hades_camera_eye.frames = hades_camera_target.frames = 0;
-            t->frame = 1;
-        }
-        while (!hades_camera_eye.frames || !hades_camera_target.frames) {
-            op = *t->script++;
-            if (op & 0x40) {
-                hades_camera_point = &hades_camera_eye;
-                hades_camera_other = &hades_camera_target;
-            } else {
-                hades_camera_point = &hades_camera_target;
-                hades_camera_other = &hades_camera_eye;
-            }
-            c = hades_camera_point;
-            other = hades_camera_other;
-            switch (c->op = op & 0xFF3F) {
-            case 1:
-                c->pos.vx = *t->script++;
-                c->pos.vy = *t->script++;
-                c->pos.vz = *t->script++;
-                break;
-            case 2:
-                c->frames = hades_script_value(&t->script);
-                c->v.vx = (*t->script++ - c->pos.vx) / c->frames;
-                c->v.vy = (*t->script++ - c->pos.vy) / c->frames;
-                c->v.vz = (*t->script++ - c->pos.vz) / c->frames;
-                break;
-            case 3:
-                d->vx = other->pos.vx - c->pos.vx;
-                d->vy = other->pos.vy - c->pos.vy;
-                d->vz = other->pos.vz - c->pos.vz;
-                c->t = SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz);
-                c->a = c->pos;
-                c->frames = hades_script_value(&t->script);
-                d->vx = *t->script++;
-                d->vy = *t->script++;
-                d->vz = *t->script++;
-                c->v.vx = (d->vx - c->pos.vx) / c->frames;
-                c->v.vy = (d->vy - c->pos.vy) / c->frames;
-                c->v.vz = (d->vz - c->pos.vz) / c->frames;
-                if (other->op == 2) {
-                    o->vx = other->pos.vx + other->v.vx * other->frames;
-                    o->vy = other->pos.vy + other->v.vy * other->frames;
-                    o->vz = other->pos.vz + other->v.vz * other->frames;
-                } else {
-                    o->vx = other->pos.vx;
-                    o->vy = other->pos.vy;
-                    o->vz = other->pos.vz;
-                }
-                d->vx -= o->vx;
-                d->vy -= o->vy;
-                d->vz -= o->vz;
-                c->dt = (SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz) - c->t) / c->frames;
-                break;
-            case 4:
-                c->frames = hades_script_value(&t->script);
-                d->vx = *t->script++ - c->pos.vx;
-                d->vy = *t->script++ - c->pos.vy;
-                d->vz = *t->script++ - c->pos.vz;
-                c->a.vx = (d->vx - c->v.vx * c->frames) * 2 / (c->frames * c->frames);
-                c->a.vy = (d->vy - c->v.vy * c->frames) * 2 / (c->frames * c->frames);
-                c->a.vz = (d->vz - c->v.vz * c->frames) * 2 / (c->frames * c->frames);
-                break;
-            case 5:
-                c->frames = hades_script_value(&t->script);
-                c->curve = *t->script++;
-                c->dt = 0x1000 / c->frames;
-                c->t = 0;
-                c->a.vx = c->pos.vx;
-                c->a.vy = c->pos.vy;
-                c->a.vz = c->pos.vz;
-                c->v.vx = *t->script++ - c->pos.vx;
-                c->v.vy = *t->script++ - c->pos.vy;
-                c->v.vz = *t->script++ - c->pos.vz;
-                break;
-            case 6:
-                c->actor = *t->script++;
-                if (!c->actor)
-                    c->actor = t->actor;
-                c->bone = *t->script++;
-                break;
-            case 7:
-                c->actor = -1;
-                break;
-            case 0:
-            case 9:
-                c->frames = hades_script_value(&t->script);
-                break;
-            case 8:
-                D_80162084 = *t->script++;
-                break;
-            default:
-                t->state = -1;
-                return;
-            }
-        }
-        hades_camera_point = &hades_camera_eye;
-        hades_camera_other = &hades_camera_target;
-        for (i = 0; i < 2; i++) {
-            c = hades_camera_point;
-            other = hades_camera_other;
-            switch (c->op) {
-            case 4:
-                c->v.vx += c->a.vx;
-                c->v.vy += c->a.vy;
-                c->v.vz += c->a.vz;
-                /* fall through */
-            case 2:
-                c->pos.vx += c->v.vx;
-                c->pos.vy += c->v.vy;
-                c->pos.vz += c->v.vz;
-                break;
-            case 3:
-                c->a.vx += c->v.vx;
-                c->a.vy += c->v.vy;
-                c->a.vz += c->v.vz;
-                c->t += c->dt;
-                w->vx = other->pos.vx - c->a.vx;
-                w->vy = other->pos.vy - c->a.vy;
-                w->vz = other->pos.vz - c->a.vz;
-                VectorNormalS(w, d);
-                c->pos.vx = other->pos.vx - (d->vx * c->t >> 12);
-                c->pos.vy = other->pos.vy - (d->vy * c->t >> 12);
-                c->pos.vz = other->pos.vz - (d->vz * c->t >> 12);
-                break;
-            case 5:
-                c->t += c->dt;
-                k = hades_ease(c->t, c->curve);
-                c->pos.vx = c->a.vx + (c->v.vx * k >> 12);
-                c->pos.vy = c->a.vy + (c->v.vy * k >> 12);
-                c->pos.vz = c->a.vz + (c->v.vz * k >> 12);
-                break;
-            }
-            c->frames--;
+    if (D_80062D98)
+        goto place;
+    if (!t->frame) {
+        hades_camera_target.actor = hades_camera_eye.actor = -1;
+        hades_camera_eye.frames = 0;
+        hades_camera_target.frames = 0;
+        t->frame = 1;
+    }
+    while (!hades_camera_eye.frames || !hades_camera_target.frames) {
+        op = *t->script++;
+        if (op & 0x40) {
+            hades_camera_point = &hades_camera_eye;
+            hades_camera_other = &hades_camera_target;
+        } else {
             hades_camera_point = &hades_camera_target;
             hades_camera_other = &hades_camera_eye;
         }
+        hades_camera_point->op = op & 0xFF3F;
+        switch ((short)(op & 0xFF3F)) {
+        case 1:
+            hades_camera_point->pos.vx = *t->script++;
+            hades_camera_point->pos.vy = *t->script++;
+            hades_camera_point->pos.vz = *t->script++;
+            break;
+        case 2:
+            hades_camera_point->frames = hades_script_value(&t->script);
+            hades_camera_point->v.vx = (*t->script++ - hades_camera_point->pos.vx) / hades_camera_point->frames;
+            hades_camera_point->v.vy = (*t->script++ - hades_camera_point->pos.vy) / hades_camera_point->frames;
+            hades_camera_point->v.vz = (*t->script++ - hades_camera_point->pos.vz) / hades_camera_point->frames;
+            break;
+        case 3:
+            d->vx = hades_camera_other->pos.vx - hades_camera_point->pos.vx;
+            d->vy = hades_camera_other->pos.vy - hades_camera_point->pos.vy;
+            d->vz = hades_camera_other->pos.vz - hades_camera_point->pos.vz;
+            hades_camera_point->t = SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz);
+            hades_camera_point->a = hades_camera_point->pos;
+            hades_camera_point->frames = hades_script_value(&t->script);
+            d->vx = *t->script++;
+            d->vy = *t->script++;
+            d->vz = *t->script++;
+            hades_camera_point->v.vx = (d->vx - hades_camera_point->pos.vx) / hades_camera_point->frames;
+            hades_camera_point->v.vy = (d->vy - hades_camera_point->pos.vy) / hades_camera_point->frames;
+            hades_camera_point->v.vz = (d->vz - hades_camera_point->pos.vz) / hades_camera_point->frames;
+            if (hades_camera_other->op == 2) {
+                p->vx = hades_camera_other->pos.vx + hades_camera_other->v.vx * hades_camera_point->frames;
+                p->vy = hades_camera_other->pos.vy + hades_camera_other->v.vy * hades_camera_point->frames;
+                p->vz = hades_camera_other->pos.vz + hades_camera_other->v.vz * hades_camera_point->frames;
+            } else {
+                p->vx = hades_camera_other->pos.vx;
+                p->vy = hades_camera_other->pos.vy;
+                p->vz = hades_camera_other->pos.vz;
+            }
+            d->vx -= p->vx;
+            d->vy -= p->vy;
+            d->vz -= p->vz;
+            hades_camera_point->dt = (SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz) - hades_camera_point->t) /
+                               hades_camera_point->frames;
+            break;
+        case 4:
+            hades_camera_point->frames = hades_script_value(&t->script);
+            d->vx = *t->script++ - hades_camera_point->pos.vx;
+            d->vy = *t->script++ - hades_camera_point->pos.vy;
+            d->vz = *t->script++ - hades_camera_point->pos.vz;
+            hades_camera_point->a.vx = (d->vx - hades_camera_point->v.vx * hades_camera_point->frames) * 2 /
+                                  (hades_camera_point->frames * hades_camera_point->frames);
+            hades_camera_point->a.vy = (d->vy - hades_camera_point->v.vy * hades_camera_point->frames) * 2 /
+                                  (hades_camera_point->frames * hades_camera_point->frames);
+            hades_camera_point->a.vz = (d->vz - hades_camera_point->v.vz * hades_camera_point->frames) * 2 /
+                                  (hades_camera_point->frames * hades_camera_point->frames);
+            break;
+        case 5:
+            hades_camera_point->frames = hades_script_value(&t->script);
+            hades_camera_point->curve = *t->script++;
+            hades_camera_point->t = 0;
+            hades_camera_point->a.vx = hades_camera_point->pos.vx;
+            hades_camera_point->a.vy = hades_camera_point->pos.vy;
+            hades_camera_point->a.vz = hades_camera_point->pos.vz;
+            hades_camera_point->dt = 0x1000 / hades_camera_point->frames;
+            hades_camera_point->v.vx = *t->script++ - hades_camera_point->pos.vx;
+            hades_camera_point->v.vy = *t->script++ - hades_camera_point->pos.vy;
+            hades_camera_point->v.vz = *t->script++ - hades_camera_point->pos.vz;
+            break;
+        case 6:
+            if (!(hades_camera_point->actor = *t->script++))
+                hades_camera_point->actor = t->actor;
+            hades_camera_point->bone = *t->script++;
+            break;
+        case 7:
+            hades_camera_point->actor = -1;
+            break;
+        case 0:
+        case 9:
+            hades_camera_point->frames = hades_script_value(&t->script);
+            break;
+        case 8:
+            D_80162084 = *t->script++;
+            break;
+        default:
+            t->state = -1;
+            return;
+        }
     }
-    if (!t->m) {
+    hades_camera_point = &hades_camera_eye;
+    hades_camera_other = &hades_camera_target;
+    for (i = 0; i < 2; i++) {
+        switch (hades_camera_point->op) {
+        case 4:
+            hades_camera_point->v.vx += hades_camera_point->a.vx;
+            hades_camera_point->v.vy += hades_camera_point->a.vy;
+            hades_camera_point->v.vz += hades_camera_point->a.vz;
+        case 2:
+            hades_camera_point->pos.vx += hades_camera_point->v.vx;
+            hades_camera_point->pos.vy += hades_camera_point->v.vy;
+            hades_camera_point->pos.vz += hades_camera_point->v.vz;
+            break;
+        case 3:
+            hades_camera_point->a.vx += hades_camera_point->v.vx;
+            hades_camera_point->a.vy += hades_camera_point->v.vy;
+            hades_camera_point->a.vz += hades_camera_point->v.vz;
+            hades_camera_point->t += hades_camera_point->dt;
+            v->vx = hades_camera_other->pos.vx - hades_camera_point->a.vx;
+            v->vy = hades_camera_other->pos.vy - hades_camera_point->a.vy;
+            v->vz = hades_camera_other->pos.vz - hades_camera_point->a.vz;
+            VectorNormalS(v, d);
+            hades_camera_point->pos.vx = hades_camera_other->pos.vx - (d->vx * hades_camera_point->t >> 12);
+            hades_camera_point->pos.vy = hades_camera_other->pos.vy - (d->vy * hades_camera_point->t >> 12);
+            hades_camera_point->pos.vz = hades_camera_other->pos.vz - (d->vz * hades_camera_point->t >> 12);
+            break;
+        case 5:
+            s = hades_ease(hades_camera_point->t += hades_camera_point->dt, hades_camera_point->curve);
+            hades_camera_point->pos.vx = hades_camera_point->a.vx + (hades_camera_point->v.vx * s >> 12);
+            hades_camera_point->pos.vy = hades_camera_point->a.vy + (hades_camera_point->v.vy * s >> 12);
+            hades_camera_point->pos.vz = hades_camera_point->a.vz + (hades_camera_point->v.vz * s >> 12);
+            break;
+        case 0:
+        case 1:
+            break;
+        }
+        hades_camera_point->frames--;
+        hades_camera_point = &hades_camera_target;
+        hades_camera_other = &hades_camera_eye;
+    }
+place:
+    if (t->m) {
+        if (hades_camera_eye.op != 9) {
+            SetRotMatrix(t->m);
+            SetTransMatrix(t->m);
+            if (hades_camera_eye.actor == -1) {
+                RotTrans(&hades_camera_eye.pos, v, &flag);
+                D_80158D00.vx = v->vx;
+                D_80158D00.vy = v->vy;
+                D_80158D00.vz = v->vz;
+            } else {
+                ApplyRotMatrix(&hades_camera_eye.pos, v);
+                if (hades_camera_eye.bone != -1) {
+                    battle_bone_position(hades_camera_eye.actor, hades_camera_eye.bone, d);
+                } else {
+                    d->vx = D_801518E4[hades_camera_eye.actor].node.pos.vx;
+                    d->vy = D_801518E4[hades_camera_eye.actor].node.pos.vy;
+                    d->vz = D_801518E4[hades_camera_eye.actor].node.pos.vz;
+                }
+                D_80158D00.vx = v->vx + d->vx;
+                D_80158D00.vy = v->vy + d->vy;
+                D_80158D00.vz = v->vz + d->vz;
+                SetRotMatrix(t->m);
+                SetTransMatrix(t->m);
+            }
+        }
+        if (hades_camera_target.op == 9)
+            return;
+        if (hades_camera_target.actor == -1) {
+            RotTrans(&hades_camera_target.pos, v, &flag);
+            D_801031E8.vx = v->vx;
+            D_801031E8.vy = v->vy;
+            D_801031E8.vz = v->vz;
+        } else {
+            ApplyRotMatrix(&hades_camera_target.pos, v);
+            if (hades_camera_target.bone != -1) {
+                battle_bone_position(hades_camera_target.actor, hades_camera_target.bone, d);
+            } else {
+                d->vx = D_801518E4[hades_camera_target.actor].node.pos.vx;
+                d->vy = D_801518E4[hades_camera_target.actor].node.pos.vy;
+                d->vz = D_801518E4[hades_camera_target.actor].node.pos.vz;
+            }
+            D_801031E8.vx = v->vx + d->vx;
+            D_801031E8.vy = v->vy + d->vy;
+            D_801031E8.vz = v->vz + d->vz;
+        }
+    } else {
         if (hades_camera_eye.op != 9)
             D_80158D00 = hades_camera_eye.pos;
         if (hades_camera_target.op != 9)
             D_801031E8 = hades_camera_target.pos;
-        return;
     }
-    if (hades_camera_eye.op != 9) {
-        SetRotMatrix(t->m);
-        SetTransMatrix(t->m);
-        if (hades_camera_eye.actor == -1) {
-            RotTrans(&hades_camera_eye.pos, w, &flag);
-            D_80158D00.vx = w->vx;
-            D_80158D00.vy = w->vy;
-            D_80158D00.vz = w->vz;
-        } else {
-            ApplyRotMatrix(&hades_camera_eye.pos, w);
-            if (hades_camera_eye.bone != -1)
-                battle_bone_position(hades_camera_eye.actor, hades_camera_eye.bone, d);
-            else {
-                d->vx = D_801518E4[hades_camera_eye.actor].node.pos.vx;
-                d->vy = D_801518E4[hades_camera_eye.actor].node.pos.vy;
-                d->vz = D_801518E4[hades_camera_eye.actor].node.pos.vz;
-            }
-            D_80158D00.vx = w->vx + d->vx;
-            D_80158D00.vy = w->vy + d->vy;
-            D_80158D00.vz = w->vz + d->vz;
-            SetRotMatrix(t->m);
-            SetTransMatrix(t->m);
-        }
-    }
-    if (hades_camera_target.op == 9)
-        return;
-    if (hades_camera_target.actor == -1) {
-        RotTrans(&hades_camera_target.pos, w, &flag);
-        D_801031E8.vx = w->vx;
-        D_801031E8.vy = w->vy;
-        D_801031E8.vz = w->vz;
-        return;
-    }
-    ApplyRotMatrix(&hades_camera_target.pos, w);
-    if (hades_camera_target.bone != -1)
-        battle_bone_position(hades_camera_target.actor, hades_camera_target.bone, d);
-    else {
-        d->vx = D_801518E4[hades_camera_target.actor].node.pos.vx;
-        d->vy = D_801518E4[hades_camera_target.actor].node.pos.vy;
-        d->vz = D_801518E4[hades_camera_target.actor].node.pos.vz;
-    }
-    D_801031E8.vx = w->vx + d->vx;
-    D_801031E8.vy = w->vy + d->vy;
-    D_801031E8.vz = w->vz + d->vz;
 }
-#else
-INCLUDE_ASM("asm/magic/hades/nonmatchings/hades", hades_camera_task);
-#endif
 
 void hades_camera_start(short *script, MATRIX *m, int actor)
 {

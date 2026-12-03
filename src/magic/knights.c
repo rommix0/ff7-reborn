@@ -1268,9 +1268,8 @@ int knights_script_value(short **pc)
 
 /* Eases x (0-0x1000): each 0x100 of k folds it through a quarter sine (k negative: from the other end), the low byte
  * blends the last fold with x. */
-#ifdef NON_MATCHING
-/* Two registers: the game keeps the running x in a0 where the folds start from the other end, this C its copy (as in
- * every file that has it). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int knights_ease(int x, int k)
 {
     int x0 = x, n, i;
@@ -1289,11 +1288,9 @@ int knights_ease(int x, int k)
     } else
         return x;
     n = (k & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/knights/nonmatchings/knights", knights_ease);
-#endif
 
 /* Where a knight's bone (-1: the knight) is in the camera's space; m is not used. */
 void knights_point(int who, int bone, MATRIX *m, SVECTOR *out)

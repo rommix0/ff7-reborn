@@ -124,13 +124,6 @@ typedef struct {
     long otz, p, flag;
 } AntlionGrain;
 
-/* The scratchpad as the camera script uses it. */
-typedef struct {
-    SVECTOR a, b;
-    VECTOR c;
-} AntlionCamScratch;
-#define CAM_SCRATCH ((AntlionCamScratch *)0x1F800000)
-
 /* The eye or the target as the camera script moves it (0x2C bytes). */
 typedef struct {
     short op;     /* the move running: 2 a line, 3 round the other point, 4 accelerating, 5 eased, 9 none */
@@ -485,8 +478,8 @@ int antlion_script_value(short **pc)
 
 /* Eases x (0-0x1000): each 0x100 of k folds it through a quarter sine (k negative: from the other end), the low byte
  * blends the last fold with x. */
-#ifdef NON_MATCHING
-/* Two registers: the game keeps the running x in a0 where the folds start from the other end, this C its copy. */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int antlion_ease(int x, int k)
 {
     int x0 = x, n, i;
@@ -505,11 +498,9 @@ int antlion_ease(int x, int k)
     } else
         return x;
     n = (k & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/antlion/nonmatchings/antlion", antlion_ease);
-#endif
 
 /* Where an actor's bone (-1: the actor) is under m. */
 void antlion_point_under(int actor, int bone, MATRIX *m, SVECTOR *out)
@@ -531,22 +522,25 @@ void antlion_point_under(int actor, int bone, MATRIX *m, SVECTOR *out)
 }
 
 /* Runs the camera script: each step moves the eye or the target (op 0x40) for some frames; then both are placed. */
-#ifdef NON_MATCHING
-/* 1001 instructions and two switches: this C does the same work, not tried against the game's yet. */
+/* The scratchpad's vectors through pointers of their own (the game keeps them in s1-s3) and satan_camera_task's
+ * switch on the short op: the form the game compiled. */
 void antlion_camera_task(void)
 {
     AntlionCamTask *t = (AntlionCamTask *)&D_80162978[D_8015169C];
-    AntlionCamScratch *s = CAM_SCRATCH;
+    SVECTOR *d, *p;
+    VECTOR *v;
     long unused[64];
     long flag;
     unsigned short op;
-    int i;
+    int i, e;
 
+    d = (SVECTOR *)0x1F800000;
+    p = (SVECTOR *)0x1F800008;
+    v = (VECTOR *)0x1F800010;
     if (D_80062D98)
         goto place;
     if (!t->frame) {
-        antlion_eye.actor = -1;
-        antlion_target.actor = -1;
+        antlion_target.actor = antlion_eye.actor = -1;
         antlion_eye.frames = 0;
         antlion_target.frames = 0;
         t->frame = 1;
@@ -561,7 +555,7 @@ void antlion_camera_task(void)
             antlion_cam_other = &antlion_eye;
         }
         antlion_cam_cur->op = op & 0xFF3F;
-        switch (antlion_cam_cur->op) {
+        switch ((short)(op & 0xFF3F)) {
         case 1:
             antlion_cam_cur->pos.vx = *t->script++;
             antlion_cam_cur->pos.vy = *t->script++;
@@ -569,86 +563,85 @@ void antlion_camera_task(void)
             break;
         case 2:
             antlion_cam_cur->frames = antlion_script_value(&t->script);
-            antlion_cam_cur->vel.vx = ((short)*t->script++ - antlion_cam_cur->pos.vx) / antlion_cam_cur->frames;
-            antlion_cam_cur->vel.vy = ((short)*t->script++ - antlion_cam_cur->pos.vy) / antlion_cam_cur->frames;
-            antlion_cam_cur->vel.vz = ((short)*t->script++ - antlion_cam_cur->pos.vz) / antlion_cam_cur->frames;
+            antlion_cam_cur->vel.vx = (*t->script++ - antlion_cam_cur->pos.vx) / antlion_cam_cur->frames;
+            antlion_cam_cur->vel.vy = (*t->script++ - antlion_cam_cur->pos.vy) / antlion_cam_cur->frames;
+            antlion_cam_cur->vel.vz = (*t->script++ - antlion_cam_cur->pos.vz) / antlion_cam_cur->frames;
             break;
         case 3:
-            s->a.vx = antlion_cam_other->pos.vx - antlion_cam_cur->pos.vx;
-            s->a.vy = antlion_cam_other->pos.vy - antlion_cam_cur->pos.vy;
-            s->a.vz = antlion_cam_other->pos.vz - antlion_cam_cur->pos.vz;
-            antlion_cam_cur->dist = SquareRoot0(s->a.vx * s->a.vx + s->a.vy * s->a.vy + s->a.vz * s->a.vz);
+            d->vx = antlion_cam_other->pos.vx - antlion_cam_cur->pos.vx;
+            d->vy = antlion_cam_other->pos.vy - antlion_cam_cur->pos.vy;
+            d->vz = antlion_cam_other->pos.vz - antlion_cam_cur->pos.vz;
+            antlion_cam_cur->dist = SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz);
             antlion_cam_cur->from = antlion_cam_cur->pos;
             antlion_cam_cur->frames = antlion_script_value(&t->script);
-            s->a.vx = *t->script++;
-            s->a.vy = *t->script++;
-            s->a.vz = *t->script++;
-            antlion_cam_cur->vel.vx = (s->a.vx - antlion_cam_cur->pos.vx) / antlion_cam_cur->frames;
-            antlion_cam_cur->vel.vy = (s->a.vy - antlion_cam_cur->pos.vy) / antlion_cam_cur->frames;
-            antlion_cam_cur->vel.vz = (s->a.vz - antlion_cam_cur->pos.vz) / antlion_cam_cur->frames;
+            d->vx = *t->script++;
+            d->vy = *t->script++;
+            d->vz = *t->script++;
+            antlion_cam_cur->vel.vx = (d->vx - antlion_cam_cur->pos.vx) / antlion_cam_cur->frames;
+            antlion_cam_cur->vel.vy = (d->vy - antlion_cam_cur->pos.vy) / antlion_cam_cur->frames;
+            antlion_cam_cur->vel.vz = (d->vz - antlion_cam_cur->pos.vz) / antlion_cam_cur->frames;
             if (antlion_cam_other->op == 2) {
-                s->b.vx = antlion_cam_other->pos.vx + antlion_cam_other->vel.vx * antlion_cam_cur->frames;
-                s->b.vy = antlion_cam_other->pos.vy + antlion_cam_other->vel.vy * antlion_cam_cur->frames;
-                s->b.vz = antlion_cam_other->pos.vz + antlion_cam_other->vel.vz * antlion_cam_cur->frames;
+                p->vx = antlion_cam_other->pos.vx + antlion_cam_other->vel.vx * antlion_cam_cur->frames;
+                p->vy = antlion_cam_other->pos.vy + antlion_cam_other->vel.vy * antlion_cam_cur->frames;
+                p->vz = antlion_cam_other->pos.vz + antlion_cam_other->vel.vz * antlion_cam_cur->frames;
             } else {
-                s->b.vx = antlion_cam_other->pos.vx;
-                s->b.vy = antlion_cam_other->pos.vy;
-                s->b.vz = antlion_cam_other->pos.vz;
+                p->vx = antlion_cam_other->pos.vx;
+                p->vy = antlion_cam_other->pos.vy;
+                p->vz = antlion_cam_other->pos.vz;
             }
-            s->a.vx -= s->b.vx;
-            s->a.vy -= s->b.vy;
-            s->a.vz -= s->b.vz;
-            antlion_cam_cur->step = (SquareRoot0(s->a.vx * s->a.vx + s->a.vy * s->a.vy + s->a.vz * s->a.vz) -
-                                antlion_cam_cur->dist) /
-                               antlion_cam_cur->frames;
+            d->vx -= p->vx;
+            d->vy -= p->vy;
+            d->vz -= p->vz;
+            antlion_cam_cur->step =
+                (SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz) - antlion_cam_cur->dist) /
+                antlion_cam_cur->frames;
             break;
         case 4:
             antlion_cam_cur->frames = antlion_script_value(&t->script);
-            s->a.vx = *t->script++ - antlion_cam_cur->pos.vx;
-            s->a.vy = *t->script++ - antlion_cam_cur->pos.vy;
-            s->a.vz = *t->script++ - antlion_cam_cur->pos.vz;
-            antlion_cam_cur->from.vx = (s->a.vx - antlion_cam_cur->vel.vx * antlion_cam_cur->frames) * 2 /
-                                  (antlion_cam_cur->frames * antlion_cam_cur->frames);
-            antlion_cam_cur->from.vy = (s->a.vy - antlion_cam_cur->vel.vy * antlion_cam_cur->frames) * 2 /
-                                  (antlion_cam_cur->frames * antlion_cam_cur->frames);
-            antlion_cam_cur->from.vz = (s->a.vz - antlion_cam_cur->vel.vz * antlion_cam_cur->frames) * 2 /
-                                  (antlion_cam_cur->frames * antlion_cam_cur->frames);
+            d->vx = *t->script++ - antlion_cam_cur->pos.vx;
+            d->vy = *t->script++ - antlion_cam_cur->pos.vy;
+            d->vz = *t->script++ - antlion_cam_cur->pos.vz;
+            antlion_cam_cur->from.vx = (d->vx - antlion_cam_cur->vel.vx * antlion_cam_cur->frames) * 2 /
+                                       (antlion_cam_cur->frames * antlion_cam_cur->frames);
+            antlion_cam_cur->from.vy = (d->vy - antlion_cam_cur->vel.vy * antlion_cam_cur->frames) * 2 /
+                                       (antlion_cam_cur->frames * antlion_cam_cur->frames);
+            antlion_cam_cur->from.vz = (d->vz - antlion_cam_cur->vel.vz * antlion_cam_cur->frames) * 2 /
+                                       (antlion_cam_cur->frames * antlion_cam_cur->frames);
             break;
         case 5:
             antlion_cam_cur->frames = antlion_script_value(&t->script);
+            antlion_cam_cur->ease = *t->script++;
             antlion_cam_cur->dist = 0;
+            antlion_cam_cur->from.vx = antlion_cam_cur->pos.vx;
             antlion_cam_cur->from.vy = antlion_cam_cur->pos.vy;
             antlion_cam_cur->from.vz = antlion_cam_cur->pos.vz;
-            antlion_cam_cur->ease = *t->script++;
-            antlion_cam_cur->from.vx = antlion_cam_cur->pos.vx;
             antlion_cam_cur->step = 0x1000 / antlion_cam_cur->frames;
             antlion_cam_cur->vel.vx = *t->script++ - antlion_cam_cur->pos.vx;
             antlion_cam_cur->vel.vy = *t->script++ - antlion_cam_cur->pos.vy;
             antlion_cam_cur->vel.vz = *t->script++ - antlion_cam_cur->pos.vz;
             break;
         case 6:
-            antlion_cam_cur->actor = *t->script++;
-            if (!antlion_cam_cur->actor)
+            if (!(antlion_cam_cur->actor = *t->script++))
                 antlion_cam_cur->actor = t->actor;
             antlion_cam_cur->bone = *t->script++;
-            antlion_point_under(antlion_cam_cur->actor, antlion_cam_cur->bone, t->m, &s->a);
-            antlion_cam_cur->pos.vx -= s->a.vx;
-            antlion_cam_cur->pos.vy -= s->a.vy;
-            antlion_cam_cur->pos.vz -= s->a.vz;
+            antlion_point_under(antlion_cam_cur->actor, antlion_cam_cur->bone, t->m, d);
+            antlion_cam_cur->pos.vx -= d->vx;
+            antlion_cam_cur->pos.vy -= d->vy;
+            antlion_cam_cur->pos.vz -= d->vz;
             break;
         case 7:
-            antlion_point_under(antlion_cam_cur->actor, antlion_cam_cur->bone, t->m, &s->a);
-            antlion_cam_cur->pos.vx += s->a.vx;
-            antlion_cam_cur->pos.vy += s->a.vy;
+            antlion_point_under(antlion_cam_cur->actor, antlion_cam_cur->bone, t->m, d);
+            antlion_cam_cur->pos.vx += d->vx;
+            antlion_cam_cur->pos.vy += d->vy;
+            antlion_cam_cur->pos.vz += d->vz;
             antlion_cam_cur->actor = -1;
-            antlion_cam_cur->pos.vz += s->a.vz;
-            break;
-        case 8:
-            D_80162084 = *t->script++;
             break;
         case 0:
         case 9:
             antlion_cam_cur->frames = antlion_script_value(&t->script);
+            break;
+        case 8:
+            D_80162084 = *t->script++;
             break;
         default:
             t->state = -1;
@@ -673,28 +666,27 @@ void antlion_camera_task(void)
             antlion_cam_cur->from.vy += antlion_cam_cur->vel.vy;
             antlion_cam_cur->from.vz += antlion_cam_cur->vel.vz;
             antlion_cam_cur->dist += antlion_cam_cur->step;
-            s->c.vx = antlion_cam_other->pos.vx - antlion_cam_cur->from.vx;
-            s->c.vy = antlion_cam_other->pos.vy - antlion_cam_cur->from.vy;
-            s->c.vz = antlion_cam_other->pos.vz - antlion_cam_cur->from.vz;
-            VectorNormalS(&s->c, &s->a);
-            antlion_cam_cur->pos.vx = antlion_cam_other->pos.vx - (s->a.vx * antlion_cam_cur->dist >> 12);
-            antlion_cam_cur->pos.vy = antlion_cam_other->pos.vy - (s->a.vy * antlion_cam_cur->dist >> 12);
-            antlion_cam_cur->pos.vz = antlion_cam_other->pos.vz - (s->a.vz * antlion_cam_cur->dist >> 12);
+            v->vx = antlion_cam_other->pos.vx - antlion_cam_cur->from.vx;
+            v->vy = antlion_cam_other->pos.vy - antlion_cam_cur->from.vy;
+            v->vz = antlion_cam_other->pos.vz - antlion_cam_cur->from.vz;
+            VectorNormalS(v, d);
+            antlion_cam_cur->pos.vx = antlion_cam_other->pos.vx - (d->vx * antlion_cam_cur->dist >> 12);
+            antlion_cam_cur->pos.vy = antlion_cam_other->pos.vy - (d->vy * antlion_cam_cur->dist >> 12);
+            antlion_cam_cur->pos.vz = antlion_cam_other->pos.vz - (d->vz * antlion_cam_cur->dist >> 12);
             break;
-        case 5: {
-            int e;
-
-            antlion_cam_cur->dist += antlion_cam_cur->step;
-            e = antlion_ease(antlion_cam_cur->dist, antlion_cam_cur->ease);
+        case 5:
+            e = antlion_ease(antlion_cam_cur->dist += antlion_cam_cur->step, antlion_cam_cur->ease);
             antlion_cam_cur->pos.vx = antlion_cam_cur->from.vx + (antlion_cam_cur->vel.vx * e >> 12);
             antlion_cam_cur->pos.vy = antlion_cam_cur->from.vy + (antlion_cam_cur->vel.vy * e >> 12);
             antlion_cam_cur->pos.vz = antlion_cam_cur->from.vz + (antlion_cam_cur->vel.vz * e >> 12);
             break;
+        case 0:
+        case 1:
+            break;
         }
-        }
+        antlion_cam_cur->frames--;
         antlion_cam_cur = &antlion_target;
         antlion_cam_other = &antlion_eye;
-        antlion_cam_cur->frames--;
     }
 place:
     if (t->m) {
@@ -702,36 +694,36 @@ place:
             SetRotMatrix(t->m);
             SetTransMatrix(t->m);
             if (antlion_eye.actor == -1)
-                RotTrans(&antlion_eye.pos, &s->c, &flag);
+                RotTrans(&antlion_eye.pos, v, &flag);
             else {
-                antlion_point_under(antlion_eye.actor, antlion_eye.bone, t->m, &s->a);
-                s->a.vx += antlion_eye.pos.vx;
-                s->a.vy += antlion_eye.pos.vy;
-                s->a.vz += antlion_eye.pos.vz;
+                antlion_point_under(antlion_eye.actor, antlion_eye.bone, t->m, d);
+                d->vx += antlion_eye.pos.vx;
+                d->vy += antlion_eye.pos.vy;
+                d->vz += antlion_eye.pos.vz;
                 SetRotMatrix(t->m);
                 SetTransMatrix(t->m);
-                RotTrans(&s->a, &s->c, &flag);
+                RotTrans(d, v, &flag);
             }
-            D_80158D00.x = s->c.vx;
-            D_80158D00.y = s->c.vy;
-            D_80158D00.z = s->c.vz;
+            D_80158D00.x = v->vx;
+            D_80158D00.y = v->vy;
+            D_80158D00.z = v->vz;
         }
         if (antlion_target.op == 9)
             return;
         if (antlion_target.actor == -1)
-            RotTrans(&antlion_target.pos, &s->c, &flag);
+            RotTrans(&antlion_target.pos, v, &flag);
         else {
-            antlion_point_under(antlion_target.actor, antlion_target.bone, t->m, &s->a);
-            s->a.vx += antlion_target.pos.vx;
-            s->a.vy += antlion_target.pos.vy;
-            s->a.vz += antlion_target.pos.vz;
+            antlion_point_under(antlion_target.actor, antlion_target.bone, t->m, d);
+            d->vx += antlion_target.pos.vx;
+            d->vy += antlion_target.pos.vy;
+            d->vz += antlion_target.pos.vz;
             SetRotMatrix(t->m);
             SetTransMatrix(t->m);
-            RotTrans(&s->a, &s->c, &flag);
+            RotTrans(d, v, &flag);
         }
-        D_801031E8.x = s->c.vx;
-        D_801031E8.y = s->c.vy;
-        D_801031E8.z = s->c.vz;
+        D_801031E8.x = v->vx;
+        D_801031E8.y = v->vy;
+        D_801031E8.z = v->vz;
         return;
     }
     if (antlion_eye.op != 9)
@@ -739,9 +731,6 @@ place:
     if (antlion_target.op != 9)
         *(SVECTOR *)&D_801031E8 = antlion_target.pos;
 }
-#else
-INCLUDE_ASM("asm/magic/antlion/nonmatchings/antlion", antlion_camera_task);
-#endif
 
 void antlion_camera_start(short *script, MATRIX *m, int actor)
 {
@@ -753,13 +742,12 @@ void antlion_camera_start(short *script, MATRIX *m, int actor)
 }
 
 /* Draws the stage, flattened and seen from straight above the pit, into the pit's texture. */
-#ifdef NON_MATCHING
-/* The game stores the matrix's two scales through their own addresses, this C through one base register. */
+/* [0][0] assigned before [2][2], as knights' twin: the game's stores. */
 void antlion_render_texture(void)
 {
     MATRIX m;
 
-    antlion_flatten.m[2][2] = antlion_flatten.m[0][0] = antlion_pit_matrix.m[0][0];
+    antlion_flatten.m[0][0] = antlion_flatten.m[2][2] = antlion_pit_matrix.m[0][0];
     if (antlion_pit_rot.vy)
         antlion_flatten.t[2] = antlion_pit_matrix.t[2];
     else
@@ -767,9 +755,6 @@ void antlion_render_texture(void)
     CompMatrix(&antlion_top_view, &antlion_flatten, &m);
     antlion_draw_texture(&m, &antlion_texture_rect);
 }
-#else
-INCLUDE_ASM("asm/magic/antlion/nonmatchings/antlion", antlion_render_texture);
-#endif
 
 /* Builds the pit flat: its cells' corners and packets, the swirl's texture coordinates, its points and colours. */
 #ifdef NON_MATCHING

@@ -517,8 +517,8 @@ int vahamut0_script_value(short **pc)
     return v;
 }
 
-#ifdef NON_MATCHING
-/* Two registers: the game keeps the running x in a0 where the folds start from the other end, this C its copy. */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 /* Eases x (0-0x1000) by k: its high byte folds of a quarter sine (from the far end if k is negative), its low byte
  * how much of the last fold to mix in. */
 int vahamut0_ease(int x, int k)
@@ -539,11 +539,9 @@ int vahamut0_ease(int x, int k)
     } else
         return x;
     n = (k & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/vahamut0/nonmatchings/vahamut0", vahamut0_ease);
-#endif
 
 /* Where an actor's bone (-1: the actor) is under m. */
 void vahamut0_point_under(int actor, int bone, MATRIX *m, SVECTOR *out)

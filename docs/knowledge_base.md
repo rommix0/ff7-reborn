@@ -972,7 +972,7 @@ recovered C. Details in §7.
 | `BATTLE/BATINI.X` (`src/overlay/batini.c`) | `0x801B0050`–`0x801B27B4` | 22 functions in C; 5 parked |
 | `BATTLE/BATRES.X` (`src/overlay/batres.c`) | `0x801B0000`–`0x801B193C` | 19 functions in C; 2 parked |
 | `BATTLE/BROM.X` (`src/overlay/brom.c`) | `0x800A0000`–`0x800A06B4` | 7 functions in C |
-| `MAGIC/BRIZAD.BIN`, Ice (`src/magic/brizad.c`) | `0x801B0000`–`0x801B03F0` | 6 functions: 5 in C, 1 more parked with its C |
+| `MAGIC/*.BIN`, the 289 effects (`src/magic/*.c`, `magic.h`) | `0x801B0000`, each | 4,028 functions: 3,767 in C, 261 more parked with their C |
 | `FIELD/ENDING.X` (`src/overlay/ending.c`) | `0x800A0030`–`0x800A3934` | 62 functions in C; the star field's two parked |
 | `MINI/JET.BIN` (`src/overlay/jet.c`) | `0x800A0450`–`0x800A8310` | 75 functions in C; 29 parked, and the six hand-written GTE routines after the data stay asm |
 | `MINI/SUBMAR.BIN` (`src/overlay/submar.c`) | `0x800A00BC`–`0x800AD330` | 64 functions: 12 in C, 48 more parked with their C, and 4 still asm (two copies each of `ratan2` and a vector normalise) |
@@ -988,8 +988,8 @@ recovered C. Details in §7.
 Not recovered yet: 12 of the exe's game functions, 20 menu functions, `DSCHANGE.X`'s disc prompt, 7 functions of
 `BATINI.X` and `BATRES.X`, `ENDING.X`'s star field, 29 functions of `JET.BIN`, 52 of `SUBMAR.BIN`, 28 of
 `HIGHWAY.BIN`, 17 of `CHOCOBO.BIN`, 55 of `CONDOR.BIN`, 31 of `SNOBO.BIN`, 32 of `SNOBO2.BIN`, 54 of
-`FIELD.BIN`, 31 of `WORLD.BIN` and 99 of `BATTLE.X`, parked or kept as asm (§7), and every other overlay:
-288 of the 289 `MAGIC/*.BIN` effects. `BATTLE/TITLE.BIN` is a picture, not code.
+`FIELD.BIN`, 31 of `WORLD.BIN`, 99 of `BATTLE.X` and 261 of the `MAGIC/*.BIN` effects, parked or kept as asm (§7).
+`BATTLE/TITLE.BIN` is a picture, not code.
 
 **`BATTLE/BROM.X`** (disc file table entry 3) is a debug battle selector. The main loop runs it at
 `0x800A0000` in mode 4, which nothing in the retail game sets. It shows `TITLE.BIN` with a battle number
@@ -2446,9 +2446,20 @@ same set). They give the original module and file split, and the staff folders b
   splat config and symbols in `config/magic/` and its C in `src/magic/` (`magic.h` declares what they use of
   `BATTLE.X`). They link against `BATTLE.X`'s names (`build/battle_syms.ld`) as well as the exe's. `BATTLE.X`'s own
   names for its calls into an effect file are in `config/symbols.battle_effects.txt`, which only `BATTLE.X` reads:
-  in `symbols.battle.txt` they would cut the effect files' functions. GCC 2.6.3 with ASPSX 2.21 (Ice). Each file
-  sees the 32-byte task slots through its own struct. Survey of all 289: 4,028 functions, 2,599 distinct once copies
-  are folded (321 shapes recur, 1,750 functions), about 361,000 distinct instructions.
+  in `symbols.battle.txt` they would cut the effect files' functions. GCC 2.6.3 with ASPSX 2.21 (Ice) by default;
+  the Makefile lists the files built otherwise: `MAGIC_EXPAND_DIV` (divides carry their `break` checks: about half),
+  `MAGIC_ASPSX_234` (indexed loads fold into `%lo`) and `MAGIC_GCC_272`. Each file sees the 32-byte task slots
+  through its own struct. Survey of all 289: 4,028 functions, 2,599 distinct once copies are folded (321 shapes
+  recur, 1,750 functions), about 361,000 distinct instructions.
+  - Layout: 63 files open with read-only data (switch tables, constants), split as `[0x0, .rodata]` (`RESIST` and
+    `W_WIND` have their code at `0x10`); `ANGERMAX`, `CAREL` and `KUJATA` end in an odd-sized tail kept as a databin
+    (`KUJATA` with subalign 1).
+  - `magic.h` declares the `BATTLE.X` and library functions they call, the pause flag `D_80062D98` (volatile: some
+    files reload it every time) and the stage's far colour. That colour is `BATTLE.X`'s three bytes
+    `D_800F5B70..72`; where the game stored them from one base the file views them as a record (`FOG`, a cast of
+    `&D_800F5B70`), and three files that index them say `FAR_COLOUR_ARRAY` to get an array (through a cast GCC
+    schedules their stores differently). Its fade level `D_800F5B74` is a struct of one short: the game reloads it
+    after a store.
 
 **Main exe layout** (splat's guess, corrected by hand):
 

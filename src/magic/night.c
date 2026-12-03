@@ -192,8 +192,7 @@ int night_turn_between(VECTOR *a, VECTOR *b, VECTOR *axis)
 /* The matrix turning by angle round axis. */
 void night_axis_matrix(int angle, MATRIX *m, VECTOR *axis);
 
-#ifdef NON_MATCHING
-/* Register allocation only: x and the constant 0x1000 swap t4 and t5. */
+/* 0x1000 sits in a variable of its own: as a constant GCC gives it the register x gets in the game. */
 void night_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
 {
     int s = rsin(angle);
@@ -201,22 +200,20 @@ void night_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
     int x = axis->vx;
     int y = axis->vy;
     int z = axis->vz;
+    int one = 0x1000;
     int xx = x * x >> 12;
     int yy = y * y >> 12;
     int zz = z * z >> 12;
-    m->m[0][0] = xx + ((0x1000 - xx) * c >> 12);
-    m->m[0][1] = ((x * y >> 12) * (0x1000 - c) >> 12) - (z * s >> 12);
-    m->m[0][2] = ((x * z >> 12) * (0x1000 - c) >> 12) + (y * s >> 12);
-    m->m[1][0] = ((x * y >> 12) * (0x1000 - c) >> 12) + (z * s >> 12);
-    m->m[1][1] = yy + ((0x1000 - yy) * c >> 12);
-    m->m[1][2] = ((y * z >> 12) * (0x1000 - c) >> 12) - (x * s >> 12);
-    m->m[2][0] = ((x * z >> 12) * (0x1000 - c) >> 12) - (y * s >> 12);
-    m->m[2][1] = ((y * z >> 12) * (0x1000 - c) >> 12) + (x * s >> 12);
-    m->m[2][2] = zz + ((0x1000 - zz) * c >> 12);
+    m->m[0][0] = xx + ((one - xx) * c >> 12);
+    m->m[0][1] = ((x * y >> 12) * (one - c) >> 12) - (z * s >> 12);
+    m->m[0][2] = ((x * z >> 12) * (one - c) >> 12) + (y * s >> 12);
+    m->m[1][0] = ((x * y >> 12) * (one - c) >> 12) + (z * s >> 12);
+    m->m[1][1] = yy + ((one - yy) * c >> 12);
+    m->m[1][2] = ((y * z >> 12) * (one - c) >> 12) - (x * s >> 12);
+    m->m[2][0] = ((x * z >> 12) * (one - c) >> 12) - (y * s >> 12);
+    m->m[2][1] = ((y * z >> 12) * (one - c) >> 12) + (x * s >> 12);
+    m->m[2][2] = zz + ((one - zz) * c >> 12);
 }
-#else
-INCLUDE_ASM("asm/magic/night/nonmatchings/night", night_axis_matrix);
-#endif
 
 /* Moves p onto the plane through o with normal n. */
 void night_onto_plane(SVECTOR *p, SVECTOR *o, VECTOR *n)
@@ -473,36 +470,35 @@ unsigned int *night_draw_model_faded(NightModel *m, int dp)
 /* Adds point p (in the trail's points) as the trail's newest: the oldest dropped once it holds cap. */
 void night_trail_add(NightTrail *tr, SVECTOR *p);
 
-#ifdef NON_MATCHING
-/* Registers: the game moves tr to a2 and keeps head in a0 with a copy for the next slot (2 instructions more); 6 forms
- * tried. */
+/* The fields go through locals, read first and written back last, as lgirl's twin: the game's registers. */
 void night_trail_add(NightTrail *tr, SVECTOR *p)
 {
-    int head = tr->head;
-    int tail = tr->tail;
-    int len = tr->len;
-    int cap = tr->cap;
+    int head, tail, len, cap, last;
 
+    tail = tr->tail;
+    last = tr->head;
+    len = tr->len;
     tr->prev = tr->last;
-    tr->last = head;
+    cap = tr->cap;
+    tr->last = last;
+    head = last;
     tr->slot[head] = p;
-    if (++head >= cap)
+    head++;
+    len++;
+    if (head >= cap)
         head = 0;
-    if (++len >= cap)
+    if (len >= cap)
         len = cap;
-    tr->head = head;
     if (head == tail) {
         if (++tail >= cap)
             tail = 0;
         len--;
     }
+    tr->head = head;
     tr->tail = tail;
     tr->len = len;
     tr->cap = cap;
 }
-#else
-INCLUDE_ASM("asm/magic/night/nonmatchings/night", night_trail_add);
-#endif
 
 /* A streak: after its wait, it circles up off the ground round pos, turned along its path, its trail of sparkles
  * behind; fades in over 4 frames and out from 20, 28 frames. */

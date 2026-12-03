@@ -374,8 +374,7 @@ int satan_turn_between(VECTOR *a, VECTOR *b, VECTOR *axis)
 }
 
 /* The matrix turning by angle round axis. */
-#ifdef NON_MATCHING
-/* Register allocation only: x and the constant 0x1000 swap t4 and t5, as in every file that has it. */
+/* 0x1000 sits in a variable of its own: as a constant GCC gives it the register x gets in the game. */
 void satan_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
 {
     int s = rsin(angle);
@@ -383,22 +382,20 @@ void satan_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
     int x = axis->vx;
     int y = axis->vy;
     int z = axis->vz;
+    int one = 0x1000;
     int xx = x * x >> 12;
     int yy = y * y >> 12;
     int zz = z * z >> 12;
-    m->m[0][0] = xx + ((0x1000 - xx) * c >> 12);
-    m->m[0][1] = ((x * y >> 12) * (0x1000 - c) >> 12) - (z * s >> 12);
-    m->m[0][2] = ((x * z >> 12) * (0x1000 - c) >> 12) + (y * s >> 12);
-    m->m[1][0] = ((x * y >> 12) * (0x1000 - c) >> 12) + (z * s >> 12);
-    m->m[1][1] = yy + ((0x1000 - yy) * c >> 12);
-    m->m[1][2] = ((y * z >> 12) * (0x1000 - c) >> 12) - (x * s >> 12);
-    m->m[2][0] = ((x * z >> 12) * (0x1000 - c) >> 12) - (y * s >> 12);
-    m->m[2][1] = ((y * z >> 12) * (0x1000 - c) >> 12) + (x * s >> 12);
-    m->m[2][2] = zz + ((0x1000 - zz) * c >> 12);
+    m->m[0][0] = xx + ((one - xx) * c >> 12);
+    m->m[0][1] = ((x * y >> 12) * (one - c) >> 12) - (z * s >> 12);
+    m->m[0][2] = ((x * z >> 12) * (one - c) >> 12) + (y * s >> 12);
+    m->m[1][0] = ((x * y >> 12) * (one - c) >> 12) + (z * s >> 12);
+    m->m[1][1] = yy + ((one - yy) * c >> 12);
+    m->m[1][2] = ((y * z >> 12) * (one - c) >> 12) - (x * s >> 12);
+    m->m[2][0] = ((x * z >> 12) * (one - c) >> 12) - (y * s >> 12);
+    m->m[2][1] = ((y * z >> 12) * (one - c) >> 12) + (x * s >> 12);
+    m->m[2][2] = zz + ((one - zz) * c >> 12);
 }
-#else
-INCLUDE_ASM("asm/magic/satan/nonmatchings/satan", satan_axis_matrix);
-#endif
 
 /* Moves p onto the plane through o with normal n. Nothing calls it. */
 void satan_onto_plane(SVECTOR *p, SVECTOR *o, VECTOR *n)
@@ -1038,9 +1035,8 @@ int satan_script_value(short **pc)
 
 /* Eases x (0-0x1000): each 0x100 of k folds it through a quarter sine (k negative: from the other end), the low byte
  * blends the last fold with x. */
-#ifdef NON_MATCHING
-/* Two registers: the game keeps the running x in a0 where the folds start from the other end, this C its copy (as in
- * every file that has it). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int satan_ease(int x, int k)
 {
     int x0 = x, n, i;
@@ -1059,11 +1055,9 @@ int satan_ease(int x, int k)
     } else
         return x;
     n = (k & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/satan/nonmatchings/satan", satan_ease);
-#endif
 
 /* Runs the camera script (a battle task; ends at once when the effect's flags have 0x80): each step (a word: the op, 0x40 for the eye) sets up a move of one point, read until both
  * points have frames to go; then moves them a frame and sets the battle camera from them. */

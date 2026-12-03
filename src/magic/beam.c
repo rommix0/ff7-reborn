@@ -95,29 +95,26 @@ int beam_turn_between(VECTOR *a, VECTOR *b, VECTOR *axis)
     return angle;
 }
 
-/* Two registers: the game has y x y in t0 and 0x1000 in t1, this C the other way round. */
-#ifdef NON_MATCHING
+/* 0x1000 - c named before the squares: the game gives 0x1000 its register after y * y's. */
 /* The matrix turning by angle round axis. */
 void beam_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
 {
     int s = rsin(angle);
     int c = rcos(angle);
     int x = axis->vx, y = axis->vy, z = axis->vz;
+    int ic = 0x1000 - c;
     int xx = x * x >> 12, yy = y * y >> 12, zz = z * z >> 12;
 
     m->m[0][0] = xx + ((0x1000 - xx) * c >> 12);
-    m->m[0][1] = ((x * y >> 12) * (0x1000 - c) >> 12) - (z * s >> 12);
-    m->m[0][2] = ((x * z >> 12) * (0x1000 - c) >> 12) + (y * s >> 12);
-    m->m[1][0] = ((x * y >> 12) * (0x1000 - c) >> 12) + (z * s >> 12);
+    m->m[0][1] = ((x * y >> 12) * ic >> 12) - (z * s >> 12);
+    m->m[0][2] = ((x * z >> 12) * ic >> 12) + (y * s >> 12);
+    m->m[1][0] = ((x * y >> 12) * ic >> 12) + (z * s >> 12);
     m->m[1][1] = yy + ((0x1000 - yy) * c >> 12);
-    m->m[1][2] = ((y * z >> 12) * (0x1000 - c) >> 12) - (x * s >> 12);
-    m->m[2][0] = ((x * z >> 12) * (0x1000 - c) >> 12) - (y * s >> 12);
-    m->m[2][1] = ((y * z >> 12) * (0x1000 - c) >> 12) + (x * s >> 12);
+    m->m[1][2] = ((y * z >> 12) * ic >> 12) - (x * s >> 12);
+    m->m[2][0] = ((x * z >> 12) * ic >> 12) - (y * s >> 12);
+    m->m[2][1] = ((y * z >> 12) * ic >> 12) + (x * s >> 12);
     m->m[2][2] = zz + ((0x1000 - zz) * c >> 12);
 }
-#else
-INCLUDE_ASM("asm/magic/beam/nonmatchings/beam", beam_axis_matrix);
-#endif
 
 /* Moves p onto the plane through o with normal n. */
 void beam_onto_plane(SVECTOR *p, SVECTOR *o, VECTOR *n)

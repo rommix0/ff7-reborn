@@ -459,8 +459,8 @@ int catastro_script_value(short **pc)
     return v;
 }
 
-#ifdef NON_MATCHING
-/* One register: the game keeps x in a0 for 0x1000 - x, this C its copy in s3. */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 /* Eases x (0-0x1000) along a curve: the high byte how many times through a quarter sine (negative: from the other
  * end), the low byte how much of that to take over x itself. */
 int catastro_ease(int x, int curve)
@@ -477,221 +477,219 @@ int catastro_ease(int x, int curve)
         x = 0x1000 - x;
     }
     n = curve & 0xFF;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/catastro/nonmatchings/catastro", catastro_ease);
-#endif
 
-#ifdef NON_MATCHING
-/* Written, not yet tried against the game's: 1053 instructions, the same code as kujata, phoenix, riva and others. */
+/* Kujata's camera task, the same code. */
 /* Runs the camera script: each step (a word: the op, 0x40 for the eye) sets up a move of one point, read until both
  * points have frames to go; then moves them a frame and sets the battle camera from them. */
 void catastro_camera_task(void)
 {
     CatastroScript *t = (CatastroScript *)&D_80162978[D_8015169C];
     SVECTOR *d = (SVECTOR *)0x1F800000;
-    SVECTOR *o = (SVECTOR *)0x1F800008;
-    VECTOR *w = (VECTOR *)0x1F800010;
-    CatastroCam *c, *other;
+    SVECTOR *p = (SVECTOR *)0x1F800008;
+    VECTOR *v = (VECTOR *)0x1F800010;
+    long unused[64]; /* the game's frame has these 256 bytes, which nothing touches */
     long flag;
-    int op, i, k;
+    unsigned short op;
+    int i, s;
 
-    if (!D_80062D98) {
-        if (!t->frame) {
-            catastro_camera_eye.actor = catastro_camera_target.actor = -1;
-            catastro_camera_eye.frames = catastro_camera_target.frames = 0;
-            t->frame = 1;
-        }
-        while (!catastro_camera_eye.frames || !catastro_camera_target.frames) {
-            op = *t->script++;
-            if (op & 0x40) {
-                catastro_camera_point = &catastro_camera_eye;
-                catastro_camera_other = &catastro_camera_target;
-            } else {
-                catastro_camera_point = &catastro_camera_target;
-                catastro_camera_other = &catastro_camera_eye;
-            }
-            c = catastro_camera_point;
-            other = catastro_camera_other;
-            switch (c->op = op & 0xFF3F) {
-            case 1:
-                c->pos.vx = *t->script++;
-                c->pos.vy = *t->script++;
-                c->pos.vz = *t->script++;
-                break;
-            case 2:
-                c->frames = catastro_script_value(&t->script);
-                c->v.vx = (*t->script++ - c->pos.vx) / c->frames;
-                c->v.vy = (*t->script++ - c->pos.vy) / c->frames;
-                c->v.vz = (*t->script++ - c->pos.vz) / c->frames;
-                break;
-            case 3:
-                d->vx = other->pos.vx - c->pos.vx;
-                d->vy = other->pos.vy - c->pos.vy;
-                d->vz = other->pos.vz - c->pos.vz;
-                c->t = SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz);
-                c->a = c->pos;
-                c->frames = catastro_script_value(&t->script);
-                d->vx = *t->script++;
-                d->vy = *t->script++;
-                d->vz = *t->script++;
-                c->v.vx = (d->vx - c->pos.vx) / c->frames;
-                c->v.vy = (d->vy - c->pos.vy) / c->frames;
-                c->v.vz = (d->vz - c->pos.vz) / c->frames;
-                if (other->op == 2) {
-                    o->vx = other->pos.vx + other->v.vx * other->frames;
-                    o->vy = other->pos.vy + other->v.vy * other->frames;
-                    o->vz = other->pos.vz + other->v.vz * other->frames;
-                } else {
-                    o->vx = other->pos.vx;
-                    o->vy = other->pos.vy;
-                    o->vz = other->pos.vz;
-                }
-                d->vx -= o->vx;
-                d->vy -= o->vy;
-                d->vz -= o->vz;
-                c->dt = (SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz) - c->t) / c->frames;
-                break;
-            case 4:
-                c->frames = catastro_script_value(&t->script);
-                d->vx = *t->script++ - c->pos.vx;
-                d->vy = *t->script++ - c->pos.vy;
-                d->vz = *t->script++ - c->pos.vz;
-                c->a.vx = (d->vx - c->v.vx * c->frames) * 2 / (c->frames * c->frames);
-                c->a.vy = (d->vy - c->v.vy * c->frames) * 2 / (c->frames * c->frames);
-                c->a.vz = (d->vz - c->v.vz * c->frames) * 2 / (c->frames * c->frames);
-                break;
-            case 5:
-                c->frames = catastro_script_value(&t->script);
-                c->curve = *t->script++;
-                c->dt = 0x1000 / c->frames;
-                c->t = 0;
-                c->a.vx = c->pos.vx;
-                c->a.vy = c->pos.vy;
-                c->a.vz = c->pos.vz;
-                c->v.vx = *t->script++ - c->pos.vx;
-                c->v.vy = *t->script++ - c->pos.vy;
-                c->v.vz = *t->script++ - c->pos.vz;
-                break;
-            case 6:
-                c->actor = *t->script++;
-                if (!c->actor)
-                    c->actor = t->actor;
-                c->bone = *t->script++;
-                break;
-            case 7:
-                c->actor = -1;
-                break;
-            case 0:
-            case 9:
-                c->frames = catastro_script_value(&t->script);
-                break;
-            case 8:
-                D_80162084 = *t->script++;
-                break;
-            default:
-                t->state = -1;
-                return;
-            }
-        }
-        catastro_camera_point = &catastro_camera_eye;
-        catastro_camera_other = &catastro_camera_target;
-        for (i = 0; i < 2; i++) {
-            c = catastro_camera_point;
-            other = catastro_camera_other;
-            switch (c->op) {
-            case 4:
-                c->v.vx += c->a.vx;
-                c->v.vy += c->a.vy;
-                c->v.vz += c->a.vz;
-                /* fall through */
-            case 2:
-                c->pos.vx += c->v.vx;
-                c->pos.vy += c->v.vy;
-                c->pos.vz += c->v.vz;
-                break;
-            case 3:
-                c->a.vx += c->v.vx;
-                c->a.vy += c->v.vy;
-                c->a.vz += c->v.vz;
-                c->t += c->dt;
-                w->vx = other->pos.vx - c->a.vx;
-                w->vy = other->pos.vy - c->a.vy;
-                w->vz = other->pos.vz - c->a.vz;
-                VectorNormalS(w, d);
-                c->pos.vx = other->pos.vx - (d->vx * c->t >> 12);
-                c->pos.vy = other->pos.vy - (d->vy * c->t >> 12);
-                c->pos.vz = other->pos.vz - (d->vz * c->t >> 12);
-                break;
-            case 5:
-                c->t += c->dt;
-                k = catastro_ease(c->t, c->curve);
-                c->pos.vx = c->a.vx + (c->v.vx * k >> 12);
-                c->pos.vy = c->a.vy + (c->v.vy * k >> 12);
-                c->pos.vz = c->a.vz + (c->v.vz * k >> 12);
-                break;
-            }
-            c->frames--;
+    if (D_80062D98)
+        goto place;
+    if (!t->frame) {
+        catastro_camera_target.actor = catastro_camera_eye.actor = -1;
+        catastro_camera_eye.frames = 0;
+        catastro_camera_target.frames = 0;
+        t->frame = 1;
+    }
+    while (!catastro_camera_eye.frames || !catastro_camera_target.frames) {
+        op = *t->script++;
+        if (op & 0x40) {
+            catastro_camera_point = &catastro_camera_eye;
+            catastro_camera_other = &catastro_camera_target;
+        } else {
             catastro_camera_point = &catastro_camera_target;
             catastro_camera_other = &catastro_camera_eye;
         }
+        catastro_camera_point->op = op & 0xFF3F;
+        switch ((short)(op & 0xFF3F)) {
+        case 1:
+            catastro_camera_point->pos.vx = *t->script++;
+            catastro_camera_point->pos.vy = *t->script++;
+            catastro_camera_point->pos.vz = *t->script++;
+            break;
+        case 2:
+            catastro_camera_point->frames = catastro_script_value(&t->script);
+            catastro_camera_point->v.vx = (*t->script++ - catastro_camera_point->pos.vx) / catastro_camera_point->frames;
+            catastro_camera_point->v.vy = (*t->script++ - catastro_camera_point->pos.vy) / catastro_camera_point->frames;
+            catastro_camera_point->v.vz = (*t->script++ - catastro_camera_point->pos.vz) / catastro_camera_point->frames;
+            break;
+        case 3:
+            d->vx = catastro_camera_other->pos.vx - catastro_camera_point->pos.vx;
+            d->vy = catastro_camera_other->pos.vy - catastro_camera_point->pos.vy;
+            d->vz = catastro_camera_other->pos.vz - catastro_camera_point->pos.vz;
+            catastro_camera_point->t = SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz);
+            catastro_camera_point->a = catastro_camera_point->pos;
+            catastro_camera_point->frames = catastro_script_value(&t->script);
+            d->vx = *t->script++;
+            d->vy = *t->script++;
+            d->vz = *t->script++;
+            catastro_camera_point->v.vx = (d->vx - catastro_camera_point->pos.vx) / catastro_camera_point->frames;
+            catastro_camera_point->v.vy = (d->vy - catastro_camera_point->pos.vy) / catastro_camera_point->frames;
+            catastro_camera_point->v.vz = (d->vz - catastro_camera_point->pos.vz) / catastro_camera_point->frames;
+            if (catastro_camera_other->op == 2) {
+                p->vx = catastro_camera_other->pos.vx + catastro_camera_other->v.vx * catastro_camera_other->frames;
+                p->vy = catastro_camera_other->pos.vy + catastro_camera_other->v.vy * catastro_camera_other->frames;
+                p->vz = catastro_camera_other->pos.vz + catastro_camera_other->v.vz * catastro_camera_other->frames;
+            } else {
+                p->vx = catastro_camera_other->pos.vx;
+                p->vy = catastro_camera_other->pos.vy;
+                p->vz = catastro_camera_other->pos.vz;
+            }
+            d->vx -= p->vx;
+            d->vy -= p->vy;
+            d->vz -= p->vz;
+            catastro_camera_point->dt = (SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz) - catastro_camera_point->t) /
+                               catastro_camera_point->frames;
+            break;
+        case 4:
+            catastro_camera_point->frames = catastro_script_value(&t->script);
+            d->vx = *t->script++ - catastro_camera_point->pos.vx;
+            d->vy = *t->script++ - catastro_camera_point->pos.vy;
+            d->vz = *t->script++ - catastro_camera_point->pos.vz;
+            catastro_camera_point->a.vx = (d->vx - catastro_camera_point->v.vx * catastro_camera_point->frames) * 2 /
+                                  (catastro_camera_point->frames * catastro_camera_point->frames);
+            catastro_camera_point->a.vy = (d->vy - catastro_camera_point->v.vy * catastro_camera_point->frames) * 2 /
+                                  (catastro_camera_point->frames * catastro_camera_point->frames);
+            catastro_camera_point->a.vz = (d->vz - catastro_camera_point->v.vz * catastro_camera_point->frames) * 2 /
+                                  (catastro_camera_point->frames * catastro_camera_point->frames);
+            break;
+        case 5:
+            catastro_camera_point->frames = catastro_script_value(&t->script);
+            catastro_camera_point->curve = *t->script++;
+            catastro_camera_point->t = 0;
+            catastro_camera_point->a.vx = catastro_camera_point->pos.vx;
+            catastro_camera_point->a.vy = catastro_camera_point->pos.vy;
+            catastro_camera_point->a.vz = catastro_camera_point->pos.vz;
+            catastro_camera_point->dt = 0x1000 / catastro_camera_point->frames;
+            catastro_camera_point->v.vx = *t->script++ - catastro_camera_point->pos.vx;
+            catastro_camera_point->v.vy = *t->script++ - catastro_camera_point->pos.vy;
+            catastro_camera_point->v.vz = *t->script++ - catastro_camera_point->pos.vz;
+            break;
+        case 6:
+            if (!(catastro_camera_point->actor = *t->script++))
+                catastro_camera_point->actor = t->actor;
+            catastro_camera_point->bone = *t->script++;
+            break;
+        case 7:
+            catastro_camera_point->actor = -1;
+            break;
+        case 0:
+        case 9:
+            catastro_camera_point->frames = catastro_script_value(&t->script);
+            break;
+        case 8:
+            D_80162084 = *t->script++;
+            break;
+        default:
+            t->state = -1;
+            return;
+        }
     }
-    if (!t->m) {
+    catastro_camera_point = &catastro_camera_eye;
+    catastro_camera_other = &catastro_camera_target;
+    for (i = 0; i < 2; i++) {
+        switch (catastro_camera_point->op) {
+        case 4:
+            catastro_camera_point->v.vx += catastro_camera_point->a.vx;
+            catastro_camera_point->v.vy += catastro_camera_point->a.vy;
+            catastro_camera_point->v.vz += catastro_camera_point->a.vz;
+        case 2:
+            catastro_camera_point->pos.vx += catastro_camera_point->v.vx;
+            catastro_camera_point->pos.vy += catastro_camera_point->v.vy;
+            catastro_camera_point->pos.vz += catastro_camera_point->v.vz;
+            break;
+        case 3:
+            catastro_camera_point->a.vx += catastro_camera_point->v.vx;
+            catastro_camera_point->a.vy += catastro_camera_point->v.vy;
+            catastro_camera_point->a.vz += catastro_camera_point->v.vz;
+            catastro_camera_point->t += catastro_camera_point->dt;
+            v->vx = catastro_camera_other->pos.vx - catastro_camera_point->a.vx;
+            v->vy = catastro_camera_other->pos.vy - catastro_camera_point->a.vy;
+            v->vz = catastro_camera_other->pos.vz - catastro_camera_point->a.vz;
+            VectorNormalS(v, d);
+            catastro_camera_point->pos.vx = catastro_camera_other->pos.vx - (d->vx * catastro_camera_point->t >> 12);
+            catastro_camera_point->pos.vy = catastro_camera_other->pos.vy - (d->vy * catastro_camera_point->t >> 12);
+            catastro_camera_point->pos.vz = catastro_camera_other->pos.vz - (d->vz * catastro_camera_point->t >> 12);
+            break;
+        case 5:
+            s = catastro_ease(catastro_camera_point->t += catastro_camera_point->dt, catastro_camera_point->curve);
+            catastro_camera_point->pos.vx = catastro_camera_point->a.vx + (catastro_camera_point->v.vx * s >> 12);
+            catastro_camera_point->pos.vy = catastro_camera_point->a.vy + (catastro_camera_point->v.vy * s >> 12);
+            catastro_camera_point->pos.vz = catastro_camera_point->a.vz + (catastro_camera_point->v.vz * s >> 12);
+            break;
+        case 0:
+        case 1:
+            break;
+        }
+        catastro_camera_point->frames--;
+        catastro_camera_point = &catastro_camera_target;
+        catastro_camera_other = &catastro_camera_eye;
+    }
+place:
+    if (t->m) {
+        if (catastro_camera_eye.op != 9) {
+            SetRotMatrix(t->m);
+            SetTransMatrix(t->m);
+            if (catastro_camera_eye.actor == -1) {
+                RotTrans(&catastro_camera_eye.pos, v, &flag);
+                D_80158D00.vx = v->vx;
+                D_80158D00.vy = v->vy;
+                D_80158D00.vz = v->vz;
+            } else {
+                ApplyRotMatrix(&catastro_camera_eye.pos, v);
+                if (catastro_camera_eye.bone != -1) {
+                    battle_bone_position(catastro_camera_eye.actor, catastro_camera_eye.bone, d);
+                } else {
+                    d->vx = D_801518E4[catastro_camera_eye.actor].node.pos.vx;
+                    d->vy = D_801518E4[catastro_camera_eye.actor].node.pos.vy;
+                    d->vz = D_801518E4[catastro_camera_eye.actor].node.pos.vz;
+                }
+                D_80158D00.vx = v->vx + d->vx;
+                D_80158D00.vy = v->vy + d->vy;
+                D_80158D00.vz = v->vz + d->vz;
+                SetRotMatrix(t->m);
+                SetTransMatrix(t->m);
+            }
+        }
+        if (catastro_camera_target.op == 9)
+            return;
+        if (catastro_camera_target.actor == -1) {
+            RotTrans(&catastro_camera_target.pos, v, &flag);
+            D_801031E8.vx = v->vx;
+            D_801031E8.vy = v->vy;
+            D_801031E8.vz = v->vz;
+        } else {
+            ApplyRotMatrix(&catastro_camera_target.pos, v);
+            if (catastro_camera_target.bone != -1) {
+                battle_bone_position(catastro_camera_target.actor, catastro_camera_target.bone, d);
+            } else {
+                d->vx = D_801518E4[catastro_camera_target.actor].node.pos.vx;
+                d->vy = D_801518E4[catastro_camera_target.actor].node.pos.vy;
+                d->vz = D_801518E4[catastro_camera_target.actor].node.pos.vz;
+            }
+            D_801031E8.vx = v->vx + d->vx;
+            D_801031E8.vy = v->vy + d->vy;
+            D_801031E8.vz = v->vz + d->vz;
+        }
+    } else {
         if (catastro_camera_eye.op != 9)
             D_80158D00 = catastro_camera_eye.pos;
         if (catastro_camera_target.op != 9)
             D_801031E8 = catastro_camera_target.pos;
-        return;
     }
-    if (catastro_camera_eye.op != 9) {
-        SetRotMatrix(t->m);
-        SetTransMatrix(t->m);
-        if (catastro_camera_eye.actor == -1) {
-            RotTrans(&catastro_camera_eye.pos, w, &flag);
-            D_80158D00.vx = w->vx;
-            D_80158D00.vy = w->vy;
-            D_80158D00.vz = w->vz;
-        } else {
-            ApplyRotMatrix(&catastro_camera_eye.pos, w);
-            if (catastro_camera_eye.bone != -1)
-                battle_bone_position(catastro_camera_eye.actor, catastro_camera_eye.bone, d);
-            else {
-                d->vx = POS(catastro_camera_eye.actor)->vx;
-                d->vy = POS(catastro_camera_eye.actor)->vy;
-                d->vz = POS(catastro_camera_eye.actor)->vz;
-            }
-            D_80158D00.vx = w->vx + d->vx;
-            D_80158D00.vy = w->vy + d->vy;
-            D_80158D00.vz = w->vz + d->vz;
-            SetRotMatrix(t->m);
-            SetTransMatrix(t->m);
-        }
-    }
-    if (catastro_camera_target.op == 9)
-        return;
-    if (catastro_camera_target.actor == -1) {
-        RotTrans(&catastro_camera_target.pos, w, &flag);
-        D_801031E8.vx = w->vx;
-        D_801031E8.vy = w->vy;
-        D_801031E8.vz = w->vz;
-        return;
-    }
-    ApplyRotMatrix(&catastro_camera_target.pos, w);
-    if (catastro_camera_target.bone != -1)
-        battle_bone_position(catastro_camera_target.actor, catastro_camera_target.bone, d);
-    else {
-        d->vx = POS(catastro_camera_target.actor)->vx;
-        d->vy = POS(catastro_camera_target.actor)->vy;
-        d->vz = POS(catastro_camera_target.actor)->vz;
-    }
-    D_801031E8.vx = w->vx + d->vx;
-    D_801031E8.vy = w->vy + d->vy;
-    D_801031E8.vz = w->vz + d->vz;
 }
-#else
-INCLUDE_ASM("asm/magic/catastro/nonmatchings/catastro", catastro_camera_task);
-#endif
 
 void catastro_camera_start(short *script, MATRIX *m, int actor)
 {

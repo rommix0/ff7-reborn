@@ -553,8 +553,8 @@ int kujata_script_value(short **pc)
 
 /* Eases x (0-0x1000) along a curve: its high byte how many times through a quarter sine (negative: from the other
  * end), its low byte how much of that to take over x itself. */
-#ifdef NON_MATCHING
-/* One register: the game takes 0x1000 - x from a0, this C from x's copy in s3 (as catastro_ease; a few forms tried). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int kujata_ease(int x, int curve)
 {
     int x0 = x, n, i;
@@ -572,11 +572,9 @@ int kujata_ease(int x, int curve)
         x = 0x1000 - x;
     }
     n = (curve & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_ease);
-#endif
 /* Runs the camera script: each step (a word: the op, 0x40 for the eye) sets up a move of one point, read until both
  * points have frames to go; then moves them a frame and sets the battle camera from them. */
 void kujata_camera_task(void)
@@ -2107,18 +2105,14 @@ void kujata_ripples_task(void)
     }
 }
 
-#ifdef NON_MATCHING
-/* Loop: the game counts down the byte offset alone, this C keeps the index too (for, do-while and pointer forms tried). */
+/* By the byte offset, as the game counts (nanntoka's twin). */
 void kujata_drops_clear(void)
 {
     int i;
 
-    for (i = 159; i >= 0; i--)
-        kujata_drops[i].state = 0;
+    for (i = 159 * sizeof(KujataDrop); i >= 0; i -= sizeof(KujataDrop))
+        ((KujataDrop *)((char *)kujata_drops + i))->state = 0;
 }
-#else
-INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_drops_clear);
-#endif
 
 /* Puts a drop at pos in the ring of 160. */
 #ifdef NON_MATCHING
@@ -2572,23 +2566,24 @@ void kujata_rider(int target, int arg)
 }
 
 /* Shakes the camera up and down, swapping each frame: in, hold and out frames, amp at the top. */
-#ifdef NON_MATCHING
-/* Registers: the game keeps the frame in v1 and each division's result in a0, this C the other way round. */
+/* Each division's result goes through its own variable first (knights' twin): that gives the game's registers. */
 void kujata_shake_task(void)
 {
     KujataShake *t = (KujataShake *)&D_80162978[D_8015169C];
-    int f, v;
+    int f, q, v;
 
     if (D_80062D98)
         return;
     f = t->frame;
-    if (f < t->in)
-        v = t->amp * ((f << 12) / t->in) >> 12;
-    else if ((f -= t->in) < t->hold)
+    if (f < t->in) {
+        q = (f << 12) / t->in;
+        v = t->amp * q >> 12;
+    } else if ((f -= t->in) < t->hold)
         v = t->amp;
-    else if ((f -= t->hold) < t->out)
-        v = t->amp * (0x1000 - (f << 12) / t->out) >> 12;
-    else {
+    else if ((f -= t->hold) < t->out) {
+        q = (f << 12) / t->out;
+        v = t->amp * (0x1000 - q) >> 12;
+    } else {
         t->state = -1;
         D_800FA63C.pos.vy = 0;
         return;
@@ -2596,9 +2591,6 @@ void kujata_shake_task(void)
     D_800FA63C.pos.vy = t->frame & 1 ? v : -v;
     t->frame++;
 }
-#else
-INCLUDE_ASM("asm/magic/kujata/nonmatchings/kujata", kujata_shake_task);
-#endif
 void kujata_shake(int amp, int in, int hold, int out)
 {
     KujataShake *t = (KujataShake *)&D_80162978[battle_task_start(kujata_shake_task)];

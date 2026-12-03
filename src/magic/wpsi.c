@@ -226,32 +226,28 @@ int wpsi_angle_axis(VECTOR *a, VECTOR *b, VECTOR *axis)
 /* The rotation by angle about a unit axis. */
 void wpsi_axis_matrix(int angle, MATRIX *m, VECTOR *axis);
 
-#ifdef NON_MATCHING
-/* Two temporaries swap, as in every effect file that has it. */
+/* 0x1000 sits in a variable of its own: as a constant GCC gives it the register x gets in the game. */
 void wpsi_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
 {
     int s = rsin(angle);
     int c = rcos(angle);
-    int x = axis->vx, y = axis->vy, z = axis->vz;
-    int xx = x * x >> 12, yy = y * y >> 12, zz = z * z >> 12;
-    int xy, xz, yz;
-
-    m->m[0][0] = xx + ((0x1000 - xx) * c >> 12);
-    xy = (x * y >> 12) * (0x1000 - c) >> 12;
-    m->m[0][1] = xy - (z * s >> 12);
-    xz = (x * z >> 12) * (0x1000 - c) >> 12;
-    m->m[0][2] = xz + (y * s >> 12);
-    m->m[1][0] = xy + (z * s >> 12);
-    m->m[1][1] = yy + ((0x1000 - yy) * c >> 12);
-    yz = (y * z >> 12) * (0x1000 - c) >> 12;
-    m->m[1][2] = yz - (x * s >> 12);
-    m->m[2][0] = xz - (y * s >> 12);
-    m->m[2][1] = yz + (x * s >> 12);
-    m->m[2][2] = zz + ((0x1000 - zz) * c >> 12);
+    int x = axis->vx;
+    int y = axis->vy;
+    int z = axis->vz;
+    int one = 0x1000;
+    int xx = x * x >> 12;
+    int yy = y * y >> 12;
+    int zz = z * z >> 12;
+    m->m[0][0] = xx + ((one - xx) * c >> 12);
+    m->m[0][1] = ((x * y >> 12) * (one - c) >> 12) - (z * s >> 12);
+    m->m[0][2] = ((x * z >> 12) * (one - c) >> 12) + (y * s >> 12);
+    m->m[1][0] = ((x * y >> 12) * (one - c) >> 12) + (z * s >> 12);
+    m->m[1][1] = yy + ((one - yy) * c >> 12);
+    m->m[1][2] = ((y * z >> 12) * (one - c) >> 12) - (x * s >> 12);
+    m->m[2][0] = ((x * z >> 12) * (one - c) >> 12) - (y * s >> 12);
+    m->m[2][1] = ((y * z >> 12) * (one - c) >> 12) + (x * s >> 12);
+    m->m[2][2] = zz + ((one - zz) * c >> 12);
 }
-#else
-INCLUDE_ASM("asm/magic/wpsi/nonmatchings/wpsi", wpsi_axis_matrix);
-#endif
 
 /* Moves p onto the plane through o with the unit normal n. */
 void wpsi_onto_plane(SVECTOR *p, SVECTOR *o, VECTOR *n)
@@ -354,26 +350,23 @@ void wpsi_clear_paths(void)
 /* Adds a point to a ribbon's path, dropping the oldest when it's full. */
 void wpsi_path_add(WpsiRing *r, SVECTOR *p);
 
-#ifdef NON_MATCHING
-/* Scheduling only, as SLDFANG.BIN's twin: the game loads the count after the tail. */
+/* The increments sit in the store and the tests (satan_trail_push's form): the count then loads after the tail. */
 void wpsi_path_add(WpsiRing *r, SVECTOR *p)
 {
-    int head = r->head;
-    int tail = r->tail;
-    int count = r->count;
+    int head, tail, count;
 
-    r->point[head] = p;
-    count++;
-    if (count >= 24)
+    head = r->head;
+    tail = r->tail;
+    count = r->count;
+    r->point[head++] = p;
+    if (++count >= 24)
         count = 24;
-    head++;
     if (head >= 24)
         head = 0;
     if (head == tail) {
-        count--;
-        if (count < 0)
-            count = 0;
         tail++;
+        if (--count < 0)
+            count = 0;
         if (tail >= 24)
             tail = 0;
     }
@@ -381,9 +374,6 @@ void wpsi_path_add(WpsiRing *r, SVECTOR *p)
     r->tail = tail;
     r->count = count;
 }
-#else
-INCLUDE_ASM("asm/magic/wpsi/nonmatchings/wpsi", wpsi_path_add);
-#endif
 
 /* A ribbon: adds the weapon's way since the last frame to its path (three points between), then draws it along the
  * path, winding round it; from frame 13 its tail shortens, and it ends when the path is gone or at frame 30. */

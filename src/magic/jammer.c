@@ -122,15 +122,15 @@ void jammer_target_ring_task(void)
 }
 
 /* A ring thrown from the attacker at the targets' middle: 20 frames, dimming from frame 12. */
-#ifdef NON_MATCHING
-/* One instruction: the game keeps the frame it tested in a second register, this C reloads it (as daionpa.c's twin). */
+/* The frame is tested and subtracted through a short local (saikyo's twin), and the RotTrans flag is one long. */
 void jammer_ring_task(void)
 {
     JammerPuff *p = (JammerPuff *)&D_80162978[D_8015169C];
     MATRIX m, rm;
     SVECTOR r;
-    VECTOR flag; /* 16 bytes in the game's frame, though RotTrans writes one word */
+    long flag;
     short i;
+    short f;
     unsigned char c;
 
     r.vy = 0;
@@ -140,14 +140,15 @@ void jammer_ring_task(void)
         m.m[i][0] = m.m[i][1] = m.m[i][2] = 0;
     SetRotMatrix(&D_800FA63C.m);
     SetTransMatrix(&D_800FA63C.m);
-    RotTrans(&p->pos, (VECTOR *)m.t, (long *)&flag);
+    RotTrans(&p->pos, (VECTOR *)m.t, &flag);
     m.m[0][0] = m.m[1][1] = m.m[2][2] = 0x1400;
     RotMatrixYXZ(&r, &rm);
     MulMatrix(&m, &rm);
     SetRotMatrix(&m);
     SetTransMatrix(&m);
-    if (p->frame >= 12)
-        c = 20 - p->frame;
+    f = p->frame;
+    if (f >= 12)
+        c = 20 - f;
     else
         c = 8;
     jammer_ring_set.data = jammer_ring_sprites[p->kind];
@@ -161,9 +162,6 @@ void jammer_ring_task(void)
     if (++p->frame == 20)
         p->state = -1;
 }
-#else
-INCLUDE_ASM("asm/magic/jammer/nonmatchings/jammer", jammer_ring_task);
-#endif
 
 /* A target's: a ring a frame thrown from the attacker at it for 20 frames, a ring at it at 24 (sound 0x189), puffs
  * 25-35, the hit at 30; 50 frames. */

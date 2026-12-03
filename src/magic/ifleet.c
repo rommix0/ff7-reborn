@@ -200,8 +200,8 @@ int ifleet_script_word(short **pc)
     return v;
 }
 
-#ifdef NON_MATCHING
-/* Two registers: the game folds from x in a0 where the other way starts, this C from its copy x0 (as antlion_ease). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 /* x (0-0x1000) folded through a sine curve >> 8 times (the other way below zero), blended with x by the low byte. */
 int ifleet_ease(int x, int curve)
 {
@@ -220,11 +220,9 @@ int ifleet_ease(int x, int curve)
         x = 0x1000 - x;
     }
     n = (curve & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/ifleet/nonmatchings/ifleet", ifleet_ease);
-#endif
 
 void ifleet_camera_task(void)
 {

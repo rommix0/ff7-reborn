@@ -427,8 +427,8 @@ int deadsef_script_value(short **pc)
 
 /* Eases x (0-0x1000): each 0x100 of k folds it through a quarter sine (k negative: from the other end), the low byte
  * blends the last fold with x. */
-#ifdef NON_MATCHING
-/* Two registers: the game keeps the running x in a0 where the folds start from the other end, this C its copy. */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int deadsef_ease(int x, int k)
 {
     int x0 = x, n, i;
@@ -447,11 +447,9 @@ int deadsef_ease(int x, int k)
     } else
         return x;
     n = (k & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/deadsef/nonmatchings/deadsef", deadsef_ease);
-#endif
 
 /* Where an actor's bone (-1: the actor) is under m. */
 void deadsef_point_under(int actor, int bone, MATRIX *m, SVECTOR *out)
@@ -473,24 +471,23 @@ void deadsef_point_under(int actor, int bone, MATRIX *m, SVECTOR *out)
 }
 
 /* Runs the camera script: each step moves the eye or the target (op 0x40) for some frames; then both are placed. */
-#ifdef NON_MATCHING
-/* ANTLION.BIN's camera script task (982 instructions, two switches): this C, ANTLION.BIN's, does the same work and
- * compiles to 873; not matched there either. */
-
+/* Kujata's camera task, but a point that follows an actor is kept relative to it under the script's matrix (ops 6
+ * and 7). Its divides carry break checks: the file needs --expand-div. */
 void deadsef_camera_task(void)
 {
     DeadsefCamTask *t = (DeadsefCamTask *)&D_80162978[D_8015169C];
-    DeadsefCamScratch *s = CAM_SCRATCH;
-    long unused[64];
+    SVECTOR *d = (SVECTOR *)0x1F800000;
+    SVECTOR *p = (SVECTOR *)0x1F800008;
+    VECTOR *v = (VECTOR *)0x1F800010;
+    long unused[64]; /* the game's frame has these 256 bytes, which nothing touches */
     long flag;
     unsigned short op;
-    int i;
+    int i, s;
 
     if (D_80062D98)
         goto place;
     if (!t->frame) {
-        deadsef_eye.actor = -1;
-        deadsef_target.actor = -1;
+        deadsef_target.actor = deadsef_eye.actor = -1;
         deadsef_eye.frames = 0;
         deadsef_target.frames = 0;
         t->frame = 1;
@@ -505,7 +502,7 @@ void deadsef_camera_task(void)
             deadsef_cam_other = &deadsef_eye;
         }
         deadsef_cam_cur->op = op & 0xFF3F;
-        switch (deadsef_cam_cur->op) {
+        switch ((short)(op & 0xFF3F)) {
         case 1:
             deadsef_cam_cur->pos.vx = *t->script++;
             deadsef_cam_cur->pos.vy = *t->script++;
@@ -513,86 +510,84 @@ void deadsef_camera_task(void)
             break;
         case 2:
             deadsef_cam_cur->frames = deadsef_script_value(&t->script);
-            deadsef_cam_cur->vel.vx = ((short)*t->script++ - deadsef_cam_cur->pos.vx) / deadsef_cam_cur->frames;
-            deadsef_cam_cur->vel.vy = ((short)*t->script++ - deadsef_cam_cur->pos.vy) / deadsef_cam_cur->frames;
-            deadsef_cam_cur->vel.vz = ((short)*t->script++ - deadsef_cam_cur->pos.vz) / deadsef_cam_cur->frames;
+            deadsef_cam_cur->vel.vx = (*t->script++ - deadsef_cam_cur->pos.vx) / deadsef_cam_cur->frames;
+            deadsef_cam_cur->vel.vy = (*t->script++ - deadsef_cam_cur->pos.vy) / deadsef_cam_cur->frames;
+            deadsef_cam_cur->vel.vz = (*t->script++ - deadsef_cam_cur->pos.vz) / deadsef_cam_cur->frames;
             break;
         case 3:
-            s->a.vx = deadsef_cam_other->pos.vx - deadsef_cam_cur->pos.vx;
-            s->a.vy = deadsef_cam_other->pos.vy - deadsef_cam_cur->pos.vy;
-            s->a.vz = deadsef_cam_other->pos.vz - deadsef_cam_cur->pos.vz;
-            deadsef_cam_cur->dist = SquareRoot0(s->a.vx * s->a.vx + s->a.vy * s->a.vy + s->a.vz * s->a.vz);
+            d->vx = deadsef_cam_other->pos.vx - deadsef_cam_cur->pos.vx;
+            d->vy = deadsef_cam_other->pos.vy - deadsef_cam_cur->pos.vy;
+            d->vz = deadsef_cam_other->pos.vz - deadsef_cam_cur->pos.vz;
+            deadsef_cam_cur->dist = SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz);
             deadsef_cam_cur->from = deadsef_cam_cur->pos;
             deadsef_cam_cur->frames = deadsef_script_value(&t->script);
-            s->a.vx = *t->script++;
-            s->a.vy = *t->script++;
-            s->a.vz = *t->script++;
-            deadsef_cam_cur->vel.vx = (s->a.vx - deadsef_cam_cur->pos.vx) / deadsef_cam_cur->frames;
-            deadsef_cam_cur->vel.vy = (s->a.vy - deadsef_cam_cur->pos.vy) / deadsef_cam_cur->frames;
-            deadsef_cam_cur->vel.vz = (s->a.vz - deadsef_cam_cur->pos.vz) / deadsef_cam_cur->frames;
+            d->vx = *t->script++;
+            d->vy = *t->script++;
+            d->vz = *t->script++;
+            deadsef_cam_cur->vel.vx = (d->vx - deadsef_cam_cur->pos.vx) / deadsef_cam_cur->frames;
+            deadsef_cam_cur->vel.vy = (d->vy - deadsef_cam_cur->pos.vy) / deadsef_cam_cur->frames;
+            deadsef_cam_cur->vel.vz = (d->vz - deadsef_cam_cur->pos.vz) / deadsef_cam_cur->frames;
             if (deadsef_cam_other->op == 2) {
-                s->b.vx = deadsef_cam_other->pos.vx + deadsef_cam_other->vel.vx * deadsef_cam_cur->frames;
-                s->b.vy = deadsef_cam_other->pos.vy + deadsef_cam_other->vel.vy * deadsef_cam_cur->frames;
-                s->b.vz = deadsef_cam_other->pos.vz + deadsef_cam_other->vel.vz * deadsef_cam_cur->frames;
+                p->vx = deadsef_cam_other->pos.vx + deadsef_cam_other->vel.vx * deadsef_cam_cur->frames;
+                p->vy = deadsef_cam_other->pos.vy + deadsef_cam_other->vel.vy * deadsef_cam_cur->frames;
+                p->vz = deadsef_cam_other->pos.vz + deadsef_cam_other->vel.vz * deadsef_cam_cur->frames;
             } else {
-                s->b.vx = deadsef_cam_other->pos.vx;
-                s->b.vy = deadsef_cam_other->pos.vy;
-                s->b.vz = deadsef_cam_other->pos.vz;
+                p->vx = deadsef_cam_other->pos.vx;
+                p->vy = deadsef_cam_other->pos.vy;
+                p->vz = deadsef_cam_other->pos.vz;
             }
-            s->a.vx -= s->b.vx;
-            s->a.vy -= s->b.vy;
-            s->a.vz -= s->b.vz;
-            deadsef_cam_cur->step = (SquareRoot0(s->a.vx * s->a.vx + s->a.vy * s->a.vy + s->a.vz * s->a.vz) -
-                                deadsef_cam_cur->dist) /
+            d->vx -= p->vx;
+            d->vy -= p->vy;
+            d->vz -= p->vz;
+            deadsef_cam_cur->step = (SquareRoot0(d->vx * d->vx + d->vy * d->vy + d->vz * d->vz) - deadsef_cam_cur->dist) /
                                deadsef_cam_cur->frames;
             break;
         case 4:
             deadsef_cam_cur->frames = deadsef_script_value(&t->script);
-            s->a.vx = *t->script++ - deadsef_cam_cur->pos.vx;
-            s->a.vy = *t->script++ - deadsef_cam_cur->pos.vy;
-            s->a.vz = *t->script++ - deadsef_cam_cur->pos.vz;
-            deadsef_cam_cur->from.vx = (s->a.vx - deadsef_cam_cur->vel.vx * deadsef_cam_cur->frames) * 2 /
+            d->vx = *t->script++ - deadsef_cam_cur->pos.vx;
+            d->vy = *t->script++ - deadsef_cam_cur->pos.vy;
+            d->vz = *t->script++ - deadsef_cam_cur->pos.vz;
+            deadsef_cam_cur->from.vx = (d->vx - deadsef_cam_cur->vel.vx * deadsef_cam_cur->frames) * 2 /
                                   (deadsef_cam_cur->frames * deadsef_cam_cur->frames);
-            deadsef_cam_cur->from.vy = (s->a.vy - deadsef_cam_cur->vel.vy * deadsef_cam_cur->frames) * 2 /
+            deadsef_cam_cur->from.vy = (d->vy - deadsef_cam_cur->vel.vy * deadsef_cam_cur->frames) * 2 /
                                   (deadsef_cam_cur->frames * deadsef_cam_cur->frames);
-            deadsef_cam_cur->from.vz = (s->a.vz - deadsef_cam_cur->vel.vz * deadsef_cam_cur->frames) * 2 /
+            deadsef_cam_cur->from.vz = (d->vz - deadsef_cam_cur->vel.vz * deadsef_cam_cur->frames) * 2 /
                                   (deadsef_cam_cur->frames * deadsef_cam_cur->frames);
             break;
         case 5:
             deadsef_cam_cur->frames = deadsef_script_value(&t->script);
+            deadsef_cam_cur->ease = *t->script++;
             deadsef_cam_cur->dist = 0;
+            deadsef_cam_cur->from.vx = deadsef_cam_cur->pos.vx;
             deadsef_cam_cur->from.vy = deadsef_cam_cur->pos.vy;
             deadsef_cam_cur->from.vz = deadsef_cam_cur->pos.vz;
-            deadsef_cam_cur->ease = *t->script++;
-            deadsef_cam_cur->from.vx = deadsef_cam_cur->pos.vx;
             deadsef_cam_cur->step = 0x1000 / deadsef_cam_cur->frames;
             deadsef_cam_cur->vel.vx = *t->script++ - deadsef_cam_cur->pos.vx;
             deadsef_cam_cur->vel.vy = *t->script++ - deadsef_cam_cur->pos.vy;
             deadsef_cam_cur->vel.vz = *t->script++ - deadsef_cam_cur->pos.vz;
             break;
         case 6:
-            deadsef_cam_cur->actor = *t->script++;
-            if (!deadsef_cam_cur->actor)
+            if (!(deadsef_cam_cur->actor = *t->script++))
                 deadsef_cam_cur->actor = t->actor;
             deadsef_cam_cur->bone = *t->script++;
-            deadsef_point_under(deadsef_cam_cur->actor, deadsef_cam_cur->bone, t->m, &s->a);
-            deadsef_cam_cur->pos.vx -= s->a.vx;
-            deadsef_cam_cur->pos.vy -= s->a.vy;
-            deadsef_cam_cur->pos.vz -= s->a.vz;
+            deadsef_point_under(deadsef_cam_cur->actor, deadsef_cam_cur->bone, t->m, d);
+            deadsef_cam_cur->pos.vx -= d->vx;
+            deadsef_cam_cur->pos.vy -= d->vy;
+            deadsef_cam_cur->pos.vz -= d->vz;
             break;
         case 7:
-            deadsef_point_under(deadsef_cam_cur->actor, deadsef_cam_cur->bone, t->m, &s->a);
-            deadsef_cam_cur->pos.vx += s->a.vx;
-            deadsef_cam_cur->pos.vy += s->a.vy;
+            deadsef_point_under(deadsef_cam_cur->actor, deadsef_cam_cur->bone, t->m, d);
+            deadsef_cam_cur->pos.vx += d->vx;
+            deadsef_cam_cur->pos.vy += d->vy;
+            deadsef_cam_cur->pos.vz += d->vz;
             deadsef_cam_cur->actor = -1;
-            deadsef_cam_cur->pos.vz += s->a.vz;
-            break;
-        case 8:
-            D_80162084 = *t->script++;
             break;
         case 0:
         case 9:
             deadsef_cam_cur->frames = deadsef_script_value(&t->script);
+            break;
+        case 8:
+            D_80162084 = *t->script++;
             break;
         default:
             t->state = -1;
@@ -617,75 +612,71 @@ void deadsef_camera_task(void)
             deadsef_cam_cur->from.vy += deadsef_cam_cur->vel.vy;
             deadsef_cam_cur->from.vz += deadsef_cam_cur->vel.vz;
             deadsef_cam_cur->dist += deadsef_cam_cur->step;
-            s->c.vx = deadsef_cam_other->pos.vx - deadsef_cam_cur->from.vx;
-            s->c.vy = deadsef_cam_other->pos.vy - deadsef_cam_cur->from.vy;
-            s->c.vz = deadsef_cam_other->pos.vz - deadsef_cam_cur->from.vz;
-            VectorNormalS(&s->c, &s->a);
-            deadsef_cam_cur->pos.vx = deadsef_cam_other->pos.vx - (s->a.vx * deadsef_cam_cur->dist >> 12);
-            deadsef_cam_cur->pos.vy = deadsef_cam_other->pos.vy - (s->a.vy * deadsef_cam_cur->dist >> 12);
-            deadsef_cam_cur->pos.vz = deadsef_cam_other->pos.vz - (s->a.vz * deadsef_cam_cur->dist >> 12);
+            v->vx = deadsef_cam_other->pos.vx - deadsef_cam_cur->from.vx;
+            v->vy = deadsef_cam_other->pos.vy - deadsef_cam_cur->from.vy;
+            v->vz = deadsef_cam_other->pos.vz - deadsef_cam_cur->from.vz;
+            VectorNormalS(v, d);
+            deadsef_cam_cur->pos.vx = deadsef_cam_other->pos.vx - (d->vx * deadsef_cam_cur->dist >> 12);
+            deadsef_cam_cur->pos.vy = deadsef_cam_other->pos.vy - (d->vy * deadsef_cam_cur->dist >> 12);
+            deadsef_cam_cur->pos.vz = deadsef_cam_other->pos.vz - (d->vz * deadsef_cam_cur->dist >> 12);
             break;
-        case 5: {
-            int e;
-
-            deadsef_cam_cur->dist += deadsef_cam_cur->step;
-            e = deadsef_ease(deadsef_cam_cur->dist, deadsef_cam_cur->ease);
-            deadsef_cam_cur->pos.vx = deadsef_cam_cur->from.vx + (deadsef_cam_cur->vel.vx * e >> 12);
-            deadsef_cam_cur->pos.vy = deadsef_cam_cur->from.vy + (deadsef_cam_cur->vel.vy * e >> 12);
-            deadsef_cam_cur->pos.vz = deadsef_cam_cur->from.vz + (deadsef_cam_cur->vel.vz * e >> 12);
+        case 5:
+            s = deadsef_ease(deadsef_cam_cur->dist += deadsef_cam_cur->step, deadsef_cam_cur->ease);
+            deadsef_cam_cur->pos.vx = deadsef_cam_cur->from.vx + (deadsef_cam_cur->vel.vx * s >> 12);
+            deadsef_cam_cur->pos.vy = deadsef_cam_cur->from.vy + (deadsef_cam_cur->vel.vy * s >> 12);
+            deadsef_cam_cur->pos.vz = deadsef_cam_cur->from.vz + (deadsef_cam_cur->vel.vz * s >> 12);
+            break;
+        case 0:
+        case 1:
             break;
         }
-        }
+        deadsef_cam_cur->frames--;
         deadsef_cam_cur = &deadsef_target;
         deadsef_cam_other = &deadsef_eye;
-        deadsef_cam_cur->frames--;
     }
 place:
     if (t->m) {
         if (deadsef_eye.op != 9) {
             SetRotMatrix(t->m);
             SetTransMatrix(t->m);
-            if (deadsef_eye.actor == -1)
-                RotTrans(&deadsef_eye.pos, &s->c, &flag);
-            else {
-                deadsef_point_under(deadsef_eye.actor, deadsef_eye.bone, t->m, &s->a);
-                s->a.vx += deadsef_eye.pos.vx;
-                s->a.vy += deadsef_eye.pos.vy;
-                s->a.vz += deadsef_eye.pos.vz;
+            if (deadsef_eye.actor == -1) {
+                RotTrans(&deadsef_eye.pos, v, &flag);
+            } else {
+                deadsef_point_under(deadsef_eye.actor, deadsef_eye.bone, t->m, d);
+                d->vx += deadsef_eye.pos.vx;
+                d->vy += deadsef_eye.pos.vy;
+                d->vz += deadsef_eye.pos.vz;
                 SetRotMatrix(t->m);
                 SetTransMatrix(t->m);
-                RotTrans(&s->a, &s->c, &flag);
+                RotTrans(d, v, &flag);
             }
-            D_80158D00.x = s->c.vx;
-            D_80158D00.y = s->c.vy;
-            D_80158D00.z = s->c.vz;
+            D_80158D00.x = v->vx;
+            D_80158D00.y = v->vy;
+            D_80158D00.z = v->vz;
         }
         if (deadsef_target.op == 9)
             return;
-        if (deadsef_target.actor == -1)
-            RotTrans(&deadsef_target.pos, &s->c, &flag);
-        else {
-            deadsef_point_under(deadsef_target.actor, deadsef_target.bone, t->m, &s->a);
-            s->a.vx += deadsef_target.pos.vx;
-            s->a.vy += deadsef_target.pos.vy;
-            s->a.vz += deadsef_target.pos.vz;
+        if (deadsef_target.actor == -1) {
+            RotTrans(&deadsef_target.pos, v, &flag);
+        } else {
+            deadsef_point_under(deadsef_target.actor, deadsef_target.bone, t->m, d);
+            d->vx += deadsef_target.pos.vx;
+            d->vy += deadsef_target.pos.vy;
+            d->vz += deadsef_target.pos.vz;
             SetRotMatrix(t->m);
             SetTransMatrix(t->m);
-            RotTrans(&s->a, &s->c, &flag);
+            RotTrans(d, v, &flag);
         }
-        D_801031E8.x = s->c.vx;
-        D_801031E8.y = s->c.vy;
-        D_801031E8.z = s->c.vz;
-        return;
+        D_801031E8.x = v->vx;
+        D_801031E8.y = v->vy;
+        D_801031E8.z = v->vz;
+    } else {
+        if (deadsef_eye.op != 9)
+            *(SVECTOR *)&D_80158D00 = deadsef_eye.pos;
+        if (deadsef_target.op != 9)
+            *(SVECTOR *)&D_801031E8 = deadsef_target.pos;
     }
-    if (deadsef_eye.op != 9)
-        *(SVECTOR *)&D_80158D00 = deadsef_eye.pos;
-    if (deadsef_target.op != 9)
-        *(SVECTOR *)&D_801031E8 = deadsef_target.pos;
 }
-#else
-INCLUDE_ASM("asm/magic/deadsef/nonmatchings/deadsef", deadsef_camera_task);
-#endif
 
 void deadsef_camera_start(short *script, MATRIX *m, int actor)
 {

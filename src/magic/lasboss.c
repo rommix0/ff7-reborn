@@ -119,8 +119,8 @@ int lasboss_script_value(short **pc)
 
 /* Eases x (0-0x1000) along a curve: the high byte how many times through a quarter sine (negative: from the other
  * end), the low byte (+1) how much of that to take over x itself. */
-#ifdef NON_MATCHING
-/* One register: the game computes 0x1000 - x from x in a0, this C from its copy in s3 (a dozen forms tried). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int lasboss_ease(int x, int curve)
 {
     int x0 = x, n, i;
@@ -138,11 +138,9 @@ int lasboss_ease(int x, int curve)
         x = 0x1000 - x;
     }
     n = (curve & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/lasboss/nonmatchings/lasboss", lasboss_ease);
-#endif
 
 /* Runs the camera script: the eye and the point it looks at each follow their own words (bit 0x40 picks the eye), each
  * word lasting its frames; with a frame of reference (x10) both are placed under it, else taken as they are. Words:

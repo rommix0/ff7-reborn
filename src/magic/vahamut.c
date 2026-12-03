@@ -211,8 +211,8 @@ int vahamut_script_value(short **pc)
 
 /* Eases x (0-0x1000) along a curve: its high byte how many times through a quarter sine (negative: from the other
  * end), its low byte how much of that to take over x itself. */
-#ifdef NON_MATCHING
-/* One register: the game takes 0x1000 - x from a0, this C from x's copy (as kujata_ease, the same code). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int vahamut_ease(int x, int curve)
 {
     int x0 = x, n, i;
@@ -230,11 +230,9 @@ int vahamut_ease(int x, int curve)
         x = 0x1000 - x;
     }
     n = (curve & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/vahamut/nonmatchings/vahamut", vahamut_ease);
-#endif
 
 void vahamut_camera_task(void)
 {

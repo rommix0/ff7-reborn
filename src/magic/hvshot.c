@@ -103,9 +103,8 @@ void hvshot_flash_task(void)
         t->frame++;
 }
 
-/* Block order: the game keeps the ending branch after the full-grey one, this C's jumps put it first (if/else,
- * goto and nested forms tried). */
-#ifdef NON_MATCHING
+/* Block order: the ending branch goes to end: past the frame step, as m_break_trail_spark_task, so it stays after the
+ * full-grey one. */
 /* A spark thrown back along the weapon: brightening for 4 frames, 4 more at full. */
 void hvshot_trail_spark_task(void)
 {
@@ -118,20 +117,18 @@ void hvshot_trail_spark_task(void)
         hvshot_trail_sprites[t->state].r = hvshot_trail_sprites[t->state].g = hvshot_trail_sprites[t->state].b = 0x80;
     } else {
         t->state = -1;
-        return;
+        goto end;
     }
     battle_place_scaled(&t->pos, t->scale, 0);
     hvshot_packet = battle_draw_sprite(&hvshot_trail_sprites[t->state], D_801517C0->ot, 12, hvshot_packet);
-    if (D_80062D98)
-        return;
-    t->frame++;
-    t->pos.vx += t->vel.vx;
-    t->pos.vy += t->vel.vy;
-    t->pos.vz += t->vel.vz;
+    if (!D_80062D98) {
+        t->frame++;
+        t->pos.vx += t->vel.vx;
+        t->pos.vy += t->vel.vy;
+        t->pos.vz += t->vel.vz;
+    }
+end:;
 }
-#else
-INCLUDE_ASM("asm/magic/hvshot/nonmatchings/hvshot", hvshot_trail_spark_task);
-#endif
 
 /* A shard off the target: tumbling and falling, 14 frames, then fading for 8; ends when it reaches the ground. */
 void hvshot_shard_task(void)

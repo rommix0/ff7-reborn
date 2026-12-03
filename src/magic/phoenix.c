@@ -298,8 +298,8 @@ int phoenix_script_value(short **pc)
 
 /* Eases x (0-0x1000) along a curve: its high byte how many times through a quarter sine (negative: from the other
  * end), its low byte how much of that to take over x itself. */
-#ifdef NON_MATCHING
-/* One register: the game takes 0x1000 - x from a0, this C from x's copy in s3 (as kujata_ease). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 int phoenix_ease(int x, int curve)
 {
     int x0 = x, n, i;
@@ -317,11 +317,9 @@ int phoenix_ease(int x, int curve)
         x = 0x1000 - x;
     }
     n = (curve & 0xFF) + 1;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/phoenix/nonmatchings/phoenix", phoenix_ease);
-#endif
 
 /* Runs the camera script: each step (a word: the op, 0x40 for the eye) sets up a move of one point, read until both
  * points have frames to go; then moves them a frame and sets the battle camera from them. */

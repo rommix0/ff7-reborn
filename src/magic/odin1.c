@@ -829,8 +829,8 @@ int odin1_script_word(short **pc)
     return v;
 }
 
-#ifdef NON_MATCHING
-/* One register: the game keeps x in a0 for 0x1000 - x, this C its copy in s3 (as catastro_ease). */
+/* The blend goes through x before the return: returned directly, x0 outlives x and cse makes it the copy the
+ * other way's 0x1000 - x reads, where the game reads x in a0. */
 /* Eases x (0-0x1000) along a curve: the high byte how many times through a quarter sine (negative: from the other
  * end), the low byte how much of that to take over x itself. */
 int odin1_ease(int x, int curve)
@@ -847,11 +847,9 @@ int odin1_ease(int x, int curve)
         x = 0x1000 - x;
     }
     n = curve & 0xFF;
-    return (x * n + x0 * (0x100 - n)) >> 8;
+    x = (x * n + x0 * (0x100 - n)) >> 8;
+    return x;
 }
-#else
-INCLUDE_ASM("asm/magic/odin1/nonmatchings/odin1", odin1_ease);
-#endif
 
 /* Runs the summon's camera script (alex_camera_task's, word 5 easing along odin1_ease's curve): the eye and the
  * point it looks at each follow their own words (bit 0x40 picks the eye), each word lasting its frames; with a frame

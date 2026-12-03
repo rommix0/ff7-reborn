@@ -277,33 +277,29 @@ void whirl_streaks_task(void)
 /* The funnel: grows and brightens for 15 frames, then for 30 swells on and fades, spinning. */
 void whirl_funnel_task(void);
 
-#ifdef NON_MATCHING
-/* Block order (154 instructions to 156): the game puts the ending branch after the scale's stores, which then jump
- * to the drawing; a dozen if/else and goto forms tried. */
+/* The if-chain's last branch ends with goto end; and end:; after the frame step (tornado's twin) for the game's block
+ * order. */
 void whirl_funnel_task(void)
 {
-    MATRIX *m = &FUNNEL->m;
     VECTOR *scale = &FUNNEL->scale;
     WhirlTask *t = (WhirlTask *)&D_80162978[D_8015169C];
+    MATRIX *m = &FUNNEL->m;
     int f;
 
     f = t->frame;
     if (f < 15) {
-        whirl_funnel_draw.shade = (f << 7) / 15;
         scale->vy = 0x1500;
+        whirl_funnel_draw.shade = (f << 7) / 15;
         scale->vx = scale->vz = f * 0x1500 / 15;
+    } else if ((f -= 15) < 0) { /* can't happen: f is 15 or more */
+        whirl_funnel_draw.shade = 0x80;
+        scale->vy = scale->vx = scale->vz = 0x1500;
+    } else if (f < 30) {
+        whirl_funnel_draw.shade = -(f << 7) / 30 + 0x80;
+        scale->vy = scale->vx = scale->vz = (f << 12) / 30 + 0x1500;
     } else {
-        f -= 15;
-        if (f < 0) {
-            whirl_funnel_draw.shade = 0x80;
-            scale->vy = scale->vx = scale->vz = 0x1500;
-        } else if (f < 30) {
-            whirl_funnel_draw.shade = -(f << 7) / 30 + 0x80;
-            scale->vy = scale->vx = scale->vz = (f << 12) / 30 + 0x1500;
-        } else {
-            t->state = -1;
-            return;
-        }
+        t->state = -1;
+        goto end;
     }
     RotMatrixYXZ(&whirl_funnel_rot, m);
     ScaleMatrix(m, scale);
@@ -317,14 +313,12 @@ void whirl_funnel_task(void)
     whirl_packet = battle_draw_part(&whirl_funnel_draw, D_801517C0->ot, 12, whirl_packet);
     whirl_funnel_draw.model = whirl_funnel_model1;
     whirl_packet = battle_draw_part(&whirl_funnel_draw, D_801517C0->ot, 12, whirl_packet);
-    if (D_80062D98)
-        return;
-    whirl_funnel_rot.vy += 0x80;
-    t->frame++;
+    if (!D_80062D98) {
+        whirl_funnel_rot.vy += 0x80;
+        t->frame++;
+    }
+end:;
 }
-#else
-INCLUDE_ASM("asm/magic/whirl/nonmatchings/whirl", whirl_funnel_task);
-#endif
 
 /* A target's: darkens the view, at frame 4 starts the wisps, streaks and funnel, spawns for 30 frames (a streak every
  * 5th, a wisp each), then dims the wisps over 15 and ends them; the hit at 34; done at 49. */

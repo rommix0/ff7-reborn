@@ -384,30 +384,33 @@ void lamu_camera_start(short *script, MATRIX *m, int actor)
 
 /* battle_draw_sprite_set with the corners through RotAverage4: drops the sprites the GTE flags off the screen, always
  * links into the frame's own table (ot is not read). A sprite's x and y are in eighths. */
-#ifdef NON_MATCHING
-/* Registers: the game loads a sprite's w and h into temporaries and copies them to s6/s7 at their first use, this
- * C straight into s6/s7 (and sets RotAverage4's a0 earlier); a dozen forms of w and h tried. */
-POLY_FT4 *lamu_draw_sprites(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p)
+/* w and h go through int temporaries, p is copied from the parameter after c is set, and the sums are ordered as
+ * written: the game's registers and schedule. */
+POLY_FT4 *lamu_draw_sprites(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *packet)
 {
     SVECTOR *c = (SVECTOR *)0x1F800300;
+    POLY_FT4 *p = packet;
     LamuSprite *s;
     long z, depth, flag;
     int i, count;
     unsigned char w, h;
+    int cw, ch;
 
     s = (LamuSprite *)(set->data + 8);
     for (i = 0; i < set->frame; i++)
         s = (LamuSprite *)((unsigned char *)s + (((LamuFrame *)s)->count * 20 + 4));
     count = ((LamuFrame *)s)->count;
     s = (LamuSprite *)((LamuFrame *)s + 1);
-    for (i = 0; i < count; i++, s++) {
-        w = s->w & 0xFF;
-        h = s->h & 0xFF;
+    for (i = 0; i < count; s++, i++) {
+        cw = s->w & 0xFF;
+        ch = s->h & 0xFF;
+        w = cw;
+        h = ch;
         c[0].vx = c[2].vx = s->x << 3;
-        c[1].vx = c[3].vx = (w + s->x) << 3;
+        c[1].vx = c[3].vx = (cw + s->x) << 3;
         c[0].vy = c[1].vy = s->y << 3;
+        c[2].vy = c[3].vy = (ch + s->y) << 3;
         c[0].vz = c[1].vz = c[2].vz = c[3].vz = 0;
-        c[2].vy = c[3].vy = (h + s->y) << 3;
         z = RotAverage4(&c[0], &c[1], &c[2], &c[3], (long *)&p->x0, (long *)&p->x1, (long *)&p->x2, (long *)&p->x3,
                         &depth, &flag);
         if (flag & 0x60000)
@@ -441,34 +444,34 @@ POLY_FT4 *lamu_draw_sprites(BattleSpriteSet *set, unsigned int *ot, int shift, P
     }
     return p;
 }
-#else
-INCLUDE_ASM("asm/magic/lamu/nonmatchings/lamu", lamu_draw_sprites);
-#endif
 
 /* lamu_draw_sprites with x and y in halves. */
-#ifdef NON_MATCHING
-/* As lamu_draw_sprites: w and h's temporaries. */
-POLY_FT4 *lamu_draw_sprites_large(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *p)
+/* As lamu_draw_sprites. */
+POLY_FT4 *lamu_draw_sprites_large(BattleSpriteSet *set, unsigned int *ot, int shift, POLY_FT4 *packet)
 {
     SVECTOR *c = (SVECTOR *)0x1F800300;
+    POLY_FT4 *p = packet;
     LamuSprite *s;
     long z, depth, flag;
     int i, count;
     unsigned char w, h;
+    int cw, ch;
 
     s = (LamuSprite *)(set->data + 8);
     for (i = 0; i < set->frame; i++)
         s = (LamuSprite *)((unsigned char *)s + (((LamuFrame *)s)->count * 20 + 4));
     count = ((LamuFrame *)s)->count;
     s = (LamuSprite *)((LamuFrame *)s + 1);
-    for (i = 0; i < count; i++, s++) {
-        w = s->w & 0xFF;
-        h = s->h & 0xFF;
+    for (i = 0; i < count; s++, i++) {
+        cw = s->w & 0xFF;
+        ch = s->h & 0xFF;
+        w = cw;
+        h = ch;
         c[0].vx = c[2].vx = s->x << 5;
-        c[1].vx = c[3].vx = (w + s->x) << 5;
+        c[1].vx = c[3].vx = (cw + s->x) << 5;
         c[0].vy = c[1].vy = s->y << 5;
+        c[2].vy = c[3].vy = (ch + s->y) << 5;
         c[0].vz = c[1].vz = c[2].vz = c[3].vz = 0;
-        c[2].vy = c[3].vy = (h + s->y) << 5;
         z = RotAverage4(&c[0], &c[1], &c[2], &c[3], (long *)&p->x0, (long *)&p->x1, (long *)&p->x2, (long *)&p->x3,
                         &depth, &flag);
         if (flag & 0x60000)
@@ -502,9 +505,6 @@ POLY_FT4 *lamu_draw_sprites_large(BattleSpriteSet *set, unsigned int *ot, int sh
     }
     return p;
 }
-#else
-INCLUDE_ASM("asm/magic/lamu/nonmatchings/lamu", lamu_draw_sprites_large);
-#endif
 
 /* Shakes the camera sideways by state (its size) every other frame. */
 void lamu_shake_task(void)

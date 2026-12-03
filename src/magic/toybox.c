@@ -99,8 +99,7 @@ int toybox_turn_between(VECTOR *a, VECTOR *b, VECTOR *axis)
 }
 
 /* The matrix turning by angle round axis. */
-#ifdef NON_MATCHING
-/* Register allocation only, as in every file that has it: x and the constant 0x1000 swap t4 and t5. */
+/* 0x1000 sits in a variable of its own: as a constant GCC gives it the register x gets in the game. */
 void toybox_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
 {
     int s = rsin(angle);
@@ -108,22 +107,20 @@ void toybox_axis_matrix(int angle, MATRIX *m, VECTOR *axis)
     int x = axis->vx;
     int y = axis->vy;
     int z = axis->vz;
+    int one = 0x1000;
     int xx = x * x >> 12;
     int yy = y * y >> 12;
     int zz = z * z >> 12;
-    m->m[0][0] = xx + ((0x1000 - xx) * c >> 12);
-    m->m[0][1] = ((x * y >> 12) * (0x1000 - c) >> 12) - (z * s >> 12);
-    m->m[0][2] = ((x * z >> 12) * (0x1000 - c) >> 12) + (y * s >> 12);
-    m->m[1][0] = ((x * y >> 12) * (0x1000 - c) >> 12) + (z * s >> 12);
-    m->m[1][1] = yy + ((0x1000 - yy) * c >> 12);
-    m->m[1][2] = ((y * z >> 12) * (0x1000 - c) >> 12) - (x * s >> 12);
-    m->m[2][0] = ((x * z >> 12) * (0x1000 - c) >> 12) - (y * s >> 12);
-    m->m[2][1] = ((y * z >> 12) * (0x1000 - c) >> 12) + (x * s >> 12);
-    m->m[2][2] = zz + ((0x1000 - zz) * c >> 12);
+    m->m[0][0] = xx + ((one - xx) * c >> 12);
+    m->m[0][1] = ((x * y >> 12) * (one - c) >> 12) - (z * s >> 12);
+    m->m[0][2] = ((x * z >> 12) * (one - c) >> 12) + (y * s >> 12);
+    m->m[1][0] = ((x * y >> 12) * (one - c) >> 12) + (z * s >> 12);
+    m->m[1][1] = yy + ((one - yy) * c >> 12);
+    m->m[1][2] = ((y * z >> 12) * (one - c) >> 12) - (x * s >> 12);
+    m->m[2][0] = ((x * z >> 12) * (one - c) >> 12) - (y * s >> 12);
+    m->m[2][1] = ((y * z >> 12) * (one - c) >> 12) + (x * s >> 12);
+    m->m[2][2] = zz + ((one - zz) * c >> 12);
 }
-#else
-INCLUDE_ASM("asm/magic/toybox/nonmatchings/toybox", toybox_axis_matrix);
-#endif
 
 /* Moves p onto the plane through o with normal n. */
 void toybox_onto_plane(SVECTOR *p, SVECTOR *o, VECTOR *n)
