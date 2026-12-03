@@ -175,7 +175,6 @@ typedef struct {
 #define gte_stflg(p) (*(long *)(p) = gte_read_ctrl(31))
 #define gte_stopz(p) (*(long *)(p) = gte_read(24))
 #define gte_stotz(p) (*(long *)(p) = gte_read(7))
-#define gte_stdp(p) (*(long *)(p) = gte_read(8))
 #define gte_stsxy(p) (*(unsigned int *)(p) = gte_read(14))
 #define gte_stsxy3(r0, r1, r2)                                                                                         \
     (*(unsigned int *)(r0) = gte_read(12), *(unsigned int *)(r1) = gte_read(13), *(unsigned int *)(r2) = gte_read(14))
@@ -220,11 +219,6 @@ typedef struct {
     {                                                                                                                  \
         gte_mv12(p);                                                                                                   \
         __asm__ volatile("swc2 $7, 0($12)" : : : "memory");                                                            \
-    }
-#define gte_stdp(p)                                                                                                    \
-    {                                                                                                                  \
-        gte_mv12(p);                                                                                                   \
-        __asm__ volatile("swc2 $8, 0($12)" : : : "memory");                                                            \
     }
 #define gte_stsxy(p)                                                                                                   \
     {                                                                                                                  \

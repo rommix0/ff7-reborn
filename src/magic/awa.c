@@ -63,7 +63,6 @@ typedef struct {
     short used, dist, angle, age;
 } AwaBubble;
 
-extern unsigned char awa_wave_model[]; /* the wave's model */
 extern unsigned char awa_texture[]; /* the texture */
 extern int awa_drop_frames; /* the drop's frame count, in its sprite file */
 extern BattleSpriteSet awa_drop; /* the drop */

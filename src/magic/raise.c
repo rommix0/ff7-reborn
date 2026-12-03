@@ -87,7 +87,6 @@ typedef struct {
 BattleHitRequest *battle_new_hit_request(int kind);
 
 extern unsigned char raise_texture[]; /* the texture */
-extern unsigned char raise_glow_flipbook[]; /* the glow's flipbook */
 extern unsigned char raise_ring_model[]; /* the ring's model */
 extern unsigned char raise_sections[]; /* the models' sections, handed back to BATTLE.X */
 extern BattleSprite raise_ring_sparkle; /* the ring's sparkle */

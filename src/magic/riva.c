@@ -77,18 +77,6 @@ typedef struct {
     SVECTOR vel;
 } RivaDrop;
 
-/* A polygon of the shells' model, after its vertices: a triangle (0x10 bytes) and a quad (0x14), their vertices as
- * byte offsets into the vertices. */
-typedef struct {
-    short v[3];
-    short pad6[5];
-} RivaTri;
-
-typedef struct {
-    short v[4];
-    short pad8[6];
-} RivaQuad;
-
 /* The scratchpad as the two-part model uses it. */
 typedef struct {
     MATRIX m, w;

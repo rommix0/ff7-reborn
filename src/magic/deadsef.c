@@ -8,10 +8,6 @@
 
 #include "magic.h"
 
-typedef struct {
-    unsigned char r, g, b, cd;
-} CVECTOR;
-
 extern unsigned char D_800FAFDC;  /* set while an effect moves the camera */
 extern short D_80162084;
 extern BattleVec D_80158D00, D_801031E8; /* the camera's eye and the point it looks at */
@@ -49,13 +45,6 @@ extern short D_801590D4; /* the battle task running (D_801621F0) */
 #define gte_dpcs() __asm__ volatile("nop\nnop\n.word 0x4A780010")
 #define gte_dpct() __asm__ volatile("nop\nnop\n.word 0x4AF8002A")
 #endif
-
-/* The scratchpad as the camera script uses it. */
-typedef struct {
-    SVECTOR a, b;
-    VECTOR c;
-} DeadsefCamScratch;
-#define CAM_SCRATCH ((DeadsefCamScratch *)0x1F800000)
 
 /* The eye or the target as the camera script moves it (0x2C bytes). */
 typedef struct {
@@ -125,8 +114,6 @@ typedef struct {
 
 #define SHARDS 2428
 
-extern unsigned char deadsef_spark_model[]; /* the spark's model */
-extern unsigned char deadsef_ring_model[]; /* the ring's model */
 extern MATRIX deadsef_matrix; /* the camera script's points are under it: at the enemy */
 extern SVECTOR *deadsef_draw_corners; /* the renderer's corners, in the scratchpad */
 extern short deadsef_camera_script[]; /* the camera script */

@@ -30,7 +30,6 @@ extern short D_801590D4; /* the battle task running */
 extern BattleVec D_801031E8; /* the camera's target */
 
 extern unsigned char napalm_texture[]; /* the texture */
-extern unsigned char napalm_fireball_model[]; /* the fireball */
 extern SVECTOR napalm_wave_shape0[], napalm_wave_shape1[]; /* the shockwave's two shapes */
 extern unsigned char napalm_shockwave_model[]; /* the shockwave: its vertex bytes, then the vertices from +4 */
 extern unsigned char napalm_shockwave_model2[], napalm_shockwave_model3[]; /* the shockwave's other layers */

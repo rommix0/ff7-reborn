@@ -17,7 +17,6 @@ typedef struct {
     short size;
 } IceCrystal;
 
-extern unsigned char ice_crystal_model[];
 extern BattleDraw ice_crystal_draw; /* its shade is set from the frame */
 extern unsigned char ice_packets[2][0x10000]; /* past the file: the packets of this frame and the last */
 extern unsigned int *ice_packet; /* the next free packet */

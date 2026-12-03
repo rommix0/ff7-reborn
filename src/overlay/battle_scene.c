@@ -45,7 +45,6 @@ typedef struct {
 } BattleActorFlags;
 extern BattleActorFlags D_80163CC0[78];
 
-
 /* A file as loaded, LZS sections: a count, then each section's offset from the file's start (the stage
  * D_801590E4, the effect module at 0x801B0000; bit 31 of an offset draws that section semi-transparent). */
 typedef struct {
@@ -80,10 +79,8 @@ typedef struct {
 } BattleMessage;
 extern BattleMessage D_800F9DA8[64];
 
-
 /* The models the effects draw. */
 extern BattleDraw D_800F14D0, D_800F1698, D_800F1904, D_800F197C;
-
 
 /* The party's model files, read one after another: the first one's file, then each member's slot and the next
  * one's file (0xC8 none). */
@@ -693,15 +690,6 @@ typedef struct {
     short attr;
 } BattleQuad;
 
-/* The other frame's buffers, as the game reaches them: by D_800F8368 at each use. */
-#define OTHER_FRAME(f) D_800FAFF4[D_800F8368 == 0].f
-#define LINK(f) ((unsigned int)(!D_800F8368 ? &D_800FAFF4[1].f : &D_800FAFF4[0].f) & 0xFFFFFF)
-extern struct {
-    short x, y;
-} D_800F3898; /* the cursor's place on screen */
-extern struct {
-    unsigned short held, prev, pressed, repeat;
-} field_pad1; /* menu.h's PadState */
 /* The script's scratch, 0x1F800020 (the ints at 0x1F800000 are SI). */
 typedef struct {
     unsigned char running;

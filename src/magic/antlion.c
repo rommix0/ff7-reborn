@@ -6,13 +6,6 @@
 
 #include "magic.h"
 
-typedef struct {
-    unsigned char *data;
-    unsigned int rgbc;
-    unsigned short frame;
-    unsigned short clut;
-} BattleSpriteSet;
-
 /* An actor's weapon (0x40 bytes, D_800FA6D8): its animation's place, and a skeleton like the body's with one part. */
 typedef struct {
     int anim_pos;

@@ -116,7 +116,6 @@ extern short D_80162084;                                 /* the projection's dis
 extern BattleVec D_80158D00, D_801031E8;                 /* the camera's eye and the point it looks at */
 
 extern unsigned char ifleet_texture[];       /* the texture; then the morph's steps, then the screen's strips */
-extern unsigned char ifleet_morph_model[];       /* the morphing model */
 extern SVECTOR ifleet_morph_verts[202];          /* its vertices */
 extern SVECTOR ifleet_column_verts[];             /* the column's vertices */
 extern BattleSections ifleet_model;        /* the model file */

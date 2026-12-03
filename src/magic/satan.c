@@ -23,7 +23,6 @@
 #define gte_SetRotMatrix_r(r) gte_SetRotMatrix(r)
 #define gte_SetTransMatrix_r(r) gte_SetTransMatrix(r)
 #define gte_ldv0_r(v) gte_ldv0(v)
-#define gte_stlvnl_r(v) gte_stlvnl(v)
 #define gte_ldv3(a, b, c)                                                                                              \
     (gte_ldv0(a), gte_write(2, ((unsigned int *)(b))[0]), gte_write(3, ((unsigned int *)(b))[1]),                      \
      gte_write(4, ((unsigned int *)(c))[0]), gte_write(5, ((unsigned int *)(c))[1]))
@@ -33,19 +32,13 @@
 #define gte_avsz3() gte_cmd(0x158002D)
 #define gte_avsz4() gte_cmd(0x168002E)
 #define gte_dpcs() gte_cmd(0x780010)
-#define gte_dpct() gte_cmd(0xF8002A)
 #define gte_stopz(p) (*(int *)(p) = gte_read(24))
 #define gte_stotz(p) (*(int *)(p) = gte_read(7))
 #define gte_stsxy(p) (*(int *)(p) = gte_read(14))
 #define gte_stsxy3(a, b, c) (*(int *)(a) = gte_read(12), *(int *)(b) = gte_read(13), *(int *)(c) = gte_read(14))
 #define gte_ldrgb(p) gte_write(6, *(unsigned int *)(p))
-#define gte_ldrgb3(a, b, c)                                                                                            \
-    (gte_write(20, *(unsigned int *)(a)), gte_write(21, *(unsigned int *)(b)), gte_write(22, *(unsigned int *)(c)),    \
-     gte_write(6, *(unsigned int *)(c)))
 #define gte_lddp(v) gte_write(8, (v))
 #define gte_strgb(p) (*(unsigned int *)(p) = gte_read(22))
-#define gte_strgb3(a, b, c)                                                                                            \
-    (*(unsigned int *)(a) = gte_read(20), *(unsigned int *)(b) = gte_read(21), *(unsigned int *)(c) = gte_read(22))
 #define gte_stflg(p) (*(int *)(p) = gte_read_ctrl(31))
 #define gte_SetFarColor(r, g, b) (gte_write_ctrl(21, (r) << 4), gte_write_ctrl(22, (g) << 4), gte_write_ctrl(23, (b) << 4))
 #else
@@ -61,7 +54,6 @@
                      : "r"(r)                                                                                          \
                      : "$12", "$13", "$14")
 #define gte_ldv0_r(v) __asm__ volatile("lwc2 $0, 0(%0)\nlwc2 $1, 4(%0)" : : "r"(v))
-#define gte_stlvnl_r(v) __asm__ volatile("swc2 $25, 0(%0)\nswc2 $26, 4(%0)\nswc2 $27, 8(%0)" : : "r"(v) : "memory")
 #define gte_ldv3(a, b, c)                                                                                              \
     __asm__ volatile("lwc2 $0, 0(%0)\nlwc2 $1, 4(%0)\nlwc2 $2, 0(%1)\nlwc2 $3, 4(%1)\nlwc2 $4, 0(%2)\nlwc2 $5, 4(%2)" \
                      :                                                                                                 \
@@ -72,19 +64,14 @@
 #define gte_avsz3() __asm__ volatile("nop\nnop\n.word 0x4B58002D")
 #define gte_avsz4() __asm__ volatile("nop\nnop\n.word 0x4B68002E")
 #define gte_dpcs() __asm__ volatile("nop\nnop\n.word 0x4A780010")
-#define gte_dpct() __asm__ volatile("nop\nnop\n.word 0x4AF8002A")
 #define gte_stopz(p) __asm__ volatile("swc2 $24, 0(%0)" : : "r"(p) : "memory")
 #define gte_stotz(p) __asm__ volatile("swc2 $7, 0(%0)" : : "r"(p) : "memory")
 #define gte_stsxy(p) __asm__ volatile("swc2 $14, 0(%0)" : : "r"(p) : "memory")
 #define gte_stsxy3(a, b, c)                                                                                            \
     __asm__ volatile("swc2 $12, 0(%0)\nswc2 $13, 0(%1)\nswc2 $14, 0(%2)" : : "r"(a), "r"(b), "r"(c) : "memory")
 #define gte_ldrgb(p) __asm__ volatile("lwc2 $6, 0(%0)" : : "r"(p))
-#define gte_ldrgb3(a, b, c)                                                                                            \
-    __asm__ volatile("lwc2 $20, 0(%0)\nlwc2 $21, 0(%1)\nlwc2 $22, 0(%2)\nlwc2 $6, 0(%2)" : : "r"(a), "r"(b), "r"(c))
 #define gte_lddp(v) __asm__ volatile("mtc2 %0, $8" : : "r"(v))
 #define gte_strgb(p) __asm__ volatile("swc2 $22, 0(%0)" : : "r"(p) : "memory")
-#define gte_strgb3(a, b, c)                                                                                            \
-    __asm__ volatile("swc2 $20, 0(%0)\nswc2 $21, 0(%1)\nswc2 $22, 0(%2)" : : "r"(a), "r"(b), "r"(c) : "memory")
 #define gte_stflg(p) __asm__ volatile("cfc2 $12, $31\nnop\nsw $12, 0(%0)" : : "r"(p) : "$12", "memory")
 #define gte_SetFarColor(r, g, b)                                                                                       \
     __asm__ volatile("sll $12, %0, 4\nsll $13, %1, 4\nsll $14, %2, 4\nctc2 $12, $21\nctc2 $13, $22\nctc2 $14, $23"     \

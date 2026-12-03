@@ -18,11 +18,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-/* libgte's colour vector. */
-typedef struct {
-    unsigned char r, g, b, cd;
-} CVECTOR;
-
 /* A record of the file's own pool (24 bytes, alex_pool[200]; alex_pool_add hands out the next, its function called
  * with it each frame): a dust puff, a puff or a spark. */
 typedef struct {

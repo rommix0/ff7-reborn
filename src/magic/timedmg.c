@@ -42,8 +42,6 @@ void SetPolyF3(void *p);
 void SetDrawMove(DR_MOVE *p); /* this libgpu's: the header and the command only */
 
 extern unsigned char timedmg_tim[]; /* the TIM */
-extern unsigned char timedmg_clock_frames[]; /* the clock's frames */
-extern unsigned char timedmg_spark_frame[]; /* the spark's frame */
 extern short timedmg_copy_side;           /* the copied square's side, less 1 */
 extern int timedmg_lens_radius;            /* the lens's radius on screen, the texture's offset too */
 extern MATRIX timedmg_lens_matrix;         /* the lens is projected with */

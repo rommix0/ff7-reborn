@@ -95,8 +95,6 @@ extern short D_8009ABFA;
 extern short D_8009AC16;
 extern short D_8009AC18;
 extern FadeTiles D_8009A068[2];
-extern int D_8019DAA0;
-extern unsigned int *D_8019D5E8;
 extern DiscFile D_80048D2C;
 extern int D_800730CC;
 extern int D_80095DDC;

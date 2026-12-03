@@ -11652,9 +11652,9 @@ void world_restore_map_mode(void)
 }
 
 #ifdef NON_MATCHING
-/* Hand-written in the game (no stack frame, t registers, a loop GCC can't emit); this C does the same
- * with single GTE moves. */
-/* Hand-written in the game. The curve: a mesh's vertices (8 bytes each, a fixed 122) copied to the scratchpad and
+/* Hand-written in the game (no stack frame, t registers, a loop GCC can't emit); this C does the same with
+ * single GTE moves. */
+/* The curve: a mesh's vertices (8 bytes each, a fixed 122) copied to the scratchpad and
  * projected; one past depth CURVE (SZ / 4) drops by ((past >> 6) + (|SX - 160| >> 5))^2. Each vertex's drop is
  * applied a step late, so the last one keeps its height. */
 void world_curve(unsigned int *v, int curve)
@@ -11690,7 +11690,7 @@ INCLUDE_ASM("asm/overlay/world/nonmatchings/world", world_curve);
 
 #ifdef NON_MATCHING
 /* Hand-written in the game (no stack frame, t registers); this C does the same with single GTE moves. */
-/* Hand-written in the game. Projects the scratchpad's vertices three at a time (42 times) in place: each 8-byte vertex
+/* Projects the scratchpad's vertices three at a time (42 times) in place: each 8-byte vertex
  * becomes its SXY, its SZ (16 bits) and two flags, x on screen (< 320) and y (< 240), unsigned. The flags of a group
  * are written while the next is projected, so the last group keeps its SZ's high half. */
 void world_project(void)
@@ -11729,9 +11729,9 @@ INCLUDE_ASM("asm/overlay/world/nonmatchings/world", world_project);
 #endif
 
 #ifdef NON_MATCHING
-/* Hand-written in the game (no stack frame, t registers, a loop GCC can't emit); this C does the same
- * with single GTE moves. */
-/* Hand-written in the game. Builds the POLY_GT3 packets (from P) of the triangles from TRI to END: one goes when
+/* Hand-written in the game (no stack frame, t registers, a loop GCC can't emit); this C does the same with
+ * single GTE moves. */
+/* Builds the POLY_GT3 packets (from P) of the triangles from TRI to END: one goes when
  * some corner is on screen across and some down (world_project's flags) and it faces the camera (nclip >= 0). Its
  * colours are NCT of its corners' normals (NORMALS, 8 bytes each), its depth its farthest corner's SZ; fog moves
  * the palette down a row per 8 of depth past D_800BD138, at most 15. */

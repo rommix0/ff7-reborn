@@ -183,8 +183,6 @@ unsigned int gte_read_ctrl(int reg);
 #define gte_mfc2(reg) ((int)gte_read(reg))
 #define gte_cfc2(reg) ((int)gte_read_ctrl(reg))
 #define gte_op(cmd) gte_cmd((cmd) & 0x1FFFFFF)
-#define gte_ldlvl_m(v) gte_ldlvl(v)
-#define gte_ctc2_02(a, b) (gte_write_ctrl(0, (a)), gte_write_ctrl(2, (b)))
 #define gte_mfc2_late(reg) ((int)gte_read(reg))
 #define gte_stlvnl_m(p) (((int *)(p))[0] = gte_read(25), ((int *)(p))[1] = gte_read(26), ((int *)(p))[2] = gte_read(27))
 #define gte_lwc2_m(reg, x) gte_write(reg, (x))
@@ -249,11 +247,6 @@ unsigned int gte_read_ctrl(int reg);
         _v;                                                                                                            \
     })
 #define gte_op(cmd) __asm__ volatile("nop\nnop\n.word " #cmd)
-#define gte_ldlvl_m(v)                                                                                                 \
-    __asm__ volatile("lwc2 $9, %0\nlwc2 $10, %1\nlwc2 $11, %2"                                                       \
-                     :                                                                                                 \
-                     : "m"(((int *)(v))[0]), "m"(((int *)(v))[1]), "m"(((int *)(v))[2]))
-#define gte_ctc2_02(a, b) __asm__ volatile("ctc2 %0, $0\nctc2 %1, $2" : : "r"(a), "r"(b))
 #define gte_mfc2_late(reg)                                                                                             \
     ({                                                                                                                 \
         int _v;                                                                                                        \
@@ -900,7 +893,6 @@ void sub_800A9AD4(SVECTOR *angle, SVECTOR *axes);
 
 void sub_800A9CB0(Torpedo *t);
 
-/* The player's position and travel direction as the camera and the HUD's map read them. */
 /* The GTE's error flag, and a zero the game tests instead of it. */
 #ifdef NATIVE
 #define gte_stflg(f, z) ((f) = gte_read_ctrl(31), (z) = 0)
@@ -1535,8 +1527,6 @@ void submar_ot_span(void)
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_ot_span);
 #endif
 
-
-
 void submar_load_sound(unsigned char mode)
 {
     cd_read(D_800AD330, D_800AD334, D_800B365C, 0);
@@ -1607,7 +1597,6 @@ void submar_load_tim(TimBlock *tim, SubTex *tex)
         tex->image.h = tim->rect.h;
     }
 }
-
 
 void submar_load_tims(void)
 {
@@ -2272,7 +2261,6 @@ void submar_init_floor(void)
     }
 }
 
-
 #ifdef NON_MATCHING
 /* Register choice: two registers. */
 void submar_raise_cells(short n)
@@ -2326,7 +2314,6 @@ void submar_raise_cells(short n)
 #else
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_raise_cells);
 #endif
-
 
 #ifdef NON_MATCHING
 /* GCC here reaches the four neighbours from one pointer; the game keeps a pointer for each. */
@@ -2390,7 +2377,6 @@ void submar_update_floor(void)
 #else
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_update_floor);
 #endif
-
 
 #ifdef NON_MATCHING
 /* Register choice for the GTE operands. */
@@ -2859,7 +2845,6 @@ void submar_lock_target(void)
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_lock_target);
 #endif
 
-
 void submar_draw_subs(void)
 {
     Sub *s;
@@ -2880,7 +2865,6 @@ void submar_draw_subs(void)
     gte_SetRotMatrix(&D_800F5F4C);
     gte_SetTransMatrix(&D_800F5F4C);
 }
-
 
 #ifdef NON_MATCHING
 /* Same code, but GCC here bases the primitive's induction register on the second point rather than the third, and
@@ -3097,7 +3081,6 @@ void submar_init_paths(PathNode *n)
     } while (++n < &D_800B265C[128]);
 }
 
-
 void submar_init_subs(SubRecord *r)
 {
     Sub *s;
@@ -3145,7 +3128,6 @@ void submar_init_subs(SubRecord *r)
         r++;
     } while (++s < &D_800B08EC[12]);
 }
-
 
 #ifdef NON_MATCHING
 /* Register choice and order in the readout's links: the game loads every tag before it stores the
@@ -3428,7 +3410,6 @@ void submar_set_quit_choice(int on)
     D_800AE3F0 = b;
 }
 
-
 #ifdef NON_MATCHING
 /* The link's word is loaded before its new address is computed here, after in the game. */
 void submar_show_layer(unsigned int i, int mode)
@@ -3449,7 +3430,6 @@ void submar_show_layer(unsigned int i, int mode)
 #else
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_show_layer);
 #endif
-
 
 #ifdef NON_MATCHING
 /* The link's word is loaded before its new address is computed here, after in the game. */
@@ -3529,7 +3509,6 @@ void submar_show_alerts(void)
 #else
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_show_alerts);
 #endif
-
 
 #ifdef NON_MATCHING
 /* The game keeps each load below the stores written before it; GCC here moves the loads up. */
@@ -3791,7 +3770,6 @@ void submar_sonar_torpedoes(void)
 #else
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_sonar_torpedoes);
 #endif
-
 
 #ifdef NON_MATCHING
 /* Register choice around the absolute value and the table read. */
@@ -4956,7 +4934,6 @@ void submar_push_trail(Trail *t)
     t->trail[0] = s;
 }
 
-
 /* Moves the torpedoes: steers them, runs them along their heading, drops one out of the sea, leaves trail points,
  * sets off a mine one passes over or ends it on the floor, then steps its state: 2 running (hits its target when
  * close, loses a dead or far one), 4 lost, 8/0x10/0x20 exploding (mine, spent, hit) for a while, then 1 free. */
@@ -5282,7 +5259,6 @@ void submar_init_torpedoes(void)
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_init_torpedoes);
 #endif
 
-
 #ifdef NON_MATCHING
 /* Register choice; the game uses one more callee-saved register. */
 void submar_fire(void)
@@ -5362,7 +5338,6 @@ void submar_fire(void)
 #else
 INCLUDE_ASM("asm/overlay/submar/nonmatchings/submar", submar_fire);
 #endif
-
 
 #ifdef NON_MATCHING
 /* GCC here splits the output pointer in two. */

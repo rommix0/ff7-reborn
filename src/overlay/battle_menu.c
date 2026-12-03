@@ -57,57 +57,9 @@ extern struct {
 
 extern unsigned char D_80062D98; /* the game paused: tasks stand still */
 
-/* Single GTE moves and commands for the hand-written drawers' C; the NATIVE forms run them on the PC's GTE. */
-#ifdef NATIVE
-unsigned int gte_read_ctrl(int reg);
-#define gte_mtc2(reg, v) gte_write(reg, (v))
-#define gte_mfc2(reg) ((int)gte_read(reg))
-#define gte_cfc2(reg) ((int)gte_read_ctrl(reg))
-#define gte_rtpt() gte_cmd(0x280030)
-#define gte_rtps() gte_cmd(0x180001)
-#else
-#define gte_mtc2(reg, v) __asm__ volatile("mtc2 %z0, $" #reg : : "rJ"(v))
-#define gte_mfc2(reg)                                                                                                  \
-    ({                                                                                                                 \
-        int _v;                                                                                                        \
-        __asm__ volatile("mfc2 %0, $" #reg "\nnop" : "=r"(_v));                                                        \
-        _v;                                                                                                            \
-    })
-#define gte_cfc2(reg)                                                                                                  \
-    ({                                                                                                                 \
-        int _v;                                                                                                        \
-        __asm__ volatile("cfc2 %0, $" #reg "\nnop" : "=r"(_v));                                                        \
-        _v;                                                                                                            \
-    })
-#define gte_rtpt() __asm__ volatile("nop\nnop\n.word 0x4A280030")
-#define gte_rtps() __asm__ volatile("nop\nnop\n.word 0x4A180001")
-#endif
-#ifdef NATIVE
-#define gte_nclip() gte_cmd(0x1400006)
-#define gte_avsz3() gte_cmd(0x158002D)
-#define gte_avsz4() gte_cmd(0x168002E)
-#define gte_dpcs() gte_cmd(0x780010)
-#else
-#define gte_nclip() __asm__ volatile("nop\nnop\n.word 0x4B400006")
-#define gte_avsz3() __asm__ volatile("nop\nnop\n.word 0x4B58002D")
-#define gte_avsz4() __asm__ volatile("nop\nnop\n.word 0x4B68002E")
-#define gte_dpcs() __asm__ volatile("nop\nnop\n.word 0x4A780010")
-#endif
-/* A sprite of a set (20 bytes): flags (1 and 2 flip u and v, 0x100 semi-transparent, 0x200 the texture's size from
- * wh's high bytes), its corner (x and y, 13 bits each, in eighths), its texture's corner (u bits 0-7, v 16-23), the
- * page and CLUT, its size (w bits 0-7, h 16-23). */
-extern struct {
-    short v;
-} D_800F5B74; /* in a struct: the game reloads after storing it */
 extern struct {
     SVECTOR a, b;
 } D_800F4E6C[2]; /* the ends a frame and two frames ago */
-/* What battle_draw_shards draws: a model's data, flags (8 semi-transparent, 0x10 no depth cue, 0x20 both faces, 0x40 each
- * polygon's own texture page, 0x80 each its own grey, 0x100 its high bits into the colour word, 0x200 v mirrored), what
- * is added to the texture coordinates, the colour (or the depth cue's factor), the texture page and the CLUT, and an
- * offset for each polygon in turn. */
-/* A triangle (16 bytes) and a quad (20) of the model: its vertices as byte offsets from the vertex list, a colour (low
- * byte) and page (high), the texture coordinates with the CLUT. */
 extern int D_800F199C; /* how many D_800F9780 holds */
 extern int D_800F9780[];
 extern unsigned char D_800F19A4; /* the VSync mode: the video frames to a battle frame */

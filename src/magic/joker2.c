@@ -16,14 +16,6 @@ typedef struct {
     short scale;
 } JokerTask;
 
-/* The flash on the target as it's hit: grows 8 frames, holds, then shrinks from frame 14. */
-typedef struct {
-    short state, frame;
-    SVECTOR pos;
-    short size, step;
-    short target;
-} ClubFlash;
-
 /* A card: +0x10 how far from the target's middle it stands, +0x1A how fast it shrinks at the end. */
 typedef struct {
     short state, frame;

@@ -52,7 +52,6 @@ long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0,
 #define gte_avsz3() gte_cmd(0x158002D)
 #define gte_avsz4() gte_cmd(0x168002E)
 #define gte_dpcs() gte_cmd(0x780010)
-#define gte_dpct() gte_cmd(0xF8002A)
 #define gte_stflg(p) (*(long *)(p) = gte_read_ctrl(31))
 #define gte_stopz(p) (*(long *)(p) = gte_read(24))
 #define gte_stotz(p) (*(long *)(p) = gte_read(7))
@@ -63,11 +62,6 @@ long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0,
 #define gte_ldrgb(p) gte_write(6, *(unsigned int *)(p))
 #define gte_lddp(v) gte_write(8, (v))
 #define gte_strgb(p) (*(unsigned int *)(p) = gte_read(22))
-#define gte_ldrgb3(r0, r1, r2)                                                                                         \
-    (gte_write(20, *(unsigned int *)(r0)), gte_write(21, *(unsigned int *)(r1)), gte_write(22, *(unsigned int *)(r2)), \
-     gte_write(6, *(unsigned int *)(r2)))
-#define gte_strgb3(r0, r1, r2)                                                                                         \
-    (*(unsigned int *)(r0) = gte_read(20), *(unsigned int *)(r1) = gte_read(21), *(unsigned int *)(r2) = gte_read(22))
 #else
 #define gte_mv12(v) __asm__ volatile("move $12, %0" : : "r"(v) : "$12", "$15")
 #define gte_mv13(v) __asm__ volatile("move $13, %0" : : "r"(v) : "$13")
@@ -86,7 +80,6 @@ long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0,
 #define gte_avsz3() __asm__ volatile("nop\nnop\n.word 0x4B58002D")
 #define gte_avsz4() __asm__ volatile("nop\nnop\n.word 0x4B68002E")
 #define gte_dpcs() __asm__ volatile("nop\nnop\n.word 0x4A780010")
-#define gte_dpct() __asm__ volatile("nop\nnop\n.word 0x4AF8002A")
 #define gte_stflg(p)                                                                                                   \
     {                                                                                                                  \
         gte_mv12(p);                                                                                                   \
@@ -134,20 +127,6 @@ long RotAverage4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, long *sxy0,
     {                                                                                                                  \
         gte_mv12(p);                                                                                                   \
         __asm__ volatile("swc2 $22, 0($12)" : : : "memory");                                                           \
-    }
-#define gte_ldrgb3(r0, r1, r2)                                                                                         \
-    {                                                                                                                  \
-        gte_mv12(r0);                                                                                                  \
-        gte_mv13(r1);                                                                                                  \
-        gte_mv14(r2);                                                                                                  \
-        __asm__ volatile("lwc2 $20, 0($12)\nlwc2 $21, 0($13)\nlwc2 $22, 0($14)\nlwc2 $6, 0($14)");                     \
-    }
-#define gte_strgb3(r0, r1, r2)                                                                                         \
-    {                                                                                                                  \
-        gte_mv12(r0);                                                                                                  \
-        gte_mv13(r1);                                                                                                  \
-        gte_mv14(r2);                                                                                                  \
-        __asm__ volatile("swc2 $20, 0($12)\nswc2 $21, 0($13)\nswc2 $22, 0($14)" : : : "memory");                       \
     }
 #endif
 

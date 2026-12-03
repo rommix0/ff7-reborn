@@ -13,13 +13,6 @@ typedef struct {
     unsigned short clut;
 } BattleSpriteSet;
 
-/* The wave's task: the attacker's mouth and the targets' middle. */
-typedef struct {
-    short state, frame;
-    SVECTOR pos;
-    SVECTOR mid;
-} JammerWave;
-
 /* A ring (sprites) flying on, or a puff at a target. */
 typedef struct {
     short state, frame;

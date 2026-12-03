@@ -29,8 +29,6 @@ typedef struct {
     short live, dist, angle, age;
 } CbreathDot;
 
-extern unsigned char cbreath_cone_model[]; /* the cone's model */
-extern unsigned char cbreath_puff_model[]; /* the puff's model */
 extern unsigned char cbreath_texture[]; /* the texture */
 extern int cbreath_flash_frames; /* the flash's frames */
 extern BattleSpriteSet cbreath_flash; /* the flash */

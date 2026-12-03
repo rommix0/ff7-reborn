@@ -14,7 +14,6 @@ MATRIX *TransposeMatrix(MATRIX *m0, MATRIX *m1);
          ? (((tp) & 3) << 9) | (((abr) & 3) << 7) | (((y) & 0x300) >> 3) | (((x) & 0x3FF) >> 6)                        \
          : (((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
 #define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3F))
-#define setSemiTrans(p, abe) ((abe) ? setcode(p, (p)->code | 2) : setcode(p, (p)->code & ~2))
 
 /* libgte's inline macros as the field has them: straight from a pointer's register (_r), single GTE moves and
  * commands; the NATIVE forms run them on the PC's GTE. */
@@ -55,7 +54,6 @@ unsigned int gte_read_ctrl(int reg);
 #define gte_ldir0(v) gte_write(8, (v))
 #define gte_ldmac(r, g, b) (gte_write(25, (r)), gte_write(26, (g)), gte_write(27, (b)))
 #define gte_SetRotTrans(r) (gte_SetRotMatrix(r), gte_SetTransMatrix(r))
-#define gte_strgb2_r(p) (*(unsigned int *)(p) = gte_read(22))
 #define gte_stsxy_r(p) (*(int *)(p) = gte_read(14))
 #define gte_stsz_r(p) (*(int *)(p) = gte_read(19))
 #else
@@ -193,18 +191,9 @@ unsigned int gte_read_ctrl(int reg);
                      :                                                                                                 \
                      : "r"(r)                                                                                          \
                      : "$12", "$13", "$14")
-#define gte_strgb2_r(p) __asm__ volatile("swc2 $22, 0(%0)" : : "r"(p) : "memory")
 #define gte_stsxy_r(p) __asm__ volatile("swc2 $14, 0(%0)" : : "r"(p) : "memory")
 #define gte_stsz_r(p) __asm__ volatile("swc2 $19, 0(%0)" : : "r"(p) : "memory")
 #endif
-#define COPY_ANIM(d, s)                                                                                                \
-    {                                                                                                                  \
-        ((int *)(d))[0] = ((int *)(s))[0];                                                                             \
-        ((int *)(d))[1] = ((int *)(s))[1];                                                                             \
-        ((int *)(d))[2] = ((int *)(s))[2];                                                                             \
-        ((int *)(d))[3] = ((int *)(s))[3];                                                                             \
-    }
-#define MIRROR_V ((short *)0x1F8003F0)
 /* r3 = r1 * r2 (libgte's CompMatrix, inline), each step straight from the pointers' registers. */
 #define gte_CompMatrix_r(r1, r2, r3)                                                                                   \
     {                                                                                                                  \

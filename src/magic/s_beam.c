@@ -41,7 +41,6 @@ typedef struct {
 void AddPrim(void *ot, void *p);
 
 extern unsigned char s_beam_tim[]; /* the texture (a TIM) */
-extern unsigned char s_beam_bracket_model[]; /* a bracket */
 extern unsigned char s_beam_burst_model0[], s_beam_burst_model1[], s_beam_burst_ring_model[]; /* the burst's two layers and its ring */
 extern BattleSections s_beam_model; /* the model file */
 extern BattleDraw s_beam_bracket_draw; /* the brackets: flags 1, 2 mirror them */
