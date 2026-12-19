@@ -37,4 +37,5 @@ built; docs/pc_port.md is the port's plan and milestones.
 - Comments say why, not what; real structs over overlapping externs; keep address names (`func_801B...`,
   `D_801B...`) until a name is applied through the module's symbol file.
 - Run the MIPS toolchain through WSL (`MSYS_NO_PATHCONV=1 wsl bash -c "cd <repo> && make -j8"` from Git Bash).
-- `build/` is git-ignored: scratch tools there (e.g. `build/mnu/`) are local only.
+- `build/` holds only what the build makes: `make clean` deletes it and `asm/` (`make split` redoes `asm/`).
+  Scratch tools go in `scratch/` (e.g. `scratch/mnu/`), git-ignored and local only.

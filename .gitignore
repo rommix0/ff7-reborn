@@ -8,6 +8,7 @@ disks/
 *.mcd
 *.mcd.tmp
 build/
+scratch/
 __pycache__/
 toolchain/
 asm/
