@@ -6,7 +6,7 @@ FILE is the module as the game loads it (raw, at VRAM). Modules lay out as read-
 runs from the first function (its stack-frame setup, and any instructions GCC put before it) to the last `jr $ra`'s
 delay slot, with data between where objects were linked (WORLD.BIN). Its asm goes to asm/NAME, and calls
 into the exe take their names from the exe's symbol files. A module being decompiled has its own names in
-config/symbols.NAME.txt, which the PC build links its C by.
+config/symbols.NAME.txt (an effect file, magic_NAME, in config/magic/NAME.txt), which the PC build links its C by.
 """
 import argparse
 import hashlib
@@ -70,7 +70,8 @@ def main():
     image = args.file.read_bytes()
     ranges = code_ranges(image)
     rodata = "      - [0, rodata]\n" if ranges[0][0] else ""
-    own = Path(f"config/symbols.{args.name}.txt")
+    own = Path(f"config/magic/{args.name.removeprefix('magic_')}.txt") if args.name.startswith("magic_") \
+        else Path(f"config/symbols.{args.name}.txt")
     own_symbols = f"    - {own.as_posix()}\n" if own.exists() else ""
     code = "".join(f"      - [{start:#x}, asm]\n" + (f"      - [{end:#x}, data]\n" if end < len(image) else "")
                    for start, end in ranges)

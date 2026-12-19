@@ -369,6 +369,9 @@ build/pc/game/menu/%.o: src/menu/%.c
 build/pc/game/overlay/%.o: src/overlay/%.c
 	@mkdir -p $(dir $@)
 	$(PC_CC) $(PC_CFLAGS) $(PC_GAME_CFLAGS) -c $< -o $@
+build/pc/game/magic/%.o: src/magic/%.c
+	@mkdir -p $(dir $@)
+	$(PC_CC) $(PC_CFLAGS) $(PC_GAME_CFLAGS) -c $< -o $@
 build/pc/game/sound_init.o build/pc/game/loader.o build/pc/game/random.o build/pc/game/text.o build/pc/game/battle.o build/pc/game/inflate.o build/pc/game/materia_ap.o \
 	build/pc/game/materia.o build/pc/game/materia_own.o \
 	build/pc/game/member_build.o build/pc/game/magic_order.o build/pc/game/pad.o build/pc/game/text_draw.o build/pc/game/results.o \
@@ -477,6 +480,7 @@ PC_GAME += $(foreach m,$(MENUS),build/pc/game/menu/$(m).o) $(if $(filter namemen
 	$(if $(filter savemenu,$(MENUS)),build/pc/game/menu/savecard.o build/pc/game/menu/saveload.o) \
 	$(if $(filter eqipmenu,$(MENUS)),build/pc/game/menu/eqipmateria.o)
 PC_GAME += $(foreach o,$(OVERLAYS),build/pc/game/overlay/$(firstword $(subst :, ,$(o))).o)
+PC_GAME += $(foreach m,$(MAGIC),build/pc/game/magic/$(m).o)
 PC_GAME += $(addprefix build/pc/game/overlay/,chocobo_init.o chocobo_race.o chocobo_figure.o world_figure.o battle_scene.o battle_menu.o)
 PC_RUNTIME := $(addprefix build/pc/obj/,main.o memory.o exe.o dispatch.o bios.o hw.o mdec.o spu.o gpu.o buttons.o gte.o display.o cd_native.o sdl.o controls.o lab.o card.o)
 build/pc/obj/sdl.o build/pc/obj/controls.o: PC_CFLAGS += $(PC_SDL_CFLAGS)

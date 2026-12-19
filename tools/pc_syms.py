@@ -29,9 +29,9 @@ def main():
     ap.add_argument("--nm")
     ap.add_argument("--stubs", type=Path)
     args = ap.parse_args()
-    # The modules being decompiled have symbol files of their own (config/symbols.chngmenu.txt...).
+    # The modules being decompiled have symbol files of their own (config/symbols.chngmenu.txt, config/magic/*.txt).
     addrs, funcs = {}, set()
-    for path in sorted(Path("config").glob("symbols.*.txt")):
+    for path in sorted(Path("config").glob("symbols.*.txt")) + sorted(Path("config/magic").glob("*.txt")):
         for line in path.read_text().splitlines():
             if m := re.match(r"(\w+) = (0x[0-9A-Fa-f]+);", line):
                 addrs[m[1]] = int(m[2], 16)

@@ -14,8 +14,8 @@ Square, `MINI/JET.BIN` (29 functions parked), the submarine, `MINI/SUBMAR.BIN` (
 `MINI/HIGHWAY.BIN` (108 of its functions; 21 parked), the chocobo race, `MINI/CHOCOBO.BIN` (35; 17 parked),
 Fort Condor, `MINI/CONDOR.BIN` (93; 55 parked) and both snowboards, `MINI/SNOBO.BIN` (323; 31 parked) and
 `MINI/SNOBO2.BIN` (449; 32 parked): every mini-game; the field engine, `FIELD/FIELD.BIN` (381; 51 parked); the world map, `WORLD/WORLD.BIN` (427; 31 parked); the battle, `BATTLE/BATTLE.X` (691; 99 parked); and the debug battle selector `BATTLE/BROM.X` (7).
-The 289 magic effects (`MAGIC/*.BIN`, about 4,000 functions) are in C as well (261 parked), but the PC build still
-runs them as recompiled asm: their C isn't wired into it yet.
+The 289 magic effects (`MAGIC/*.BIN`, about 4,000 functions) are in C as well, and the PC build runs that C, with
+the 261 parked functions still recompiled. Most effects haven't been play-tested that way yet.
 
 ## The plan
 

@@ -19,8 +19,8 @@ built; docs/pc_port.md is the port's plan and milestones.
 
 ## Next, best first
 
-1. Wire the effect files' C into the PC build (they still run there as recompiled asm), then play-test spells,
-   summons and limits against the asm build from saves that reach varied battles.
+1. Play-test the effect files' C, now in the PC build, against the all-asm build: spells, summons and limits, from
+   saves that reach varied battles. Only magic 0x00-0x0D is compared so far (first battle, same pictures).
 2. Milestone 5: play further through the story on the PC and fix what breaks.
 3. Parked functions. The best lead: 24 big effect draw functions (`*_draw_part`, `*_draw_pieces` in alex, antlion,
    catastro, knights, kujata, sting, tupon, vahamut2, frog, gaisei, hyper, nadare, nonoshi, reito, sekika, to_seki)
